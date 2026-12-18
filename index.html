@@ -54,6 +54,8 @@ h2:not(.sec){font-size:1.15rem;font-weight:800;margin-bottom:6px}
 .who.on .wn small{color:var(--text)}
 
 .sdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bad);margin-left:3px;vertical-align:middle}
+.sdot.ok{background:var(--ok)}
+.sdot.off{background:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .avi{border-radius:50%;object-fit:cover;display:block;background:var(--surface2)}
 .who .av .avi{width:100%;height:100%}
@@ -372,7 +374,7 @@ function normalize(d){
   d.tasks.forEach(function(t){t.done=t.done||[false,false];t.failed=t.failed||[false,false];});
   return d;
 }
-function save(){stamp();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storeOK=false;}}
+function save(){stamp();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storeOK=false;}if(typeof rtSchedule==='function')rtSchedule();}
 function storeWarn(){return '<div class="banner" role="alert"><span aria-hidden="true" style="font-size:1.6rem">⚠️</span><p><b>Data belum bisa disimpan di browser ini.</b> Perubahan hilang saat halaman ditutup. Salin kode data di Pengaturan sebagai cadangan.</p></div>';}
 var COLLS=['tasks','rewards','punish','vouchers','debts'];
 var ME_KEY='kitasync.me',myId=null;
@@ -511,6 +513,48 @@ function petCard(){
   var pct=ps.next?Math.round(100*(ps.xp-ps.cur)/(ps.next-ps.cur)):100;
   return '<section class="card pet" aria-label="Pet kalian"><button class="pe" id="petBtn" data-action="pet-tap" aria-label="Sentuh '+esc(S.pet.name)+'">'+ps.emoji+'</button><div><b>'+esc(S.pet.name)+'</b> <span class="tag">'+ps.name+'</span><p class="muted">'+petMood()+'</p><div class="mbar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Pertumbuhan pet"><i style="width:'+pct+'%"></i></div><p class="muted">'+(ps.next?ps.xp+' / '+ps.next+' XP ke tahap berikut':'Tahap tertinggi tercapai')+' • 🔥 Streak berdua '+st+' hari</p></div></section>';
 }
+/* ---------- Sinkron otomatis (Firebase Realtime Database lewat REST) ---------- */
+var RT={cfg:null,es:null,timer:null,last:'',ok:false};
+function rtLoad(){try{var c=JSON.parse(localStorage.getItem('kitasync.rt')||'null');RT.cfg=(c&&c.url&&c.room)?c:null;}catch(e){RT.cfg=null;}}
+function rtPath(w){return RT.cfg.url+'/rooms/'+encodeURIComponent(RT.cfg.room)+'/d'+w+'.json';}
+function rtStop(){if(RT.es){try{RT.es.close();}catch(e){}RT.es=null;}clearTimeout(RT.timer);RT.ok=false;}
+function rtStart(){
+  rtStop();rtLoad();
+  if(!RT.cfg||myId==null||!window.EventSource){renderHeader();return;}
+  try{RT.es=new EventSource(rtPath(1-myId));}catch(e){return;}
+  RT.es.addEventListener('put',function(ev){
+    RT.ok=true;
+    try{var m=JSON.parse(ev.data);if(m&&m.path==='/'&&typeof m.data==='string')rtMerge(m.data);}catch(e){}
+    renderHeader();
+  });
+  RT.es.onerror=function(){RT.ok=false;renderHeader();};
+  rtPush(true);
+}
+function rtSchedule(){if(!RT.cfg)return;clearTimeout(RT.timer);RT.timer=setTimeout(function(){rtPush();},1500);}
+function rtPush(force){
+  if(!RT.cfg||myId==null)return;
+  var code=exportCode();if(!force&&code===RT.last)return;
+  fetch(rtPath(myId),{method:'PUT',body:JSON.stringify(code)}).then(function(r){
+    if(!r.ok)throw new Error('http');
+    RT.last=code;markSynced();renderHeader();
+  }).catch(function(){clearTimeout(RT.timer);RT.timer=setTimeout(function(){rtPush(true);},20000);});
+}
+function rtMerge(raw){
+  var d=parseCode(raw);if(!d)return;
+  var before=stateKey();
+  mergeIn(normalize(d));S.active=myId==null?0:myId;checkBadges(false);
+  if(stateKey()!==before){save();if(modal)renderHeader();else render();toast('Data pasangan masuk 🔄');}
+}
+function rtCard(){
+  var c=RT.cfg;
+  var rules='{"rules":{".read":false,".write":false,"rooms":{"$room":{".read":true,".write":true}}}}';
+  var h='<div class="sechead">⚡ Sinkron otomatis</div><div class="card"><p>'+(c?(RT.ok?'<b>Tersambung.</b> Perubahan dikirim dan diterima otomatis.':'<b>Menunggu koneksi.</b> Perubahan menunggu sampai ada internet.'):'Belum aktif. Isi data Firebase di bawah, sama persis di kedua HP.')+'</p>'
+   +'<form data-form="rt"><label for="rt-url">Alamat database (databaseURL)</label><input type="text" id="rt-url" name="url" value="'+esc(c?c.url:'')+'" placeholder="https://nama-proyek-default-rtdb.firebaseio.com" autocapitalize="off" autocomplete="off">'
+   +'<label for="rt-room">Kode ruang (rahasia berdua)</label><input type="text" id="rt-room" name="room" value="'+esc(c?c.room:'')+'" autocapitalize="off" autocomplete="off">'
+   +'<div class="row" style="margin-top:10px"><button type="button" class="btn" data-action="rt-gen">🎲 Buat kode ruang</button><button class="btn primary" type="submit">'+(c?'Simpan':'Aktifkan')+'</button>'+(c?'<button type="button" class="btn ghost" data-action="rt-off">Matikan</button>':'')+'</div></form>'
+   +'<details style="margin-top:10px"><summary>Cara menyiapkan Firebase</summary><ol class="rules" style="padding-left:18px"><li>Buat proyek di Firebase, lalu aktifkan Realtime Database.</li><li>Di tab Rules, ganti isinya dengan teks di bawah, lalu Publish.</li><li>Salin databaseURL dari Project settings, tempel di kolom alamat.</li><li>Buat kode ruang di satu HP, lalu ketik kode yang sama di HP pasangan.</li></ol><textarea readonly rows="4" aria-label="Aturan database">'+esc(rules)+'</textarea></details></div>';
+  return h;
+}
 /* ---------- Helpers ---------- */
 function shortDate(){return new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short'});}
 function longDate(){return new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
@@ -583,7 +627,7 @@ function appName(){return (S.appName||'').trim()||'Bismillah Kita Bisa!';}
 function renderHeader(){
   var bn=$('#brandName');bn.innerHTML=LOGO+'<span style="overflow:hidden;text-overflow:ellipsis">'+esc(appName())+'</span>';document.title=appName();
   $('#dayLabel').textContent='Hari ke-'+S.day+' • '+shortDate();
-  var sb=$('#syncBtn');if(sb){var dy=syncDirty();sb.innerHTML='🔄 Sinkron'+(dy?' <span class="sdot" aria-hidden="true"></span>':'');sb.setAttribute('aria-label',dy?'Sinkron, ada perubahan yang belum dikirim':'Sinkron');}
+  var sb=$('#syncBtn');if(sb){var dy=syncDirty();if(RT.cfg){sb.innerHTML='🔄 '+(RT.ok?'Live':'Offline')+' <span class="sdot '+(RT.ok?'ok':'off')+'" aria-hidden="true"></span>';sb.setAttribute('aria-label',RT.ok?'Sinkron otomatis tersambung':'Sinkron otomatis menunggu koneksi');}else{sb.innerHTML='🔄 Sinkron'+(dy?' <span class="sdot" aria-hidden="true"></span>':'');sb.setAttribute('aria-label',dy?'Sinkron, ada perubahan yang belum dikirim':'Sinkron');}}
   $('#switch').innerHTML=[S.active,1-S.active].map(function(i,k){
     return '<div class="who'+(k===0?' on':'')+'"><span class="av" aria-hidden="true" style="overflow:hidden">'+av(i,36)+'</span><span class="wn"><span>'+esc(nm(i))+(k===0?' (kamu)':'')+'</span><small>Lv '+lvl(xpOf(i)).l+' • ⭐ '+S.couples[i].points+'</small></span></div>';
   }).join('');
@@ -786,6 +830,7 @@ function vSettings(){
   h+='<div class="sechead">🏷️ Kategori tugas</div><div class="card"><div class="cats">'+S.cats.map(function(c,i){return '<span class="chip">'+esc(c)+'<button data-action="cat-del" data-i="'+i+'" aria-label="Hapus kategori '+esc(c)+'">✕</button></span>';}).join('')+'</div><form data-form="cat"><label for="catn" style="margin-top:0">Kategori baru</label><div class="row" style="flex-wrap:nowrap"><input type="text" id="catn" name="cat" placeholder="Contoh: Keuangan" maxlength="24"><button class="btn primary" type="submit">Tambah</button></div></form></div>';
   h+='<div class="sechead">📱 Dua HP</div><div class="card"><p>HP ini milik <b>'+esc(gname(S.active))+'</b>.</p><p class="muted" style="margin:6px 0 12px">Tiap HP menyimpan datanya sendiri. Tekan Sinkron setelah mengubah sesuatu agar pasangan ikut melihat. Data digabung, bukan saling menimpa.</p><div class="row"><button class="btn primary" data-action="sync-open">🔄 Sinkron sekarang</button><button class="btn ghost" data-action="ask-me">Ganti identitas HP ini</button></div></div>';
   h+='<div class="sechead">📜 Riwayat hari-hari lalu</div><div class="card">'+(S.history.length?S.history.slice(0,10).map(function(x){return '<div class="hist"><b>Hari ke-'+x.day+' • '+esc(x.date)+'</b><br>'+esc(nm(0))+': '+x.stats[0].done+'/'+x.stats[0].total+' • '+esc(nm(1))+': '+x.stats[1].done+'/'+x.stats[1].total+(x.penalties.length?'<br><span class="muted">Hukuman: '+esc(x.penalties.join('; '))+'</span>':'')+'</div>';}).join(''):'<p class="muted">Riwayat akan muncul setelah “Mulai Hari Baru” pertama.</p>')+'</div>';
+  h+=rtCard();
   h+='<div class="sechead">❓ Cara pakai berdua</div><div class="card"><ol class="rules" style="padding-left:18px"><li>Tiap HP pilih identitas sendiri sekali saja.</li><li>Selesai mengubah sesuatu, tekan Sinkron lalu Kirim ke pasangan.</li><li>Pasangan menempel kode di kolom Terima lalu tekan Gabungkan.</li><li>Titik merah di tombol Sinkron berarti ada perubahan yang belum dikirim.</li><li>Tekan Mulai Hari Baru setelah kalian berdua sinkron.</li></ol></div>';
   h+='<input type="file" id="photoIn" accept="image/*" hidden>';
   h+='<div class="row center" style="margin-top:22px"><button class="btn ghost" data-action="reset-all">♻️ Kembalikan ke data contoh</button></div>';
@@ -1043,12 +1088,14 @@ var actions={
   'pet-kind':function(el){S.pet.kind=el.dataset.k;save();render();toast('Pet jadi '+el.dataset.k);},
   'photo-pick':function(el){ui.photoFor=+el.dataset.i;var f=$('#photoIn');if(f)f.click();},
   'photo-del':function(el){S.couples[+el.dataset.i].photo='';save();render();toast('Foto dihapus');},
+  'rt-gen':function(){var a=new Uint8Array(14),o='';try{crypto.getRandomValues(a);}catch(e){for(var i=0;i<14;i++)a[i]=Math.floor(Math.random()*256);}for(var k=0;k<14;k++)o+='abcdefghjkmnpqrstuvwxyz23456789'.charAt(a[k]%31);var f=$('#rt-room');if(f)f.value=o;},
+  'rt-off':function(){ask({title:'Matikan sinkron otomatis?',body:'Data di HP ini tetap ada. Sinkron lewat kode tetap bisa dipakai.',ok:'Matikan',cb:function(){try{localStorage.removeItem('kitasync.rt');}catch(e){}rtStop();RT.cfg=null;render();toast('Sinkron otomatis dimatikan');}});},
   'sync-open':function(){openSync();},
   'sync-send':function(){shareText(exportCode());markSynced();renderHeader();},
   'export-copy-modal':function(){copyText(exportCode(),function(ok){toast(ok?'Kode disalin 📋':'Gagal menyalin, coba tombol Kirim','err');});},
   'sync-paste':function(){pasteText(function(t){var ta=$('#sy-in');if(ta){ta.value=t;}});},
   'ask-me':function(){ask({title:'Ganti identitas HP ini?',body:'Hanya perlu kalau tadi salah pilih. Data tidak berubah.',ok:'Ganti',cb:function(){askMe();}});},
-  'set-me':function(el){myId=+el.dataset.i;try{localStorage.setItem(ME_KEY,String(myId));}catch(e){}closeModal();render();toast('HP ini milik '+nm(myId)+' '+em(myId));},
+  'set-me':function(el){myId=+el.dataset.i;try{localStorage.setItem(ME_KEY,String(myId));}catch(e){}closeModal();render();rtStart();toast('HP ini milik '+nm(myId)+' '+em(myId));},
   'reset-all':function(){ask({title:'Kembalikan data contoh?',body:'Semua tugas, poin, voucher, dan riwayat akan diganti data contoh awal.',ok:'Kembalikan',danger:true,cb:function(){var th=S.theme,an=S.appName;S=seed();S.theme=th;S.appName=an;S.intro=true;save();ui.filter='all';render();toast('Data contoh dipulihkan');}});}
 };
 function simpleForm(kind,o){
@@ -1313,6 +1360,12 @@ document.addEventListener('submit',function(e){
     var e2=String(fd.get('emoji')||'').trim()||'😈';
     if(id){var p=puById(id);if(p){p.name=n2;p.emoji=e2;}}else S.punish.push({id:uid(),name:n2,emoji:e2});
     save();closeModal();render();toast('Hukuman disimpan');
+  }else if(kind==='rt'){
+    var raw=String(fd.get('url')||''),mm=raw.match(/databaseURL["']?\s*:\s*["']([^"']+)/),uu=(mm?mm[1]:raw).trim().replace(/\/+$/,''),rm=String(fd.get('room')||'').trim();
+    if(!/^(https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)|http:\/\/localhost:\d+)$/i.test(uu)){toast('Alamat database tidak valid. Salin databaseURL dari Firebase.','err');return;}
+    if(!/^[A-Za-z0-9_-]{12,64}$/.test(rm)){toast('Kode ruang 12 sampai 64 huruf atau angka','err');return;}
+    try{localStorage.setItem('kitasync.rt',JSON.stringify({url:uu,room:rm}));}catch(x){}
+    rtStart();render();toast('Sinkron otomatis diaktifkan ⚡');
   }else if(kind==='sync'){doMerge(String(fd.get('code')||''));
   }else if(kind==='cat'){
     var c=String(fd.get('cat')||'').trim();if(!c){toast('Tulis nama kategorinya dulu','err');return;}
@@ -1361,10 +1414,13 @@ document.addEventListener('keydown',function(e){
   }
 });
 
-try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js');}catch(e){}
+try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}
 try{if(localStorage.getItem('kitasync.syncKey')===null)localStorage.setItem('kitasync.syncKey',syncKey());}catch(e){}
 render();
 if(myId==null)askMe();
+rtStart();
+window.addEventListener('online',function(){rtStart();});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&RT.cfg){if(!RT.es)rtStart();else rtPush(true);}});
 })();
 </script>
 </body>
