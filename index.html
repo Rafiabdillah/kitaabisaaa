@@ -545,10 +545,21 @@ function rtMerge(raw){
   mergeIn(normalize(d));S.active=myId==null?0:myId;checkBadges(false);
   if(stateKey()!==before){save();if(modal)renderHeader();else render();toast('Data pasangan masuk 🔄');}
 }
+function rtJoinCode(){return RT.cfg?'KSR1:'+btoa(unescape(encodeURIComponent(RT.cfg.url+'|'+RT.cfg.room))):'';}
+function rtParseJoin(raw){
+  var m=String(raw||'').replace(/\s+/g,'').match(/KSR1:([A-Za-z0-9+\/=]+)/);if(!m)return null;
+  try{var t=decodeURIComponent(escape(atob(m[1]))).split('|');return t.length===2?{url:t[0],room:t[1]}:null;}catch(e){return null;}
+}
+function rtApply(uu,rm){
+  if(!/^(https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)|http:\/\/localhost:\d+)$/i.test(uu)){toast('Alamat database tidak valid. Salin databaseURL dari Firebase.','err');return false;}
+  if(!/^[A-Za-z0-9_-]{12,64}$/.test(rm)){toast('Kode ruang 12 sampai 64 huruf atau angka','err');return false;}
+  try{localStorage.setItem('kitasync.rt',JSON.stringify({url:uu,room:rm}));}catch(x){}
+  rtStart();render();toast('Sinkron otomatis diaktifkan ⚡');return true;
+}
 function rtCard(){
   var c=RT.cfg;
   var rules='{"rules":{".read":false,".write":false,"rooms":{"$room":{".read":true,".write":true}}}}';
-  var h='<div class="sechead">⚡ Sinkron otomatis</div><div class="card"><p>'+(c?(RT.ok?'<b>Tersambung.</b> Perubahan dikirim dan diterima otomatis.':'<b>Menunggu koneksi.</b> Perubahan menunggu sampai ada internet.'):'Belum aktif. Isi data Firebase di bawah, sama persis di kedua HP.')+'</p>'
+  var h='<div class="sechead">⚡ Sinkron otomatis</div><div class="card"><form data-form="rtjoin"><label for="rt-join" style="margin-top:0">Punya kode gabung dari pasangan?</label><input type="text" id="rt-join" name="join" placeholder="Tempel kode KSR1:… di sini" autocapitalize="off" autocomplete="off"><div class="row" style="margin-top:8px"><button class="btn primary" type="submit">Gabung</button>'+(c?'<button type="button" class="btn" data-action="rt-copyjoin">📋 Salin kode gabung</button>':'')+'</div></form><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><p>'+(c?(RT.ok?'<b>Tersambung.</b> Perubahan dikirim dan diterima otomatis.':'<b>Menunggu koneksi.</b> Perubahan menunggu sampai ada internet.'):'Belum aktif. Isi data Firebase di bawah, sama persis di kedua HP.')+'</p>'
    +'<form data-form="rt"><label for="rt-url">Alamat database (databaseURL)</label><input type="text" id="rt-url" name="url" value="'+esc(c?c.url:'')+'" placeholder="https://nama-proyek-default-rtdb.firebaseio.com" autocapitalize="off" autocomplete="off">'
    +'<label for="rt-room">Kode ruang (rahasia berdua)</label><input type="text" id="rt-room" name="room" value="'+esc(c?c.room:'')+'" autocapitalize="off" autocomplete="off">'
    +'<div class="row" style="margin-top:10px"><button type="button" class="btn" data-action="rt-gen">🎲 Buat kode ruang</button><button class="btn primary" type="submit">'+(c?'Simpan':'Aktifkan')+'</button>'+(c?'<button type="button" class="btn ghost" data-action="rt-off">Matikan</button>':'')+'</div></form>'
@@ -1089,6 +1100,7 @@ var actions={
   'photo-pick':function(el){ui.photoFor=+el.dataset.i;var f=$('#photoIn');if(f)f.click();},
   'photo-del':function(el){S.couples[+el.dataset.i].photo='';save();render();toast('Foto dihapus');},
   'rt-gen':function(){var a=new Uint8Array(14),o='';try{crypto.getRandomValues(a);}catch(e){for(var i=0;i<14;i++)a[i]=Math.floor(Math.random()*256);}for(var k=0;k<14;k++)o+='abcdefghjkmnpqrstuvwxyz23456789'.charAt(a[k]%31);var f=$('#rt-room');if(f)f.value=o;},
+  'rt-copyjoin':function(){copyText(rtJoinCode(),function(ok){toast(ok?'Kode gabung disalin. Kirim ke pasangan.':'Gagal menyalin','err');});},
   'rt-off':function(){ask({title:'Matikan sinkron otomatis?',body:'Data di HP ini tetap ada. Sinkron lewat kode tetap bisa dipakai.',ok:'Matikan',cb:function(){try{localStorage.removeItem('kitasync.rt');}catch(e){}rtStop();RT.cfg=null;render();toast('Sinkron otomatis dimatikan');}});},
   'sync-open':function(){openSync();},
   'sync-send':function(){shareText(exportCode());markSynced();renderHeader();},
@@ -1360,6 +1372,8 @@ document.addEventListener('submit',function(e){
     var e2=String(fd.get('emoji')||'').trim()||'😈';
     if(id){var p=puById(id);if(p){p.name=n2;p.emoji=e2;}}else S.punish.push({id:uid(),name:n2,emoji:e2});
     save();closeModal();render();toast('Hukuman disimpan');
+  }else if(kind==='rtjoin'){
+    var jj=rtParseJoin(fd.get('join'));if(!jj){toast('Kode gabung tidak valid. Salin utuh dari pasangan.','err');return;}rtApply(jj.url,jj.room);
   }else if(kind==='rt'){
     var raw=String(fd.get('url')||''),mm=raw.match(/databaseURL["']?\s*:\s*["']([^"']+)/),uu=(mm?mm[1]:raw).trim().replace(/\/+$/,''),rm=String(fd.get('room')||'').trim();
     if(!/^(https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)|http:\/\/localhost:\d+)$/i.test(uu)){toast('Alamat database tidak valid. Salin databaseURL dari Firebase.','err');return;}
