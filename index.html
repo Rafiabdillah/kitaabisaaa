@@ -323,6 +323,15 @@ button.ucard.no{opacity:.5;filter:grayscale(.35)}
 .cdot.Y{color:#2b2118}
 .cbtn{display:flex;flex-direction:column;align-items:center;padding:16px 8px;border-radius:16px;font-weight:800;color:#fff;font-size:1rem}
 .cbtn.Y{color:#2b2118}
+.suitrow{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.suitbtn{flex:1;max-width:112px;min-height:108px;border-radius:18px;font-size:2.7rem;line-height:1;background:var(--surface);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.suitbtn small{font-size:.82rem;font-weight:800;color:var(--text)}
+.suitbtn:active{transform:scale(.95);border-color:var(--primary)}
+.vs{display:flex;align-items:center;justify-content:center;gap:14px;font-size:3rem;line-height:1.1}
+.vs small{font-size:.8rem;font-weight:800;color:var(--muted)}
+.qopts{display:grid;gap:8px;margin-top:10px}
+.qopt{min-height:48px;padding:10px 14px;border-radius:14px;text-align:left;background:var(--surface);border:1.5px solid var(--line);font-weight:700;color:var(--text)}
+.qopt:active{border-color:var(--primary);background:var(--surface2)}
 @media (prefers-reduced-motion:reduce){.die.rolling svg,.gfx,.rxpop{animation:none}.tk{transition:none}}
 </style>
 <nav class="bottom" aria-label="Navigasi utama"><div class="in" id="nav"></div></nav>
@@ -374,7 +383,7 @@ var RW=[
 var PETS={kucing:['🥚','🐣','🐱','😺','🐈','🦁'],kelinci:['🥚','🐣','🐰','🐇','🦌','🦄'],naga:['🥚','🐣','🦎','🐊','🐲','🐉'],burung:['🥚','🐣','🐥','🐤','🦜','🦚'],panda:['🥚','🐣','🐼','🐻','🐨','🦥']};
 var PSTAGE=['Telur','Menetas','Anak','Remaja','Dewasa','Legenda'],PTH=[0,40,150,400,900,1800];
 var LTITLE=['Pemula','Rajin','Tekun','Andalan','Jagoan','Pahlawan','Master','Legenda'];
-function newGames(){return {cfg:{stake:20,pen:true},stats:{snake:[0,0],uno:[0,0]},snake:null,uno:null,rx:null};}
+function newGames(){return {cfg:{stake:20,pen:true},stats:{snake:[0,0],uno:[0,0],suit:[0,0],quiz:[0,0]},snake:null,uno:null,rx:null,p0:null,p1:null};}
 function seed(){
   var tn=0;var T=function(title,note,time,type,cat,points,punish,done){tn++;return {id:'t'+tn,title:title,note:note,time:time,type:type,cat:cat,points:points,punish:punish,routine:true,done:done||[false,false],failed:[false,false]};};
   return {
@@ -415,7 +424,7 @@ function normalize(d){
   d.theme=THEMES.some(function(t){return t.id===d.theme;})?d.theme:'latte';
   d.active=d.active===1?1:0;d.day=d.day||1;
   d.appName=String(d.appName||'').trim()||'Bismillah Kita Bisa!';
-  var ng=newGames();d.games=d.games||ng;d.games.cfg=Object.assign(ng.cfg,d.games.cfg||{});d.games.stats=Object.assign(ng.stats,d.games.stats||{});if(!d.games.snake)d.games.snake=null;if(!d.games.uno)d.games.uno=null;if(d.games.rx===undefined)d.games.rx=null;
+  var ng=newGames();d.games=d.games||ng;d.games.cfg=Object.assign(ng.cfg,d.games.cfg||{});d.games.stats=Object.assign(ng.stats,d.games.stats||{});if(!d.games.snake)d.games.snake=null;if(!d.games.uno)d.games.uno=null;if(d.games.rx===undefined)d.games.rx=null;if(d.games.p0===undefined)d.games.p0=null;if(d.games.p1===undefined)d.games.p1=null;
   if(!d.ledger)d.ledger=[{id:'m0',who:0,d:d.couples[0].points||0,why:'Poin awal',t:0},{id:'m1',who:1,d:d.couples[1].points||0,why:'Poin awal',t:0}];
   d.reg=d.reg||{};d.ids=d.ids||{};d.del=d.del||{};
   d.ledger.forEach(function(e){if(e.x===undefined)e.x=/^(Tugas|Batal|Bonus): /.test(e.why||'')?1:0;});
@@ -438,13 +447,13 @@ try{localStorage.setItem('ks.probe','1');localStorage.removeItem('ks.probe');}ca
 function cloneJ(x){return JSON.parse(JSON.stringify(x));}
 function itemContent(k,it){var o={};for(var x in it){if(x==='u'||x==='_h'||x==='_s'||x==='st')continue;if(k==='tasks'&&(x==='done'||x==='failed'))continue;o[x]=it[x];}return o;}
 function stSig(it,i){return (it.done[i]?1:0)+''+(it.failed[i]?1:0);}
-function regVals(X){return {app:X.appName,c0:[X.couples[0].name,X.couples[0].emoji,X.couples[0].photo||''],c1:[X.couples[1].name,X.couples[1].emoji,X.couples[1].photo||''],pet:X.pet,cats:X.cats,snake:X.games.snake,uno:X.games.uno,rx:X.games.rx};}
+function regVals(X){return {app:X.appName,c0:[X.couples[0].name,X.couples[0].emoji,X.couples[0].photo||''],c1:[X.couples[1].name,X.couples[1].emoji,X.couples[1].photo||''],pet:X.pet,cats:X.cats,snake:X.games.snake,uno:X.games.uno,rx:X.games.rx,p0:X.games.p0,p1:X.games.p1};}
 function applyReg(k,v,t){
   if(k==='app')S.appName=v;
   else if(k==='c0'||k==='c1'){var i=+k.charAt(1);S.couples[i].name=v[0];S.couples[i].emoji=v[1];S.couples[i].photo=v[2]||'';}
   else if(k==='pet')S.pet=cloneJ(v);
   else if(k==='cats')S.cats=cloneJ(v);
-  else if(k==='snake'||k==='uno'||k==='rx')S.games[k]=v==null?null:cloneJ(v);
+  else if(k==='snake'||k==='uno'||k==='rx'||k==='p0'||k==='p1')S.games[k]=v==null?null:cloneJ(v);
   S.reg[k]={h:JSON.stringify(v==null?null:v),t:t};
 }
 function recalc(X){[0,1].forEach(function(i){X.couples[i].points=Math.max(0,X.ledger.reduce(function(a,e){return e.who===i?a+e.d:a;},0));});}
@@ -505,7 +514,7 @@ function mergeIn(R){
   (R.history||[]).forEach(function(h){if(!hs[h.id]){S.history.push(h);hs[h.id]=1;}});
   S.history.sort(function(a,b){return b.day-a.day;});S.history=S.history.slice(0,120);
   S.day=Math.max(S.day,R.day||1);
-  ['snake','uno'].forEach(function(k){var a=S.games.stats[k]||[0,0],b=(R.games.stats||{})[k]||[0,0];S.games.stats[k]=[Math.max(a[0],b[0]),Math.max(a[1],b[1])];});
+  ['snake','uno','suit','quiz'].forEach(function(k){var a=S.games.stats[k]||[0,0],b=(R.games.stats||{})[k]||[0,0];S.games.stats[k]=[Math.max(a[0],b[0]),Math.max(a[1],b[1])];});
   var rl=regVals(S),rr=regVals(R);
   Object.keys(rl).forEach(function(k){var a=S.reg[k]||{t:0},b=(R.reg||{})[k];if(b&&b.t>a.t)applyReg(k,rr[k],b.t);});
   recalc(S);fixCaches();
@@ -543,7 +552,7 @@ var BADGES=[
 {id:'k7',e:'💞',n:'Kompak seminggu',d:'Streak berdua 7 hari',b:50,f:function(){return bestStreak('both')>=7;}},
 {id:'lv5',e:'🎖️',n:'Level 5',d:'Capai level 5',b:50,f:function(i){return lvl(xpOf(i)).l>=5;}},
 {id:'lv10',e:'🥇',n:'Level 10',d:'Capai level 10',b:150,f:function(i){return lvl(xpOf(i)).l>=10;}},
-{id:'gw',e:'🎮',n:'Juara game',d:'Menang 1 game',b:15,f:function(i){return GM().stats.snake[i]+GM().stats.uno[i]>=1;}},
+{id:'gw',e:'🎮',n:'Juara game',d:'Menang 1 game',b:15,f:function(i){var t=GM().stats;return t.snake[i]+t.uno[i]+dstats('suit')[i]+dstats('quiz')[i]>=1;}},
 {id:'sh',e:'🛍️',n:'Belanja pertama',d:'Tukar 1 hadiah',b:10,f:function(i){return S.vouchers.some(function(v){return v.owner===i;});}},
 {id:'pet',e:'🐾',n:'Pet dewasa',d:'Pet capai tahap Dewasa',b:50,f:function(){return petStage().i>=4;}}
 ];
@@ -597,6 +606,7 @@ function rtMerge(raw){
   mergeIn(normalize(d));S.active=myId==null?0:myId;checkBadges(false);
   if(stateKey()!==before){
     var ev=gEvents(g0);
+    duelSweep();
     save();if(modal){renderHeader();renderNav();}else render();
     toast(ev||'Data pasangan masuk 🔄');
   }
@@ -1207,9 +1217,10 @@ function sendRx(e){
   var n=Date.now();if(n-rxLast<700)return;rxLast=n;
   GM().rx={id:uid(),by:S.active,e:e,t:n};save();showRx(e);buzz(15);
 }
-function myTurns(){var n=0;['snake','uno'].forEach(function(k){var g=GM()[k];if(g&&!g.over&&g.turn===S.active)n++;});return n;}
+function myTurns(){var n=0;['snake','uno'].forEach(function(k){var g=GM()[k];if(g&&!g.over&&g.turn===S.active)n++;});['suit','quiz'].forEach(function(k){var d=duel(k);if(d&&d.needMe)n++;});return n;}
 function gsnap(){
   var o={};['snake','uno'].forEach(function(k){var g=GM()[k];o[k]=g?{id:g.id,turn:g.turn,over:!!g.over}:null;});
+  ['suit','quiz'].forEach(function(k){var d=duel(k);o[k]=d?{sid:d.sid,need:d.needMe,over:d.over}:null;});
   o.rx=GM().rx?GM().rx.id:'';return o;
 }
 function gEvents(o){
@@ -1224,6 +1235,13 @@ function gEvents(o){
     if(g.over&&!p.over)msg=msg||(g.winner===me?'🏆 Kamu menang '+gn+'!':'🎮 '+nm(1-me)+' menang '+gn);
     else if(!g.over&&g.turn===me&&p.turn!==me)msg=msg||('🎮 Giliranmu main '+gn+'!');
   });
+  ['suit','quiz'].forEach(function(k){
+    var d=duel(k),p=o[k],gn=k==='suit'?'Suit':'Kuis Kenal Pasangan';
+    if(!d)return;
+    if(!p||p.sid!==d.sid){if(!d.over)msg=msg||('🎮 '+nm(1-me)+' mengajak main '+gn+(d.needMe?'. Giliranmu!':''));return;}
+    if(d.over&&!p.over)msg=msg||('🎮 Hasil '+gn+' sudah keluar');
+    else if(d.needMe&&!p.need)msg=msg||('🎮 '+nm(1-me)+' sudah memilih. Giliranmu main '+gn+'!');
+  });
   var rx=GM().rx;if(rx&&rx.id!==o.rx&&rx.by!==me)showRx(rx.e);
   if(msg)buzz([40,60,40]);
   return msg;
@@ -1231,6 +1249,8 @@ function gEvents(o){
 
 /* --- Lobi --- */
 function gstat(k){
+  var dd=duelOf(k);
+  if(k==='suit'||k==='quiz'){if(!dd)return {t:'Siap main',on:false};if(dd.over)return {t:'Selesai',on:false};return dd.needMe?{t:'Giliranmu',on:true}:{t:'Menunggu '+nm(1-S.active),on:false};}
   var g=GM()[k];
   if(!g)return {t:'Siap main',on:false};
   if(g.over)return {t:'Selesai',on:false};
@@ -1240,13 +1260,15 @@ function vGames(){
   var G=GM(),st=G.stats;
   var h='<div class="head"><h1>Main Berdua</h1></div>';
   if(!live())h+='<div class="card" style="margin-bottom:10px"><p><b>Giliran belum berpindah otomatis.</b></p><p class="muted">'+(RT.cfg?'Sinkron sedang offline. Cek internet di kedua HP.':'Aktifkan Sinkron otomatis di Pengaturan supaya tidak perlu kirim kode tiap giliran.')+'</p>'+(RT.cfg?'':'<div class="row" style="margin-top:8px"><button class="btn small" data-action="tab" data-t="settings">Buka Pengaturan</button></div>')+'</div>';
-  h+='<div class="gtiles">'+[['snake','🐍','Ular Tangga'],['uno','🃏','Uno Couple']].map(function(x){
-    var s=gstat(x[0]),r=st[x[0]];
+  h+='<div class="gtiles">'+[['snake','🐍','Ular Tangga'],['uno','🃏','Uno Couple'],['suit','✊','Suit'],['quiz','💞','Kuis Kenal']].map(function(x){
+    var s=gstat(x[0]),r=(x[0]==='suit'||x[0]==='quiz')?dstats(x[0]):st[x[0]];
     return '<button class="gtile" data-action="sub" data-k="gsub" data-v="'+x[0]+'" aria-pressed="'+(ui.gsub===x[0])+'"><span class="gi" aria-hidden="true">'+x[1]+'</span><b>'+x[2]+'</b><span class="rec">'+esc(em(0))+' '+r[0]+' : '+r[1]+' '+esc(em(1))+'</span><span class="gpill'+(s.on?' on':'')+'">'+esc(s.t)+'</span></button>';
   }).join('')+'</div>';
-  var body=ui.gsub==='snake'?vSnake():vUno();
-  var g=G[ui.gsub==='snake'?'snake':'uno'];
-  if(g&&!g.over)body+='<div class="rxbar" role="group" aria-label="Kirim reaksi ke pasangan">'+['❤️','😂','😈','👏','🔥','😭'].map(function(e){return '<button data-action="rx" data-e="'+e+'" aria-label="Reaksi '+e+'">'+e+'</button>';}).join('')+'</div>';
+  var gk=ui.gsub||'snake',body=({snake:vSnake,uno:vUno,suit:vSuit,quiz:vQuiz})[gk]();
+  var act;
+  if(gk==='snake'||gk==='uno'){var g=G[gk];act=g&&!g.over;}
+  else{var dd=duel(gk);act=dd&&!dd.over&&ui.dsetup!==gk;}
+  if(act)body+='<div class="rxbar" role="group" aria-label="Kirim reaksi ke pasangan">'+['❤️','😂','😈','👏','🔥','😭'].map(function(e){return '<button data-action="rx" data-e="'+e+'" aria-label="Reaksi '+e+'">'+e+'</button>';}).join('')+'</div>';
   return h+body;
 }
 function pstrip(g,kind){
@@ -1262,12 +1284,17 @@ function tbanner(g,my,msg){
   return '<div class="tbanner" role="status">Menunggu '+esc(nm(g.turn))+'<small>'+(live()?'Otomatis, tidak perlu kirim apa pun':'Belum Live. Tekan tombol di bawah setelah pasangan selesai')+'</small></div>'+(live()?'':'<div class="row center" style="margin-bottom:8px"><button class="btn" data-action="sync-open">🔄 Terima giliran dari '+esc(nm(g.turn))+'</button></div>');
 }
 function setupHTML(kind){
-  var c=GM().cfg,sn=kind==='snake';
-  var rules=sn?['Lempar dadu bergantian. Angka 6 dapat giliran lagi.','Tertinggal 12 kotak atau lebih: dadu terbaik dari 2 lemparan.','🪜 Tangga naik, 🐍 ular turun.','⭐ +10 poin • 🎁 voucher gratis dari katalog hadiah','😈 kena roda hukuman • 💌 tantangan manis, kalian berdua +5 poin','🔄 tukar posisi dengan pasangan']:['Tiap HP hanya menampilkan kartumu sendiri.','Cocokkan warna atau angka dengan kartu di tengah.','Tidak ada yang cocok? Ketuk tumpukan untuk ambil kartu.','🎲 Kartu Hukuman: lawan langsung memutar roda hukuman','🎁 Kartu Bonus: kamu dapat +15 poin','🔄 Kartu Tukar: tukar seluruh kartu di tangan dengan lawan'];
-  return '<div class="card"><h2 style="padding:0">'+(sn?'🐍 Ular Tangga Berdua':'🃏 Uno Couple')+'</h2><p class="muted">'+(sn?'Papan 36 kotak. Siapa duluan sampai 🏁 menang.':'Habiskan kartu lebih dulu untuk menang.')+'</p>'
-   +'<details style="margin-top:10px"><summary>Aturan dan kotak spesial</summary><ul class="rules">'+rules.map(function(r){return '<li>'+r+'</li>';}).join('')+'</ul></details>'
+  var c=GM().cfg;
+  var M={
+    snake:{t:'🐍 Ular Tangga Berdua',d:'Papan 36 kotak. Siapa duluan sampai 🏁 menang.',pen:true,r:['Lempar dadu bergantian. Angka 6 dapat giliran lagi.','Tertinggal 12 kotak atau lebih: dadu terbaik dari 2 lemparan.','🪜 Tangga naik, 🐍 ular turun.','⭐ +10 poin • 🎁 voucher gratis dari katalog hadiah','😈 kena roda hukuman • 💌 tantangan manis, kalian berdua +5 poin','🔄 tukar posisi dengan pasangan']},
+    uno:{t:'🃏 Uno Couple',d:'Habiskan kartu lebih dulu untuk menang.',pen:true,r:['Tiap HP hanya menampilkan kartumu sendiri.','Cocokkan warna atau angka dengan kartu di tengah.','Tidak ada yang cocok? Ketuk tumpukan untuk ambil kartu.','🎲 Kartu Hukuman: lawan langsung memutar roda hukuman','🎁 Kartu Bonus: kamu dapat +15 poin','🔄 Kartu Tukar: tukar seluruh kartu di tangan dengan lawan']},
+    suit:{t:'✊ Suit Berdua',d:'Dua-duanya memilih diam-diam, hasil dibuka bersamaan. Siapa duluan menang 2 ronde.',pen:true,r:['Batu menang atas gunting, gunting atas kertas, kertas atas batu.','Seri diulang.','Pilihan pasangan baru terlihat setelah kamu memilih juga.']},
+    quiz:{t:'💞 Kuis Kenal Pasangan',d:'Enam pertanyaan, bergantian. Satu orang menjawab tentang dirinya, satunya menebak.',pen:false,r:['Tebakan benar: +2 poin untuk penebak.','Tebakan benar terbanyak menang taruhan.','Seri: kalian berdua +5 poin.']}
+  }[kind];
+  return '<div class="card"><h2 style="padding:0">'+M.t+'</h2><p class="muted">'+M.d+'</p>'
+   +'<details style="margin-top:10px"><summary>Aturan</summary><ul class="rules">'+M.r.map(function(r){return '<li>'+r+'</li>';}).join('')+'</ul></details>'
    +'<p style="font-weight:800;margin:14px 0 6px">Taruhan poin</p><div class="chips">'+[0,10,20,50].map(function(v){return '<button class="fchip" data-action="gcfg-stake" data-v="'+v+'" aria-pressed="'+(c.stake===v)+'">'+(v?'⭐ '+v:'Tanpa taruhan')+'</button>';}).join('')+'</div>'
-   +'<div class="chips"><button class="fchip" data-action="gcfg-pen" aria-pressed="'+c.pen+'">😈 Yang kalah memutar roda hukuman</button></div>'
+   +(M.pen?'<div class="chips"><button class="fchip" data-action="gcfg-pen" aria-pressed="'+c.pen+'">😈 Yang kalah memutar roda hukuman</button></div>':'')
    +'<p class="muted" style="margin-top:6px">Pemenang mengambil poin taruhan dari lawan.</p>'
    +'<button class="btn primary big" style="width:100%;margin-top:10px" data-action="'+kind+'-start">Mulai main</button></div>';
 }
@@ -1282,6 +1309,164 @@ function gameWin(kind,me){
   var fin=function(){render();handoff('Permainan selesai. Kirim hasilnya ke pasangan.');};
   gcont=function(){if(g.pen)punishFor(lose,'Kalah main '+game,'spin',fin,false,'g'+kind+'-'+(g.id||'')+'-'+lose);else fin();};
   openModal('<h2 class="center" style="padding:0">🏆 '+esc(gname(me))+' menang!</h2><p class="center muted" style="margin-top:8px">'+(g.stake?(amt?'+'+amt+' poin diambil dari '+esc(nm(lose))+'.':esc(nm(lose))+' tidak punya poin untuk dipertaruhkan.'):'Tanpa taruhan poin.')+'</p>'+(g.pen?'<p class="center" style="margin-top:6px">'+esc(gname(lose))+' kena roda hukuman 😈</p>':'')+'<div class="row center" style="margin-top:16px"><button class="btn primary big" data-action="gcont">Lanjut</button></div>',{locked:true,nofocus:true});
+}
+
+/* --- Duel: Suit dan Kuis. Dua HP memilih sendiri, hasil dibuka bersama. Tiap HP hanya menulis register miliknya (p0 atau p1). --- */
+var SUIT=[['✊','Batu'],['✌️','Gunting'],['🖐️','Kertas']];
+var QZ=[
+{q:'Kalau libur, {n} paling suka…',o:['Rebahan di rumah','Jalan-jalan','Kulineran','Nonton atau main game']},
+{q:'Makanan yang paling susah ditolak {n}?',o:['Nasi goreng atau mi','Ayam goreng','Seafood atau bakso','Camilan manis']},
+{q:'Kapan {n} paling semangat?',o:['Pagi','Siang','Sore','Malam']},
+{q:'Kalau lagi stres, {n} biasanya…',o:['Tidur','Makan','Menyendiri','Cerita ke orang']},
+{q:'Liburan impian {n}?',o:['Pantai','Gunung','Kota besar','Luar negeri']},
+{q:'Minuman andalan {n}?',o:['Kopi','Teh','Boba atau susu','Air putih']},
+{q:'Yang paling bikin {n} kesal?',o:['Telat','Chat tidak dibalas','Suara berisik','Barang berantakan']},
+{q:'Genre film favorit {n}?',o:['Romantis','Horor','Komedi','Aksi']},
+{q:'Hewan yang paling disukai {n}?',o:['Kucing','Anjing','Kura-kura atau reptil','Burung atau ikan']},
+{q:'Hadiah yang paling disukai {n}?',o:['Barang','Makanan','Pengalaman bareng','Surat atau tulisan']},
+{q:'Kalau berantem, {n} biasanya…',o:['Diam dulu','Langsung bicara','Minta maaf duluan','Menunggu dibujuk']},
+{q:'Hari ideal {n}?',o:['Di rumah seharian','Piknik atau jalan','Makan di luar','Main bareng teman']},
+{q:'Musik yang paling sering didengar {n}?',o:['Pop','Hip hop','Dangdut atau campursari','Akustik atau instrumental']},
+{q:'Biasanya {n} tidur jam berapa?',o:['Sebelum jam 10','Jam 10 sampai 12','Lewat tengah malam','Tidak tentu']},
+{q:'Kalau menang undian 10 juta, {n} akan…',o:['Menabung','Traktir orang','Belanja','Liburan']},
+{q:'Warna favorit {n}?',o:['Merah atau pink','Biru','Hijau','Hitam atau abu']}
+];
+function hrand(str){var h=1779033703^str.length,i;for(i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296;};}
+function qOrder(sid){var r=hrand(String(sid)),a=QZ.map(function(_,i){return i;}),i,j,t;for(i=a.length-1;i>0;i--){j=Math.floor(r()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}return a.slice(0,6);}
+function duel(kind){
+  var me=S.active,P=[S.games.p0,S.games.p1],c=P.filter(function(x){return x&&x.kind===kind&&x.sid;});
+  if(!c.length)return null;
+  var s=c.sort(function(a,b){return b.ts-a.ts;})[0];
+  if(P.some(function(x){return x&&x.sid&&x.kind!==kind&&x.ts>s.ts;}))return null;
+  var mine=P[me]&&P[me].sid===s.sid?P[me]:null,theirs=P[1-me]&&P[1-me].sid===s.sid?P[1-me]:null;
+  var d={sid:s.sid,kind:kind,stake:s.stake,amt:s.amt,pen:s.pen,ts:s.ts,P:[[],[]],fin:!!(mine&&mine.fin)};
+  d.P[me]=mine?mine.picks:[];d.P[1-me]=theirs?theirs.picks:[];
+  var a=d.P[0],b=d.P[1],n=Math.min(a.length,b.length),rounds=[],i,sc=[0,0];
+  if(kind==='suit'){
+    for(i=0;i<n;i++){
+      var x=a[i],y=b[i],win=x===y?-1:((y-x+3)%3===1?0:1);
+      rounds.push({a:x,b:y,win:win});if(win>=0)sc[win]++;
+      if(sc[0]>=2||sc[1]>=2)break;
+    }
+    d.over=sc[0]>=2||sc[1]>=2;d.winner=d.over?(sc[0]>=2?0:1):null;
+  }else{
+    var ord=qOrder(d.sid);
+    for(i=0;i<n&&i<6;i++){
+      var T=i%2,G=1-T,truth=(T===0?a:b)[i],guess=(G===0?a:b)[i],ok=truth===guess;
+      rounds.push({q:ord[i],T:T,truth:truth,guess:guess,ok:ok});if(ok)sc[G]++;
+    }
+    d.ord=ord;d.over=rounds.length>=6;d.winner=d.over?(sc[0]===sc[1]?-1:(sc[0]>sc[1]?0:1)):null;
+  }
+  d.rounds=rounds;d.score=sc;d.cur=rounds.length;
+  d.myPicked=d.P[me].length>d.cur;
+  d.needMe=!d.over&&!d.myPicked;
+  return d;
+}
+function dstats(k){
+  var seen={},o=[0,0];
+  [GM().p0,GM().p1].forEach(function(x){if(!x||!x.res)return;Object.keys(x.res).forEach(function(id){var v=x.res[id];if(v&&v.k===k&&!seen[id]){seen[id]=1;if(v.w===0||v.w===1)o[v.w]++;}});});
+  return o;
+}
+function duelOf(k){return (k==='suit'||k==='quiz')?duel(k):null;}
+function duelStart(kind){
+  var c=GM().cfg,me=S.active,amt=Math.max(0,Math.min(c.stake,S.couples[0].points,S.couples[1].points));
+  var old=GM()['p'+me];
+  GM()['p'+me]={sid:uid(),kind:kind,stake:c.stake,amt:amt,pen:kind==='suit'?c.pen:false,ts:Date.now(),picks:[],fin:false,res:old&&old.res?old.res:{}};
+  ui.dsetup=null;ui.dseen=null;save();render();
+  handoff('Permainan dimulai. Kirim ke pasangan supaya dia bisa ikut memilih.');
+}
+function duelPick(v){
+  var d=duelOf(ui.gsub);if(!d||d.over||!d.needMe)return;
+  var me=S.active,r=GM()['p'+me];
+  if(!r||r.sid!==d.sid)r=GM()['p'+me]={sid:d.sid,kind:d.kind,stake:d.stake,amt:d.amt,pen:d.pen,ts:d.ts,picks:[],fin:false,res:r&&r.res?r.res:{}};
+  if(r.picks.length!==d.cur)return;
+  r.picks.push(v);save();render();buzz(15);
+  handoff('Pilihanmu tersimpan. Kirim ke pasangan supaya hasilnya bisa dibuka.');
+}
+function duelFinal(d){
+  if(!d||!d.over||d.fin)return;
+  var me=S.active,r=GM()['p'+me],k=d.kind,w=d.winner,l;
+  if(!r||r.sid!==d.sid)return;
+  if(k==='quiz')d.rounds.forEach(function(x,i){if(x.ok)addPts(1-x.T,2,'Tebakan benar di kuis',0,'qz'+d.sid+'-'+i);});
+  if(w===-1){addPts(0,5,'Kuis seri',0,'qs'+d.sid+'-0');addPts(1,5,'Kuis seri',0,'qs'+d.sid+'-1');}
+  else{
+    l=1-w;
+    if(d.amt>0){addPts(l,-d.amt,'Kalah taruhan',0,'dl'+d.sid);addPts(w,d.amt,'Menang taruhan',0,'dw'+d.sid);}
+  }
+  r.res=r.res||{};r.res[d.sid]={k:k,w:w};var ks=Object.keys(r.res);if(ks.length>40)delete r.res[ks[0]];
+  r.fin=true;checkBadges(true);save();
+  if(w===me){confetti(null,null,90);buzz([60,50,60,50,120]);}
+  var kn=k==='suit'?'Suit':'Kuis';
+  if(w>=0&&l===me&&d.pen&&!modal)setTimeout(function(){if(!modal)punishFor(me,'Kalah main '+kn,'spin',function(){render();},false,'g'+k+'-'+d.sid+'-'+me);},900);
+  setTimeout(function(){render();},40);
+}
+function duelSweep(){['suit','quiz'].forEach(function(k){var d=duel(k);if(d&&d.over&&!d.fin)duelFinal(d);});}
+function duelReveal(){
+  if(ui.tab!=='games')return;
+  var d=duelOf(ui.gsub);if(!d)return;
+  var key=d.sid+':'+d.rounds.length,prev=ui.dseen;ui.dseen=key;
+  if(!prev||prev.split(':')[0]!==d.sid||!d.rounds.length)return;
+  if(+prev.split(':')[1]>=d.rounds.length)return;
+  var x=d.rounds[d.rounds.length-1],me=S.active;
+  if(d.kind==='suit')gfx(SUIT[x.a][0]+SUIT[x.b][0],x.win<0?'Seri, ulang!':(x.win===me?'Kamu menang ronde!':nm(x.win)+' menang ronde'));
+  else gfx(x.ok?'🎯':'🤔',x.ok?'Tebakan benar! +2 poin':'Belum cocok');
+  buzz(25);
+}
+function dstrip(d){
+  return '<div class="pstrip">'+[0,1].map(function(i){
+    var picked=d.P[i].length>d.cur,sub=d.kind==='suit'?'Menang '+d.score[i]+' dari 2':d.score[i]+' tebakan benar',pc=d.kind==='suit'?d.score[i]/2:d.score[i]/3;
+    return '<div class="pl'+(!d.over&&!picked?' on':'')+'" style="--c:var(--p'+i+')"><span class="pav" aria-hidden="true">'+av(i,34)+'</span><span class="pt"><b>'+esc(nm(i))+'</b><small>'+(i===S.active?'Kamu • ':'')+sub+'</small><span class="pbar"><i style="width:'+Math.min(100,Math.round(pc*100))+'%"></i></span></span></div>';
+  }).join('')+'</div>';
+}
+function dwait(d){
+  var o=1-S.active;
+  return '<div class="tbanner" role="status">Menunggu '+esc(nm(o))+' memilih<small>'+(live()?'Otomatis, hasil dibuka bersama':'Belum Live. Tekan tombol di bawah setelah pasangan selesai')+'</small></div>'+(live()?'':'<div class="row center" style="margin-bottom:8px"><button class="btn" data-action="sync-open">🔄 Terima pilihan dari '+esc(nm(o))+'</button></div>');
+}
+function qtxt(qi,T){var n=T===S.active?'kamu':nm(T);return QZ[qi].q.replace('{n}',esc(n));}
+function duelResult(d){
+  var w=d.winner,k=d.kind,st=dstats(k),h='<div class="card center"><div class="wheel-preview" aria-hidden="true">'+(w===-1?'🤝':'🏆')+'</div><h2 style="padding:0">'+(w===-1?'Seri! Kalian kompak':esc(gname(w))+' menang!')+'</h2>';
+  h+='<p class="muted">Skor kalian '+esc(em(0))+' '+st[0]+' : '+st[1]+' '+esc(em(1))+'</p>';
+  if(k==='quiz'){var tot=d.score[0]+d.score[1];h+='<p style="font-weight:800;font-size:1.3rem;margin:8px 0">Kecocokan '+Math.round(tot/6*100)+'%</p><p class="muted">'+esc(nm(0))+' menebak '+d.score[0]+' dari 3, '+esc(nm(1))+' menebak '+d.score[1]+' dari 3. Tiap tebakan benar +2 poin.</p>';}
+  else h+='<p class="muted">Skor akhir '+d.score[0]+' : '+d.score[1]+'</p>';
+  if(w===-1)h+='<p class="muted">Seri: kalian berdua +5 poin.</p>';
+  else if(d.amt>0)h+='<p class="muted">Taruhan ⭐ '+d.amt+' pindah ke '+esc(nm(w))+(d.pen&&k==='suit'?'. Yang kalah memutar roda hukuman.':'.')+'</p>';
+  h+='<button class="btn primary big" style="margin-top:12px" data-action="duel-new" data-k="'+k+'">Main lagi</button></div>';
+  if(k==='quiz'){
+    h+='<details style="margin-top:10px"><summary>Rekap jawaban</summary><ul class="rules">'+d.rounds.map(function(x){
+      var q=QZ[x.q];return '<li>'+qtxt(x.q,x.T)+' Jawaban: <b>'+esc(q.o[x.truth])+'</b>. Tebakan '+esc(nm(1-x.T))+': '+esc(q.o[x.guess])+(x.ok?' ✓':'')+'</li>';
+    }).join('')+'</ul></details>';
+  }
+  return h;
+}
+function vSuit(){
+  var d=duel('suit');
+  if(!d||ui.dsetup==='suit')return setupHTML('suit');
+  if(d.over)return duelResult(d);
+  var h=dstrip(d);
+  if(d.rounds.length){var x=d.rounds[d.rounds.length-1];h+='<div class="card center"><div class="vs" aria-hidden="true"><span>'+SUIT[x.a][0]+'</span><small>lawan</small><span>'+SUIT[x.b][0]+'</span></div><p style="font-weight:800" role="status">'+(x.win<0?'Ronde '+d.rounds.length+' seri. Ulang!':(x.win===S.active?'Kamu menang ronde '+d.rounds.length:esc(nm(x.win))+' menang ronde '+d.rounds.length))+'</p><p class="muted">'+esc(nm(0))+' '+SUIT[x.a][1]+' • '+esc(nm(1))+' '+SUIT[x.b][1]+'</p></div>';}
+  if(d.needMe){
+    h+='<p class="center" style="font-weight:800;margin:14px 0 4px">Ronde '+(d.cur+1)+'. Pilih jurusmu</p><div class="suitrow">'+SUIT.map(function(s,i){return '<button class="suitbtn" data-action="duel-pick" data-v="'+i+'" aria-label="'+s[1]+'"><span aria-hidden="true">'+s[0]+'</span><small>'+s[1]+'</small></button>';}).join('')+'</div><p class="muted center">Pilihan pasangan baru terlihat setelah kamu memilih.</p>';
+  }else{
+    h+='<div class="card center" style="margin-top:10px"><p class="muted">Pilihanmu terkunci</p><div style="font-size:3rem" aria-hidden="true">'+SUIT[d.P[S.active][d.cur]][0]+'</div></div>'+dwait(d);
+  }
+  return h;
+}
+function vQuiz(){
+  var d=duel('quiz');
+  if(!d||ui.dsetup==='quiz')return setupHTML('quiz');
+  if(d.over)return duelResult(d);
+  var me=S.active,h=dstrip(d);
+  if(d.rounds.length){
+    var x=d.rounds[d.rounds.length-1],q=QZ[x.q];
+    h+='<div class="card" role="status"><p class="muted">'+qtxt(x.q,x.T)+'</p><p style="margin-top:6px">Jawaban: <b>'+esc(q.o[x.truth])+'</b></p><p>Tebakan '+(1-x.T===me?'kamu':esc(nm(1-x.T)))+': <b>'+esc(q.o[x.guess])+'</b></p><p style="font-weight:800;margin-top:6px">'+(x.ok?'🎯 Cocok! +2 poin untuk '+esc(nm(1-x.T)):'🤔 Belum cocok')+'</p></div>';
+  }
+  var qi=d.ord[d.cur],T=d.cur%2,q2=QZ[qi],amT=T===me;
+  h+='<p class="center" style="font-weight:800;margin:14px 0 2px">Pertanyaan '+(d.cur+1)+' dari 6</p><div class="card"><p style="font-weight:800;font-size:1.05rem">'+qtxt(qi,T)+'</p><p class="muted" style="margin-top:4px">'+(amT?'Jawab tentang dirimu sendiri.':'Tebak jawaban '+esc(nm(T))+'.')+'</p>';
+  if(d.needMe)h+='<div class="qopts">'+q2.o.map(function(o,i){return '<button class="qopt" data-action="duel-pick" data-v="'+i+'">'+esc(o)+'</button>';}).join('')+'</div>';
+  else h+='<p style="margin-top:8px">Pilihanmu: <b>'+esc(q2.o[d.P[me][d.cur]])+'</b></p>';
+  h+='</div>';
+  if(!d.needMe)h+=dwait(d);
+  return h;
 }
 
 /* --- Ular Tangga --- */
@@ -1309,6 +1494,7 @@ function placeTok(g,i,pos){
   });
 }
 function afterGames(){
+  duelSweep();duelReveal();
   var g=GM().snake;
   if(!g||ui.gsub!=='snake'||!ui.tk||ui.tk.id!==g.id)return;
   if(!(ui.tk.p[0]!==g.pos[0]||ui.tk.p[1]!==g.pos[1]))return;
@@ -1506,6 +1692,10 @@ function unoSkip(){var u=GM().uno,t=u.turn;if(!u.drew||t!==S.active)return;u.dre
 
 Object.assign(actions,{
   'rx':function(el){sendRx(el.dataset.e);},
+  'suit-start':function(){duelStart('suit');},
+  'quiz-start':function(){duelStart('quiz');},
+  'duel-pick':function(el){duelPick(+el.dataset.v);},
+  'duel-new':function(el){ui.dsetup=el.dataset.k;render();},
   'gcfg-stake':function(el){GM().cfg.stake=+el.dataset.v;save();render();},
   'gcfg-pen':function(){GM().cfg.pen=!GM().cfg.pen;save();render();},
   'gcont':function(){var f=gcont;gcont=null;closeModal();if(f)f();},
