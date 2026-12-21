@@ -551,6 +551,31 @@ button.pile.go{box-shadow:0 0 0 4px var(--primary),0 6px 12px rgba(0,0,0,.3),ins
 .qopts{display:grid;gap:8px;margin-top:10px}
 .qopt{min-height:48px;padding:10px 14px;border-radius:14px;text-align:left;background:var(--surface);border:1.5px solid var(--line);font-weight:700;color:var(--text)}
 .qopt:active{border-color:var(--primary);background:var(--surface2)}
+.board{border:5px solid #8a5a2b;border-radius:20px;background:linear-gradient(#0000,#0000),var(--surface)}
+.sq{overflow:hidden}
+.sq small{font-size:.6rem;top:2px;left:3px}
+.sq small{z-index:1;background:color-mix(in srgb,var(--surface) 78%,transparent);padding:0 2px;border-radius:4px}
+.sq .ic{position:relative;z-index:1}
+.sq .tg{position:absolute;bottom:1px;right:3px;font-size:.56rem;font-style:normal;font-weight:800;line-height:1}
+.sq .tg.up{color:#2e7d32}.sq .tg.dn{color:#c62828}
+.sq .ic{font-size:clamp(.9rem,4.4vw,1.3rem)}
+.sq.sp-star{background:color-mix(in srgb,#f5b800 26%,var(--surface))}
+.sq.sp-devil{background:color-mix(in srgb,#8e24aa 24%,var(--surface))}
+.sq.sp-gift{background:color-mix(in srgb,#e53935 20%,var(--surface))}
+.sq.sp-love{background:color-mix(in srgb,#ec407a 24%,var(--surface))}
+.sq.sp-swap{background:color-mix(in srgb,#039be5 22%,var(--surface))}
+.sq.sp-shield{background:color-mix(in srgb,#43a047 24%,var(--surface))}
+.sq.sp-dash{background:color-mix(in srgb,#fb8c00 26%,var(--surface))}
+.sq.sp-talk{background:color-mix(in srgb,#00acc1 22%,var(--surface))}
+.sq.land{animation:land .6s ease-out}
+@keyframes land{0%{box-shadow:inset 0 0 0 3px var(--primary);filter:brightness(1.25)}100%{box-shadow:inset 0 0 0 .5px var(--line);filter:none}}
+.tk.n8{width:9.4%}
+.tk.slide{transition:left .8s cubic-bezier(.5,0,.2,1),top .8s cubic-bezier(.5,0,.2,1)}
+.tk .tkf.hop{animation:hop .23s ease-out}
+@keyframes hop{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-35%) scale(1.15)}100%{transform:translateY(0) scale(1)}}
+.die.landed svg{animation:dland .35s ease-out}
+@keyframes dland{0%{transform:scale(1.25)}60%{transform:scale(.94)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.sq.land,.tk .tkf.hop,.die.landed svg{animation:none}.tk.slide{transition:none}}
 @media (prefers-reduced-motion:reduce){.die.rolling svg,.gfx,.rxpop{animation:none}.tk{transition:none}}
 </style>
 <nav class="bottom" aria-label="Navigasi utama"><div class="in" id="nav"></div></nav>
@@ -1408,6 +1433,15 @@ var DIE=['⚀','⚁','⚂','⚃','⚄','⚅'];
 var LAD={2:13,9:20,17:28,22:31},SNK={15:4,26:10,33:21,35:24};
 var SPS={5:'star',25:'star',7:'devil',19:'devil',32:'devil',29:'gift',12:'love',23:'love',18:'swap'};
 var SPI={star:'⭐',devil:'😈',gift:'🎁',love:'💌',swap:'🔄'};
+var B6={N:6,T:36,LAD:LAD,SNK:SNK,SPS:SPS,cu:12};
+var B8={N:8,T:64,cu:16,
+ LAD:{3:17,12:26,21:39,30:45,41:56,47:60},
+ SNK:{24:6,35:16,44:28,52:33,58:37,62:49},
+ SPS:{9:'star',34:'star',14:'devil',29:'devil',54:'devil',19:'gift',50:'gift',10:'love',42:'love',31:'swap',53:'swap',5:'shield',23:'shield',46:'shield',18:'dash',38:'dash',8:'talk',27:'talk',36:'talk',57:'talk'}};
+SPI.shield='🛡️';SPI.dash='⚡';SPI.talk='💬';
+var TALK=['Kapan kalian membayangkan siap menikah, dan apa yang perlu disiapkan dulu?','Seperti apa rumah pertama impian kalian?','Berapa anak yang kalian inginkan, dan kapan?','Bagaimana pembagian tugas rumah yang adil menurut kalian?','Siapa yang mengatur uang bulanan, dan bagaimana caranya?','Apa satu kebiasaan pasangan yang ingin kamu pahami lebih dalam?','Bagaimana kalian ingin menyelesaikan pertengkaran di rumah tangga nanti?','Apa mimpi karier masing-masing dalam 5 tahun ke depan?','Bagaimana kalian membagi waktu untuk dua keluarga besar?','Apa hal kecil dari pasangan yang paling membuatmu merasa dicintai?','Apa yang kamu takutkan tentang masa depan kita?','Tradisi apa dari keluargamu yang ingin kamu bawa ke rumah tangga kita?','Bagaimana kita menabung untuk tujuan besar bersama?','Apa yang kamu butuhkan dariku saat sedang berat?'];
+function BD(g){return g&&g.v===2?B8:B6;}
+function sqXY(n,N){N=N||6;var rb=Math.floor((n-1)/N),k=(n-1)%N;return {c:rb%2===0?k:N-1-k,r:N-1-rb};}
 var LOVE=['Peluk pasangan 10 detik 🤗','Sebutkan 3 hal yang kamu syukuri dari pasangan','Kirim pesan manis ke pasangan sekarang','Pijat bahu pasangan selama 1 menit','Ceritakan kenangan paling lucu kalian','Puji pasangan dengan tulus, cukup satu kalimat'];
 var COLN={R:'Merah',Y:'Kuning',G:'Hijau',B:'Biru'},GLY={R:'▲',Y:'●',G:'■',B:'◆'};
 var gcont=null,snakeBusy=false,unoPend=null,unoRect=null,rxLast=0;
@@ -1416,7 +1450,6 @@ function gname(i){return em(i)+' '+nm(i);}
 function refreshGames(){if(ui.tab==='games')render();else{renderHeader();renderNav();}}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function transfer(w,l,stake){var amt=Math.min(stake,S.couples[l].points);if(amt>0){addPts(l,-amt,'Kalah taruhan');addPts(w,amt,'Menang taruhan');}return amt;}
-function sqXY(n){var rb=Math.floor((n-1)/6),k=(n-1)%6;return {c:rb%2===0?k:5-k,r:5-rb};}
 
 /* --- Dasar game: live, getar, efek, reaksi --- */
 function live(){return !!(RT.cfg&&RT.ok);}
@@ -1495,7 +1528,7 @@ function vGames(){
 function pstrip(g,kind){
   return '<div class="pstrip">'+[0,1].map(function(i){
     var on=!g.over&&g.turn===i,sub,bar='';
-    if(kind==='snake'){sub=g.pos[i]?'Kotak '+g.pos[i]:'Di start';bar='<span class="pbar"><i style="width:'+Math.round(g.pos[i]/36*100)+'%"></i></span>';}
+    if(kind==='snake'){sub=(g.pos[i]?'Kotak '+g.pos[i]:'Di start')+(g.sh&&g.sh[i]?', perisai aktif':'');bar='<span class="pbar"><i style="width:'+Math.round(g.pos[i]/BD(g).T*100)+'%"></i></span>';}
     else sub=g.hands[i].length+' kartu';
     return '<div class="pl'+(on?' on':'')+'" style="--c:var(--p'+i+')"><span class="pav" aria-hidden="true">'+av(i,34)+'</span><span class="pt"><b>'+esc(nm(i))+'</b><small>'+(i===S.active?'Kamu • ':'')+sub+'</small>'+bar+'</span></div>';
   }).join('')+'</div>';
@@ -1507,7 +1540,7 @@ function tbanner(g,my,msg){
 function setupHTML(kind){
   var c=GM().cfg;
   var M={
-    snake:{t:'🐍 Ular Tangga Berdua',d:'Papan 36 kotak. Siapa duluan sampai 🏁 menang.',pen:true,r:['Lempar dadu bergantian. Angka 6 dapat giliran lagi.','Tertinggal 12 kotak atau lebih: dadu terbaik dari 2 lemparan.','🪜 Tangga naik, 🐍 ular turun.','⭐ +10 poin • 🎁 voucher gratis dari katalog hadiah','😈 kena roda hukuman • 💌 tantangan manis, kalian berdua +5 poin','🔄 tukar posisi dengan pasangan']},
+    snake:{t:'🐍 Ular Tangga Berdua',d:'Papan 64 kotak. Siapa duluan sampai garis akhir menang.',pen:true,r:['Lempar dadu bergantian. Angka 6 main lagi, tiga kali 6 berturut-turut hangus.','Tertinggal 16 kotak atau lebih: dadu terbaik dari 2 lemparan.','Tangga naik, ular turun. Perisai menahan satu gigitan.','Bintang +10 poin, hadiah voucher gratis, petir main lagi.','Setan: roda hukuman. Surat cinta +5 poin. Obrolan hati +3 poin untuk berdua.','Tukar: posisi kalian bertukar.']},
     uno:{t:'🃏 Uno Couple',d:'Habiskan kartu lebih dulu untuk menang.',pen:true,r:['Tiap HP hanya menampilkan kartumu sendiri. Dek 108 kartu, tiap orang dapat 7.','Cocokkan warna, angka, atau simbol dengan kartu di tengah.','Lewati dan Balik arah: berdua, lawan dilewati. Ambil 2: lawan ambil 2 dan dilewati.','Joker Warna boleh kapan saja. Joker Ambil 4: lawan ambil 4 dan dilewati, tapi boleh menantang. Kalau kamu ternyata masih punya warna yang sedang aktif, kamu yang ambil 4. Kalau tantangan salah, penantang ambil 6.','Tidak ada yang cocok? Ketuk tumpukan. Kartu baru yang cocok boleh langsung dimainkan.','Tinggal 1 kartu: seru UNO sebelum memainkan kartu kedua terakhir. Kalau lupa dan lawan menangkap sebelum dia main, kamu ambil 2.','Kartu pertama bisa kartu aksi dan efeknya berlaku untuk pemain pertama.','Pemenang dapat taruhan, dan nilai kartu sisa lawan dicatat: angka sesuai nilainya, aksi 20, Joker 50.']},
     suit:{t:'✊ Suit Berdua',d:'Dua-duanya memilih diam-diam, hasil dibuka bersamaan. Siapa duluan menang 2 ronde.',pen:true,r:['Batu menang atas gunting, gunting atas kertas, kertas atas batu.','Seri diulang.','Pilihan pasangan baru terlihat setelah kamu memilih juga.']},
     quiz:{t:'💞 Kuis Kenal Pasangan',d:'Enam pertanyaan, bergantian. Satu orang menjawab tentang dirinya, satunya menebak.',pen:false,r:['Tebakan benar: +2 poin untuk penebak.','Tebakan benar terbanyak menang taruhan.','Seri: kalian berdua +5 poin.']}
@@ -1812,21 +1845,26 @@ function dieSVG(n){
   return s+'</svg>';
 }
 function dieHTML(n){return '<div class="die" id="die" role="img" aria-label="'+(n?'Hasil dadu '+n:'Dadu belum dilempar')+'">'+dieSVG(n)+'</div>';}
-function tkPos(n,i,same){
-  if(n<1)return {x:8+(i?9:0),y:93};
-  var q=sqXY(n),x=(q.c+.5)/6*100,y=(q.r+.5)/6*100;
-  if(same)x+=(i?1:-1)*4.4;
+function tkPos(n,i,same,N){
+  N=N||6;
+  if(n<1)return {x:5+(i?7:0),y:95};
+  var q=sqXY(n,N),x=(q.c+.5)/N*100,y=(q.r+.5)/N*100;
+  if(same)x+=(i?1:-1)*(26/N);
   return {x:x,y:y};
 }
-function placeTok(g,i,pos){
+function placeTok(g,i,pos,slide){
+  var N=BD(g).N;
   if(!ui.tk||ui.tk.id!==g.id)ui.tk={id:g.id,p:g.pos.slice()};
   ui.tk.p[i]=pos;
   [0,1].forEach(function(k){
     var el=$('#tk'+k);if(!el)return;
-    var p=ui.tk.p[k],o=ui.tk.p[1-k],q=tkPos(p,k,p===o&&p>0);
+    var p=ui.tk.p[k],o=ui.tk.p[1-k],q=tkPos(p,k,p===o&&p>0,N);
+    if(k===i){el.classList.toggle('slide',!!slide);}
     el.style.left=q.x+'%';el.style.top=q.y+'%';
+    if(k===i&&!slide&&!reduce.matches){var f=el.firstChild;if(f){f.classList.remove('hop');void f.offsetWidth;f.classList.add('hop');}}
   });
 }
+function sqPulse(n){var e=$('#sq'+n);if(!e||reduce.matches)return;e.classList.remove('land');void e.offsetWidth;e.classList.add('land');}
 function afterGames(){
   duelSweep();duelReveal();
   if(ui.gsub==='warung')wAfter();
@@ -1834,97 +1872,125 @@ function afterGames(){
   var g=GM().snake;
   if(!g||ui.gsub!=='snake'||!ui.tk||ui.tk.id!==g.id)return;
   if(!(ui.tk.p[0]!==g.pos[0]||ui.tk.p[1]!==g.pos[1]))return;
-  requestAnimationFrame(function(){requestAnimationFrame(function(){[0,1].forEach(function(i){placeTok(g,i,g.pos[i]);});});});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){[0,1].forEach(function(i){var big=Math.abs(g.pos[i]-ui.tk.p[i])>9;placeTok(g,i,g.pos[i],big);});});});
 }
-function ladderSVG(a,b){
-  var A=sqXY(a),B=sqXY(b),x1=A.c+.5,y1=A.r+.5,x2=B.c+.5,y2=B.r+.5,dx=x2-x1,dy=y2-y1,L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L,px=-uy*.1,py=ux*.1,s='',t;
-  s+='<line x1="'+(x1+px)+'" y1="'+(y1+py)+'" x2="'+(x2+px)+'" y2="'+(y2+py)+'" stroke="#8a5a2b" stroke-width=".06" stroke-linecap="round"/><line x1="'+(x1-px)+'" y1="'+(y1-py)+'" x2="'+(x2-px)+'" y2="'+(y2-py)+'" stroke="#8a5a2b" stroke-width=".06" stroke-linecap="round"/>';
-  for(t=.28;t<L-.2;t+=.27)s+='<line x1="'+(x1+ux*t+px)+'" y1="'+(y1+uy*t+py)+'" x2="'+(x1+ux*t-px)+'" y2="'+(y1+uy*t-py)+'" stroke="#8a5a2b" stroke-width=".045" stroke-linecap="round"/>';
+function ladderSVG(a,b,N){
+  var A=sqXY(a,N),B=sqXY(b,N),x1=A.c+.5,y1=A.r+.5,x2=B.c+.5,y2=B.r+.5,dx=x2-x1,dy=y2-y1,L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L,px=-uy*.13,py=ux*.13,s='',t,q;
+  [['#5a3a17',.1],['#c28a4a',.06]].forEach(function(c){
+    s+='<line x1="'+(x1+px)+'" y1="'+(y1+py)+'" x2="'+(x2+px)+'" y2="'+(y2+py)+'" stroke="'+c[0]+'" stroke-width="'+c[1]+'" stroke-linecap="round"/><line x1="'+(x1-px)+'" y1="'+(y1-py)+'" x2="'+(x2-px)+'" y2="'+(y2-py)+'" stroke="'+c[0]+'" stroke-width="'+c[1]+'" stroke-linecap="round"/>';
+  });
+  for(t=.3;t<L-.2;t+=.26){q=[x1+ux*t,y1+uy*t];s+='<line x1="'+(q[0]+px)+'" y1="'+(q[1]+py)+'" x2="'+(q[0]-px)+'" y2="'+(q[1]-py)+'" stroke="#a8743a" stroke-width=".05" stroke-linecap="round"/>';}
   return s;
 }
-function snakeSVG(a,b){
-  var A=sqXY(a),B=sqXY(b),x1=A.c+.5,y1=A.r+.5,x2=B.c+.5,y2=B.r+.5,dx=x2-x1,dy=y2-y1,cx=(x1+x2)/2-dy*.28,cy=(y1+y2)/2+dx*.28;
-  var d='M'+x1+' '+y1+' Q'+cx+' '+cy+' '+x2+' '+y2;
-  return '<path d="'+d+'" fill="none" stroke="#b3261e" stroke-width=".16" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#ffb4a8" stroke-width=".05" stroke-linecap="round" stroke-dasharray=".05 .11"/><circle cx="'+x1+'" cy="'+y1+'" r=".13" fill="#b3261e"/><circle cx="'+(x1-.045)+'" cy="'+(y1-.03)+'" r=".028" fill="#fff"/><circle cx="'+(x1+.045)+'" cy="'+(y1-.03)+'" r=".028" fill="#fff"/><circle cx="'+x2+'" cy="'+y2+'" r=".055" fill="#b3261e"/>';
+var SNC=[['#2e7d32','#c5e1a5'],['#c62828','#ffccbc'],['#6a1b9a','#e1bee7'],['#e65100','#ffe0b2'],['#00695c','#b2dfdb'],['#ad1457','#f8bbd0']];
+function snakeSVG(a,b,idx,N){
+  var A=sqXY(a,N),B=sqXY(b,N),x1=A.c+.5,y1=A.r+.5,x2=B.c+.5,y2=B.r+.5,dx=x2-x1,dy=y2-y1,L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,K=26,pts=[],k,t,am,c=SNC[idx%SNC.length],wv=Math.max(1.5,L/1.6);
+  for(k=0;k<=K;k++){t=k/K;am=.3*Math.sin(t*Math.PI*wv)*Math.min(1,t*5)*Math.min(1,(1-t)*5+.2);pts.push([x1+dx*t+nx*am,y1+dy*t+ny*am]);}
+  var d='M'+pts.map(function(p){return p[0].toFixed(3)+' '+p[1].toFixed(3);}).join(' L');
+  var hx=pts[0][0]-pts[1][0],hy=pts[0][1]-pts[1][1],hl=Math.sqrt(hx*hx+hy*hy)||1;hx/=hl;hy/=hl;
+  var ang=Math.atan2(hy,hx)*180/Math.PI,ex=-hy,ey=hx,o='';
+  o+='<path d="'+d+'" fill="none" stroke="#000" stroke-opacity=".18" stroke-width=".27" stroke-linecap="round" stroke-linejoin="round" transform="translate(.02 .04)"/>';
+  o+='<path d="'+d+'" fill="none" stroke="'+c[0]+'" stroke-width=".24" stroke-linecap="round" stroke-linejoin="round"/>';
+  o+='<path d="'+d+'" fill="none" stroke="'+c[1]+'" stroke-width=".13" stroke-linecap="round" stroke-dasharray=".07 .16"/>';
+  o+='<circle cx="'+x2+'" cy="'+y2+'" r=".05" fill="'+c[0]+'"/>';
+  o+='<g transform="translate('+(pts[0][0]+hx*.05)+' '+(pts[0][1]+hy*.05)+') rotate('+ang+')"><ellipse rx=".2" ry=".16" fill="'+c[0]+'"/><path d="M.18 0 L.34 0 M.34 0 L.4 -.05 M.34 0 L.4 .05" stroke="#d32f2f" stroke-width=".025" stroke-linecap="round" fill="none"/><circle cx=".06" cy="-.08" r=".042" fill="#fff"/><circle cx=".06" cy=".08" r=".042" fill="#fff"/><circle cx=".075" cy="-.08" r=".02" fill="#111"/><circle cx=".075" cy=".08" r=".02" fill="#111"/></g>';
+  return o;
 }
 function boardHTML(g){
-  var shown=(ui.tk&&ui.tk.id===g.id)?ui.tk.p:g.pos.slice();
-  var cells='';
-  for(var r=0;r<6;r++)for(var c=0;c<6;c++){
-    var rb=5-r,n=rb*6+(rb%2===0?c+1:6-c),sp=SPS[n];
-    var ic=LAD[n]?'':SNK[n]?'':sp?SPI[sp]:(n===36?'🏁':(n===1?'🚩':''));
-    var tg=LAD[n]?' ↑'+LAD[n]:SNK[n]?' ↓'+SNK[n]:'';
-    cells+='<div class="sq'+((r+c)%2?' alt':'')+(sp?' sp-'+sp:'')+(n===36?' goal':'')+'"><small>'+n+tg+'</small><span class="ic" aria-hidden="true">'+ic+'</span></div>';
+  var B=BD(g),N=B.N,shown=(ui.tk&&ui.tk.id===g.id)?ui.tk.p:g.pos.slice(),cells='',r,c,i;
+  for(r=0;r<N;r++)for(c=0;c<N;c++){
+    var rb=N-1-r,n=rb*N+(rb%2===0?c+1:N-c),sp=B.SPS[n];
+    var ic=B.LAD[n]||B.SNK[n]?'':sp?SPI[sp]:(n===B.T?'🏁':(n===1?'🚩':''));
+    var tg=B.LAD[n]?'<i class="tg up">'+B.LAD[n]+'</i>':B.SNK[n]?'<i class="tg dn">'+B.SNK[n]+'</i>':'';
+    cells+='<div id="sq'+n+'" class="sq'+((r+c)%2?' alt':'')+(sp?' sp-'+sp:'')+(n===B.T?' goal':'')+'"><small>'+n+'</small>'+tg+'<span class="ic" aria-hidden="true">'+ic+'</span></div>';
   }
-  var svg='<svg viewBox="0 0 6 6" preserveAspectRatio="none" aria-hidden="true">';
-  Object.keys(LAD).forEach(function(a){svg+=ladderSVG(+a,LAD[a]);});
-  Object.keys(SNK).forEach(function(a){svg+=snakeSVG(+a,SNK[a]);});
+  var svg='<svg viewBox="0 0 '+N+' '+N+'" preserveAspectRatio="none" aria-hidden="true">';
+  Object.keys(B.LAD).forEach(function(a){svg+=ladderSVG(+a,B.LAD[a],N);});
+  i=0;Object.keys(B.SNK).forEach(function(a){svg+=snakeSVG(+a,B.SNK[a],i++,N);});
   svg+='</svg>';
-  var toks=[0,1].map(function(i){var p=tkPos(shown[i],i,shown[i]===shown[1-i]&&shown[i]>0);return '<span class="tk" id="tk'+i+'" style="--c:var(--p'+i+');left:'+p.x+'%;top:'+p.y+'%" title="'+esc(nm(i))+'"><span class="tkf">'+av(i,26)+'</span></span>';}).join('');
+  var toks=[0,1].map(function(k){var p=tkPos(shown[k],k,shown[k]===shown[1-k]&&shown[k]>0,N);return '<span class="tk n'+N+'" id="tk'+k+'" style="--c:var(--p'+k+');left:'+p.x+'%;top:'+p.y+'%" title="'+esc(nm(k))+'"><span class="tkf">'+av(k,26)+'</span></span>';}).join('');
   ui.tk={id:g.id,p:shown};
-  return '<div class="board" role="img" aria-label="Papan ular tangga 36 kotak. '+esc(nm(0))+' di kotak '+g.pos[0]+', '+esc(nm(1))+' di kotak '+g.pos[1]+'">'+cells+svg+toks+'</div>';
+  return '<div class="board" style="grid-template-columns:repeat('+N+',1fr)" role="img" aria-label="Papan ular tangga '+B.T+' kotak. '+esc(nm(0))+' di kotak '+g.pos[0]+', '+esc(nm(1))+' di kotak '+g.pos[1]+'">'+cells+svg+toks+'</div>';
 }
-function catchUp(g,me){return g.pos[1-me]-g.pos[me]>=12;}
+function catchUp(g,me){return g.pos[1-me]-g.pos[me]>=BD(g).cu;}
 function vSnake(){
   var g=GM().snake;
   if(!g)return setupHTML('snake');
   if(g.over)return resultHTML('snake',g);
-  var my=g.turn===S.active;
+  var my=g.turn===S.active,B=BD(g),leg=g.v===2;
   var h=pstrip(g,'snake')+'<div class="actbar">'+dieHTML(g.last||0)+'<div class="actmain">'
    +tbanner(g,my,'Giliranmu<small>'+(catchUp(g,S.active)?'Tertinggal jauh: dadu terbaik dari 2 lemparan':'Lempar dadunya')+'</small>')
-   +(my?'<button class="btn primary big" data-action="snake-roll"'+(snakeBusy?' disabled':'')+'>🎲 Lempar dadu</button>':'')
-   +'</div></div>'+boardHTML(g)+'<p class="glast muted center">'+esc(g.log[0]||'')+'</p>';
-  h+='<details style="margin-top:10px"><summary>Arti kotak spesial</summary><ul class="rules"><li>🪜 tangga: naik • 🐍 ular: turun</li><li>⭐ +10 poin • 🎁 voucher acak gratis</li><li>😈 putar roda hukuman</li><li>💌 tantangan manis, kalian berdua +5 poin</li><li>🔄 tukar posisi</li><li>Dadu 6 = giliran lagi</li></ul></details>';
+   +(my?'<button class="btn primary big" data-action="snake-roll"'+(snakeBusy?' disabled':'')+'>Lempar dadu</button>':'')
+   +'</div></div>'+boardHTML(g)+'<p class="glast muted center" role="status">'+esc(g.log[0]||'')+'</p>';
+  h+='<details style="margin-top:10px"><summary>Arti kotak spesial</summary><ul class="rules"><li>Tangga naik, ular turun</li><li>Bintang: +10 poin. Hadiah: voucher acak gratis</li><li>Setan: putar roda hukuman</li><li>Surat cinta: tantangan manis, kalian berdua +5 poin</li><li>Tukar: posisi kalian bertukar</li>'+(leg?'<li>Perisai: menahan satu gigitan ular berikutnya</li><li>Petir: langsung main lagi</li><li>Obrolan: satu pertanyaan masa depan, kalian berdua +3 poin</li><li>Dadu 6 main lagi, tiga kali 6 berturut-turut hangus</li>':'<li>Dadu 6 = giliran lagi</li>')+'</ul></details>';
   h+='<details style="margin-top:6px"><summary>Catatan permainan</summary><ul class="rules">'+g.log.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul></details>';
   h+='<div class="row center" style="margin-top:10px"><button class="btn ghost small" data-action="snake-quit"'+(snakeBusy?' disabled':'')+'>Hentikan permainan</button></div>';
   return h;
 }
 function sSay(g,m){g.log.unshift(m);g.log=g.log.slice(0,5);}
-function snakeStart(){var c=GM().cfg;ui.tk=null;GM().snake={id:uid(),pos:[0,0],turn:Math.floor(Math.random()*2),log:['Permainan dimulai!'],stake:c.stake,pen:c.pen,over:false,winner:null,last:0};snakeBusy=false;save();render();handoff('Permainan dimulai. Kirim ke pasangan supaya papan yang sama muncul di HP-nya.');}
+function snakeStart(){var c=GM().cfg;ui.tk=null;GM().snake={id:uid(),v:2,pos:[0,0],sh:[false,false],sx:0,turn:Math.floor(Math.random()*2),log:['Permainan dimulai!'],stake:c.stake,pen:c.pen,over:false,winner:null,last:0};snakeBusy=false;save();render();handoff('Permainan dimulai. Kirim ke pasangan supaya papan yang sama muncul di HP-nya.');}
 function snakeRoll(){
   var g=GM().snake;if(!g||g.over||snakeBusy||g.turn!==S.active)return;
   snakeBusy=true;render();
   var r1=1+Math.floor(Math.random()*6),r2=1+Math.floor(Math.random()*6),boost=catchUp(g,g.turn),r=boost?Math.max(r1,r2):r1,note=boost?' (dadu terbaik dari '+r1+' dan '+r2+')':'',n=0;
   if(reduce.matches){snakeMove(r,note);return;}
   var d0=$('#die');if(d0)d0.classList.add('rolling');
-  var iv=setInterval(function(){var d=$('#die');if(d)d.innerHTML=dieSVG(1+Math.floor(Math.random()*6));if(++n>=8){clearInterval(iv);if(d){d.innerHTML=dieSVG(r);d.classList.remove('rolling');}buzz(20);setTimeout(function(){snakeMove(r,note);},260);}},70);
+  var iv=setInterval(function(){var d=$('#die');if(d)d.innerHTML=dieSVG(1+Math.floor(Math.random()*6));if(++n>=9){clearInterval(iv);if(d){d.innerHTML=dieSVG(r);d.classList.remove('rolling');d.classList.add('landed');}buzz(20);setTimeout(function(){snakeMove(r,note);},300);}},70);
 }
 function snakeMove(r,note){
-  var g=GM().snake,me=g.turn,cur=g.pos[me],dir=1,steps=[],i=0;
-  for(var k=0;k<r;k++){if(cur+dir>36)dir=-1;cur+=dir;steps.push(cur);}
+  var g=GM().snake,me=g.turn,cur=g.pos[me],dir=1,steps=[],i=0,B=BD(g);
   g.last=r;sSay(g,gname(me)+' dapat '+r+(note||''));
+  if(g.v===2){
+    if(r===6){g.sx=(g.sx||0)+1;}else g.sx=0;
+    if(g.sx>=3){g.sx=0;sSay(g,'Tiga kali 6 berturut-turut. Giliran '+nm(me)+' hangus');save();gfx('✋','Tiga kali 6, hangus!');buzz([40,30,40]);setTimeout(function(){g.turn=1-me;snakeBusy=false;save();refreshGames();if(g.turn!==S.active)handoff('Giliranmu selesai. Kirim ke '+nm(g.turn)+' supaya dia bisa melempar dadu.');},reduce.matches?0:700);return;}
+  }
+  for(var k=0;k<r;k++){if(cur+dir>B.T)dir=-1;cur+=dir;steps.push(cur);}
   (function tick(){
     if(i<steps.length){g.pos[me]=steps[i++];placeTok(g,me,g.pos[me]);save();setTimeout(tick,reduce.matches?0:230);}
     else snakeLand(r);
   })();
 }
 function snakeLand(r){
-  var g=GM().snake,me=g.turn,p=g.pos[me];
+  var g=GM().snake,me=g.turn,p=g.pos[me],B=BD(g),bonus=false;
   function done(){
-    if(g.pos[me]===36){gameWin('snake',me);return;}
-    if(r===6)sSay(g,'Dadu 6! '+nm(me)+' main lagi');else g.turn=1-me;
+    if(g.pos[me]===B.T){gameWin('snake',me);return;}
+    if(r===6||bonus)sSay(g,(r===6?'Dadu 6! ':'')+nm(me)+' main lagi');else g.turn=1-me;
     snakeBusy=false;save();refreshGames();
     if(g.turn!==S.active)handoff('Giliranmu selesai. Kirim ke '+nm(g.turn)+' supaya dia bisa melempar dadu.');
   }
   function later(fn){setTimeout(fn,reduce.matches?0:520);}
-  if(p===36){gameWin('snake',me);return;}
-  if(LAD[p]){var up=LAD[p];sSay(g,'🪜 '+nm(me)+' naik tangga ke kotak '+up);save();gfx('🪜','Naik tangga!');buzz(30);later(function(){g.pos[me]=up;placeTok(g,me,up);confetti(null,null,25);save();later(done);});return;}
-  if(SNK[p]){var dn=SNK[p];sSay(g,'🐍 '+nm(me)+' digigit ular, turun ke kotak '+dn);save();gfx('🐍','Digigit ular!');buzz([50,40,50]);later(function(){g.pos[me]=dn;placeTok(g,me,dn);save();later(done);});return;}
-  var sp=SPS[p];
-  if(sp==='star'){addPts(me,10,'Kotak bintang');sSay(g,'⭐ '+nm(me)+' dapat +10 poin');gfx('⭐','+10 poin');confetti(null,null,30);done();return;}
+  function card(title,text,sub,btn){
+    gcont=done;
+    openModal('<h2 class="center" style="padding:0">'+title+'</h2><p class="center" style="margin:12px 0;font-size:1.1rem;font-weight:700">'+esc(text)+'</p><p class="center muted">'+sub+'</p><div class="row center" style="margin-top:14px"><button class="btn primary" data-action="gcont">'+btn+'</button></div>',{locked:true,nofocus:true});
+  }
+  sqPulse(p);
+  if(p===B.T){gameWin('snake',me);return;}
+  if(B.LAD[p]){var up=B.LAD[p];sSay(g,nm(me)+' naik tangga ke kotak '+up);save();gfx('🪜','Naik tangga!');buzz(30);later(function(){g.pos[me]=up;placeTok(g,me,up,true);confetti(null,null,25);save();later(function(){sqPulse(up);done();});});return;}
+  if(B.SNK[p]){
+    if(g.sh&&g.sh[me]){g.sh[me]=false;sSay(g,nm(me)+' selamat dari ular berkat perisai');save();gfx('🛡️','Perisai menahan gigitan!');buzz(30);later(done);return;}
+    var dn=B.SNK[p];sSay(g,nm(me)+' digigit ular, turun ke kotak '+dn);save();gfx('🐍','Digigit ular!');buzz([50,40,50]);later(function(){g.pos[me]=dn;placeTok(g,me,dn,true);save();later(function(){sqPulse(dn);done();});});return;
+  }
+  var sp=B.SPS[p];
+  if(sp==='star'){addPts(me,10,'Kotak bintang');sSay(g,nm(me)+' dapat +10 poin');gfx('⭐','+10 poin');confetti(null,null,30);done();return;}
   if(sp==='gift'){
-    if(S.rewards.length){var rw=S.rewards[Math.floor(Math.random()*S.rewards.length)];S.vouchers.unshift({id:uid(),owner:me,emoji:rw.emoji,name:rw.name,price:rw.price,date:shortDate(),status:'active'});sSay(g,'🎁 '+nm(me)+' dapat voucher: '+rw.name);gfx('🎁','Voucher: '+rw.name);confetti(null,null,50);}
-    else{addPts(me,10,'Kotak hadiah');sSay(g,'🎁 '+nm(me)+' dapat +10 poin');gfx('🎁','+10 poin');}
+    if(S.rewards.length){var rw=S.rewards[Math.floor(Math.random()*S.rewards.length)];S.vouchers.unshift({id:uid(),owner:me,emoji:rw.emoji,name:rw.name,price:rw.price,date:shortDate(),status:'active'});sSay(g,nm(me)+' dapat voucher: '+rw.name);gfx('🎁','Voucher: '+rw.name);confetti(null,null,50);}
+    else{addPts(me,10,'Kotak hadiah');sSay(g,nm(me)+' dapat +10 poin');gfx('🎁','+10 poin');}
     done();return;
   }
-  if(sp==='devil'){sSay(g,'😈 '+nm(me)+' kena kotak hukuman');save();gfx('😈','Kotak hukuman!');buzz([60,40,60]);later(function(){punishFor(me,'Kotak hukuman di Ular Tangga','spin',function(){render();done();});});return;}
+  if(sp==='devil'){sSay(g,nm(me)+' kena kotak hukuman');save();gfx('😈','Kotak hukuman!');buzz([60,40,60]);later(function(){punishFor(me,'Kotak hukuman di Ular Tangga','spin',function(){render();done();});});return;}
   if(sp==='love'){
-    addPts(0,5,'Kotak cinta');addPts(1,5,'Kotak cinta');sSay(g,'💌 Tantangan manis, kalian berdua +5 poin');save();
-    gcont=done;
-    openModal('<h2 class="center" style="padding:0">💌 Tantangan Manis</h2><p class="center" style="margin:12px 0;font-size:1.1rem;font-weight:700">'+esc(LOVE[Math.floor(Math.random()*LOVE.length)])+'</p><p class="center muted">Kalian berdua +5 poin setelah selesai.</p><div class="row center" style="margin-top:14px"><button class="btn primary" data-action="gcont">Sudah dilakukan 💞</button></div>',{locked:true,nofocus:true});
+    addPts(0,5,'Kotak cinta');addPts(1,5,'Kotak cinta');sSay(g,'Tantangan manis, kalian berdua +5 poin');save();
+    card('Tantangan Manis',LOVE[Math.floor(Math.random()*LOVE.length)],'Kalian berdua +5 poin setelah selesai.','Sudah dilakukan');
     return;
   }
-  if(sp==='swap'){var o=1-me,t=g.pos[me];g.pos[me]=g.pos[o];g.pos[o]=t;placeTok(g,me,g.pos[me]);placeTok(g,o,g.pos[o]);sSay(g,'🔄 '+nm(me)+' tukar posisi dengan '+nm(o));gfx('🔄','Posisi ditukar!');buzz(30);later(done);return;}
+  if(sp==='talk'){
+    addPts(0,3,'Kotak obrolan');addPts(1,3,'Kotak obrolan');sSay(g,'Obrolan hati, kalian berdua +3 poin');save();
+    card('Obrolan Hati',TALK[Math.floor(Math.random()*TALK.length)],'Jawab bergantian. Kalian berdua +3 poin.','Sudah dibahas');
+    return;
+  }
+  if(sp==='shield'){g.sh=g.sh||[false,false];g.sh[me]=true;sSay(g,nm(me)+' dapat perisai anti ular');gfx('🛡️','Perisai aktif!');buzz(30);confetti(null,null,20);done();return;}
+  if(sp==='dash'){bonus=true;sSay(g,nm(me)+' kena petir, langsung main lagi');gfx('⚡','Main lagi!');buzz(30);done();return;}
+  if(sp==='swap'){var o=1-me,t=g.pos[me];g.pos[me]=g.pos[o];g.pos[o]=t;placeTok(g,me,g.pos[me],true);placeTok(g,o,g.pos[o],true);sSay(g,nm(me)+' tukar posisi dengan '+nm(o));gfx('🔄','Posisi ditukar!');buzz(30);later(done);return;}
   done();
 }
 
