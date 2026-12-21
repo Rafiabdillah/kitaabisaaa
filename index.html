@@ -253,6 +253,42 @@ h2:not(.sec){font-size:1.15rem;font-weight:800;margin-bottom:6px}
 .pet .pe{font-size:3.4rem;line-height:1;width:84px;height:84px;border-radius:24px;background:var(--surface2);display:grid;place-items:center;min-width:44px;min-height:44px}
 .pet .pe.hop{animation:hop .5s ease-out}
 @keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-14px) scale(1.06)}100%{transform:translateY(0)}}
+.pet2{padding:0;overflow:hidden}
+.pscene{position:relative;height:190px;display:grid;place-items:end center;background:linear-gradient(#bfe3ff,#eef8ff);overflow:hidden}
+.pscene.t-dusk{background:linear-gradient(#ffb48a,#ffe3c2)}
+.pscene.t-night{background:linear-gradient(#1f2a55,#4a4f8a)}
+.pgnd{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(#8fcf7a,#6fb85e)}
+.t-night .pgnd{background:linear-gradient(#3f6a52,#2f5442)}
+.pe2{position:relative;z-index:2;font-size:4.6rem;line-height:1;margin-bottom:12px;min-width:96px;min-height:96px;background:none;border:0;cursor:pointer;filter:drop-shadow(0 8px 4px rgba(0,0,0,.22));animation:breathe 3.4s ease-in-out infinite}
+.pe2.hop{animation:hop .5s ease-out}
+.pe2.sad{animation:none;filter:saturate(.45) drop-shadow(0 8px 4px rgba(0,0,0,.22));transform:translateY(5px)}
+.pe2.zz{filter:brightness(.8) drop-shadow(0 8px 4px rgba(0,0,0,.22))}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045) translateY(-2px)}}
+.pbub{position:absolute;z-index:3;top:12px;left:12px;right:12px;margin:0;padding:8px 12px;border-radius:14px;background:#fff;color:#2b2320;font-size:.9rem;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.pbub.pop{animation:bpop .3s ease-out}
+@keyframes bpop{0%{transform:scale(.94);opacity:.4}100%{transform:scale(1);opacity:1}}
+.pfx{position:absolute;inset:0;pointer-events:none;z-index:4}
+.phrt{position:absolute;bottom:70px;font-size:1.3rem;animation:phf 1.2s ease-out forwards}
+@keyframes phf{0%{transform:translateY(0) scale(.6);opacity:1}100%{transform:translateY(-90px) scale(1.2);opacity:0}}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 4px}
+.pneeds{padding:4px 14px;display:grid;gap:6px}
+.pnr{display:grid;grid-template-columns:64px 1fr 28px;gap:8px;align-items:center;font-size:.82rem}
+.pnr b{text-align:right}
+.pbar2{height:10px;border-radius:6px;background:var(--surface2);overflow:hidden}
+.pbar2 i{display:block;height:100%;background:var(--primary);border-radius:6px;transition:width .3s}
+.pbar2.low i{background:#c62828}
+.pgrow{display:flex;justify-content:space-between;gap:8px;padding:8px 14px 4px;font-size:.78rem}
+.pet2 .mbar{margin:0 14px}
+.pact{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px 0}
+.pet2>.btn.primary{width:calc(100% - 28px);margin:8px 14px 0}
+.pbyl{padding:8px 14px 12px;text-align:center;font-size:.78rem}
+.pfood{display:grid;gap:8px;margin-top:10px}
+.pfood .btn{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;text-align:left;gap:0 10px;min-height:56px}
+.pfood .btn span{grid-row:1/3;align-self:center;text-align:center}
+.pfood .btn small{font-weight:600;opacity:.8}
+.parena{position:relative;height:230px;margin-top:10px;border-radius:16px;background:linear-gradient(#cfeaff,#dff6d8);overflow:hidden;touch-action:manipulation}
+.pgt{position:absolute;width:56px;height:56px;font-size:2.2rem;line-height:1;background:none;border:0;cursor:pointer;transition:left .35s ease,top .35s ease}
+@media (prefers-reduced-motion:reduce){.pe2,.pe2.hop,.pbub.pop,.phrt{animation:none}.pgt{transition:none}}
 @media (prefers-reduced-motion:reduce){.pet .pe.hop{animation:none}}
 .mbar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:6px 0}
 .mbar i{display:block;height:100%;background:var(--primary);border-radius:99px}
@@ -672,7 +708,7 @@ function normalize(d){
   if(!d.ledger)d.ledger=[{id:'m0',who:0,d:d.couples[0].points||0,why:'Poin awal',t:0},{id:'m1',who:1,d:d.couples[1].points||0,why:'Poin awal',t:0}];
   d.reg=d.reg||{};d.ids=d.ids||{};d.del=d.del||{};
   d.ledger.forEach(function(e){if(e.x===undefined)e.x=/^(Tugas|Batal|Bonus): /.test(e.why||'')?1:0;});
-  d.pet=(d.pet&&PETS[d.pet.kind])?{name:String(d.pet.name||'Mochi').slice(0,14),kind:d.pet.kind}:{name:'Mochi',kind:'kucing'};
+  d.pet=(d.pet&&PETS[d.pet.kind])?Object.assign({},d.pet,{name:String(d.pet.name||'Mochi').slice(0,14),kind:d.pet.kind}):{name:'Mochi',kind:'kucing'};
   if((d.rv||0)<2){var have={};d.rewards.forEach(function(r){have[r.id]=1;if(!r.cat)r.cat={rw1:'Makanan',rw2:'Santai',rw3:'Hiburan',rw4:'Makanan'}[r.id]||'Lainnya';});RW.forEach(function(r){if(!have[r.id]&&!d.del[r.id])d.rewards.push(Object.assign({},r));});d.rv=2;}
   d.rewards.forEach(function(r){if(!r.cat)r.cat='Lainnya';});
   recalc(d);
@@ -811,12 +847,91 @@ function checkBadges(announce){
   return got;
 }
 function av(i,sz){var ph=S.couples[i].photo;return ph?'<img class="avi" src="'+esc(ph)+'" alt="" width="'+sz+'" height="'+sz+'">':esc(em(i));}
-var PMSG=['Mochi senang disentuh!','Pet kalian bersemangat hari ini.','Ayo selesaikan tugas, pet menunggu.','Pet makin besar kalau kalian rajin.'];
-function petMood(){var a=(prog(0).pct+prog(1).pct)/2;return a>=100?'Kenyang dan bahagia':a>=50?'Senang':a>0?'Menunggu tugas selesai':'Lapar, ayo mulai tugas hari ini';}
+var PNEED={f:{n:'Kenyang',r:5},p:{n:'Ceria',r:4},l:{n:'Sayang',r:3}};
+var PFOOD=[['🍪','Camilan',0,20,0],['🥕','Makanan sehat',2,45,0],['🍰','Hidangan istimewa',5,80,20]];
+var pTapT=null,pTapN=0,pGame=null;
+function pNeed(k){var o=S.pet.nd&&S.pet.nd[k];if(!o)return 60;return Math.max(0,Math.min(100,Math.round(o.v-(Date.now()-o.t)/36e5*PNEED[k].r)));}
+function pSet(k,add){var v=Math.max(0,Math.min(100,pNeed(k)+add));S.pet.nd=S.pet.nd||{};S.pet.nd[k]={v:v,t:Date.now()};S.pet.by=S.active;}
+function pDay(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function pTod(){var h=new Date().getHours();return h>=5&&h<16?'day':h>=16&&h<19?'dusk':'night';}
+function petMood(){var a=(pNeed('f')+pNeed('p')+pNeed('l'))/3;return a>=80?'Bahagia sekali':a>=55?'Senang':a>=30?'Biasa saja':'Butuh perhatian';}
+function petLow(){var k=null,m=101;['f','p','l'].forEach(function(x){var v=pNeed(x);if(v<m){m=v;k=x;}});return m<35?k:null;}
+function petSay(tap){
+  var n=S.pet.name,me=nm(S.active),ot=nm(1-S.active),ps=petStage(),lo=petLow(),t=pTod(),a=(prog(0).pct+prog(1).pct)/2;
+  if(ps.i===0)return tap?'Telur bergoyang pelan.':'Telurnya hangat. Elus terus supaya cepat menetas.';
+  if(t==='night'&&!tap)return n+' mengantuk. Zzz...';
+  if(lo==='f')return 'Perutku bunyi. Mau makan dong, '+me+'.';
+  if(lo==='p')return 'Aku bosan. Ayo main bareng!';
+  if(lo==='l')return 'Elus aku dong, aku kangen.';
+  if(tap){var T=['Hehe, geli!','Aku sayang kalian berdua.','Lagi, lagi!','Dielus '+me+' enak banget.','Jangan lupa peluk '+ot+' ya.','Nyaman... terus ya.'];return T[Math.floor(Math.random()*T.length)];}
+  if(a>=100)return 'Semua tugas selesai! Kalian hebat, aku bangga.';
+  if(a>=50)return 'Tinggal sedikit lagi tugas hari ini. Semangat!';
+  var L=['Aku tumbuh kalau kalian rajin berdua.','Hari ini mau ngapain bareng '+ot+'?','Streak kalian bikin aku senang.','Selesaikan satu tugas dulu, yuk.'];
+  return L[Math.floor(Math.random()*L.length)];
+}
+function pHearts(n,e){var f=$('#pfx');if(!f||reduce.matches)return;for(var i=0;i<n;i++){var s=document.createElement('span');s.className='phrt';s.textContent=e||'❤️';s.style.left=(30+Math.random()*40)+'%';s.style.animationDelay=(i*90)+'ms';f.appendChild(s);(function(x){setTimeout(function(){if(x.parentNode)x.remove();},1400);})(s);}}
+function pRefresh(){
+  ['f','p','l'].forEach(function(k){var v=pNeed(k),b=$('#pn-'+k),t=$('#pv-'+k);if(b)b.style.width=v+'%';if(t)t.textContent=v;var r=$('#pr-'+k);if(r){r.setAttribute('aria-valuenow',v);r.classList.toggle('low',v<35);}});
+  var mo=$('#pmood');if(mo)mo.textContent=petMood();
+  var pe=$('#petBtn');if(pe)pe.classList.toggle('sad',!!petLow());
+}
+function pBub(m){var b=$('#pbub');if(b){b.textContent=m;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}}
+function pDailyOk(){return S.pet.gd!==pDay()&&pNeed('f')>=50&&pNeed('p')>=50&&pNeed('l')>=50&&petStage().i>=1;}
 function petCard(){
-  var ps=petStage(),st=streakOf('both');
+  var ps=petStage(),st=streakOf('both'),tod=pTod(),lo=petLow();
   var pct=ps.next?Math.round(100*(ps.xp-ps.cur)/(ps.next-ps.cur)):100;
-  return '<section class="card pet" aria-label="Pet kalian"><button class="pe" id="petBtn" data-action="pet-tap" aria-label="Sentuh '+esc(S.pet.name)+'">'+ps.emoji+'</button><div><b>'+esc(S.pet.name)+'</b> <span class="tag">'+ps.name+'</span><p class="muted">'+petMood()+'</p><div class="mbar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Pertumbuhan pet"><i style="width:'+pct+'%"></i></div><p class="muted">'+(ps.next?ps.xp+' / '+ps.next+' XP ke tahap berikut':'Tahap tertinggi tercapai')+' • 🔥 Streak berdua '+st+' hari</p></div></section>';
+  var nd=['f','p','l'].map(function(k){var v=pNeed(k);return '<div class="pnr"><span>'+PNEED[k].n+'</span><div class="pbar2'+(v<35?' low':'')+'" id="pr-'+k+'" role="progressbar" aria-valuenow="'+v+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+PNEED[k].n+'"><i id="pn-'+k+'" style="width:'+v+'%"></i></div><b id="pv-'+k+'">'+v+'</b></div>';}).join('');
+  setTimeout(function(){
+    var sv=null;try{sv=localStorage.getItem('kitasync.pst');}catch(e){}
+    if(sv!==null&&+sv<ps.i&&ui.tab==='home'){gfx(ps.emoji,'Pet naik tahap: '+ps.name);confetti(null,null,60);buzz([40,30,80]);}
+    try{localStorage.setItem('kitasync.pst',String(ps.i));}catch(e){}
+  },400);
+  return '<section class="card pet2" aria-label="Pet kalian"><div class="pscene t-'+tod+'"><p class="pbub" id="pbub" role="status">'+esc(petSay(false))+'</p><button class="pe2'+(lo?' sad':'')+(tod==='night'?' zz':'')+'" id="petBtn" data-action="pet-tap" aria-label="Elus '+esc(S.pet.name)+'">'+ps.emoji+'</button><div class="pgnd" aria-hidden="true"></div><div class="pfx" id="pfx" aria-hidden="true"></div></div>'
+   +'<div class="phead"><div><b>'+esc(S.pet.name)+'</b> <span class="tag">'+ps.name+'</span></div><span class="muted" id="pmood">'+petMood()+'</span></div>'
+   +'<div class="pneeds">'+nd+'</div>'
+   +'<div class="pgrow"><span class="muted">'+(ps.next?ps.xp+' / '+ps.next+' XP ke tahap berikut':'Tahap tertinggi tercapai')+'</span><span class="muted">Streak berdua '+st+' hari</span></div><div class="mbar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Pertumbuhan pet"><i style="width:'+pct+'%"></i></div>'
+   +'<div class="pact"><button class="btn" data-action="pet-feed">Beri makan</button><button class="btn" data-action="pet-play"'+(ps.i<1?' disabled':'')+'>Ajak main</button></div>'
+   +(pDailyOk()?'<button class="btn primary" style="width:100%;margin-top:8px" data-action="pet-gift">Ambil hadiah harian dari '+esc(S.pet.name)+'</button>':'')
+   +'<p class="muted pbyl">'+(S.pet.by===0||S.pet.by===1?'Terakhir dirawat oleh '+esc(nm(S.pet.by)):'Sentuh pet untuk mengelus')+'</p></section>';
+}
+function petTap(){
+  var b=$('#petBtn');if(b){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');}
+  pSet('l',3);pHearts(1);buzz(12);pBub(petSay(true));pRefresh();
+  pTapN++;clearTimeout(pTapT);pTapT=setTimeout(function(){pTapN=0;save();},1200);
+}
+function petFeedSheet(){
+  var me=S.active,pts=S.couples[me].points;
+  openModal('<h2>Beri makan '+esc(S.pet.name)+'</h2><p class="muted">Pakai poin kamu ('+pts+'). Kenyang sekarang '+pNeed('f')+'.</p><div class="pfood">'+PFOOD.map(function(f,i){return '<button class="btn" data-action="pet-food" data-k="'+i+'"'+(pts<f[2]?' disabled':'')+'><span aria-hidden="true" style="font-size:1.6rem">'+f[0]+'</span><b>'+f[1]+'</b><small>'+(f[2]?f[2]+' poin':'Gratis')+', kenyang +'+f[3]+(f[4]?', sayang +'+f[4]:'')+'</small></button>';}).join('')+'</div>',{nofocus:true});
+}
+function petFeed(i){
+  var f=PFOOD[i],me=S.active;if(!f)return;
+  if(pNeed('f')>=95){toast(S.pet.name+' masih kenyang');return;}
+  if(f[2]>S.couples[me].points){toast('Poin belum cukup');return;}
+  if(f[2])addPts(me,-f[2],'Beri makan pet');
+  pSet('f',f[3]);if(f[4])pSet('l',f[4]);save();closeModal();render();
+  setTimeout(function(){pHearts(3,f[0]);pBub('Nyam nyam! Enak banget, makasih '+nm(me)+'.');buzz(20);var b=$('#petBtn');if(b){b.classList.add('hop');}},60);
+}
+function petGameStart(){
+  var ps=petStage();
+  openModal('<h2>Tangkap '+esc(S.pet.name)+'</h2><p class="muted">Sentuh pet yang berlari. Waktu 10 detik. Tangkap 7 kali atau lebih untuk hadiah poin (sekali tiap 3 jam).</p><div class="parena" id="parena"><button class="pgt" id="pgt" data-action="pg-hit" aria-label="Tangkap pet">'+ps.emoji+'</button></div><p class="center" style="font-weight:800;margin-top:8px"><span id="pgs">0 tangkapan</span> • <span id="pgtm">10</span> detik</p>',{nofocus:true});
+  pGame={n:0,left:10,done:false};pMove();
+  pGame.iv=setInterval(function(){if(!$('#parena')){clearInterval(pGame.iv);pGame=null;return;}pGame.left--;var t=$('#pgtm');if(t)t.textContent=pGame.left;if(pGame.left<=0)petGameEnd();else if(pGame.left%1===0&&!reduce.matches)pMove();},900);
+}
+function pMove(){var b=$('#pgt'),a=$('#parena');if(!b||!a)return;var w=a.clientWidth-56,h=a.clientHeight-56;b.style.left=Math.round(Math.random()*Math.max(0,w))+'px';b.style.top=Math.round(Math.random()*Math.max(0,h))+'px';}
+function petGameEnd(){
+  if(!pGame||pGame.done)return;pGame.done=true;clearInterval(pGame.iv);
+  var n=pGame.n,win=n>=7,ok=win&&(!S.pet.rw||Date.now()-S.pet.rw>108e5);
+  pSet('p',Math.min(70,10+n*7));pSet('l',4);
+  if(ok){S.pet.rw=Date.now();addPts(0,2,'Main tangkap pet',0,'pgm'+Date.now()+'-0');addPts(1,2,'Main tangkap pet',0,'pgm'+Date.now()+'-1');confetti(null,null,50);}
+  save();
+  var a=$('#parena');if(a)a.innerHTML='<div class="center" style="padding-top:70px"><div style="font-size:2.4rem" aria-hidden="true">'+(win?'🎉':'🐾')+'</div><b>'+n+' tangkapan</b><p class="muted">'+(ok?'Kalian berdua +2 poin.':(win?'Hadiah poin baru bisa diambil lagi nanti.':'Tangkap 7 kali untuk hadiah.'))+'</p></div>';
+  var t=$('#pgtm');if(t)t.textContent='0';
+  setTimeout(function(){render();},50);
+}
+function petGift(){
+  if(!pDailyOk())return;S.pet.gd=pDay();var d=pDay();
+  addPts(0,3,'Hadiah harian pet',0,'pg'+d+'-0');addPts(1,3,'Hadiah harian pet',0,'pg'+d+'-1');
+  save();render();gfx('🎁','Hadiah dari '+S.pet.name+': +3 poin berdua');confetti(null,null,50);buzz([30,30,60]);
 }
 /* ---------- Sinkron otomatis (Firebase Realtime Database lewat REST) ---------- */
 var RT={cfg:null,es:null,timer:null,last:'',ok:false};
@@ -1406,7 +1521,12 @@ var actions={
   'emoji-pick':function(el){S.couples[+el.dataset.i].emoji=el.dataset.e;save();render();},
   'theme':function(el){S.theme=el.dataset.id;save();render();toast('Tema diganti 🎨');},
   'cat-del':function(el){S.cats.splice(+el.dataset.i,1);save();render();},
-  'pet-tap':function(){var b=$('#petBtn');if(b){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');}toast(S.pet.name+': '+petMood()+' '+petStage().emoji);},
+  'pet-tap':function(){petTap();},
+  'pet-feed':function(){petFeedSheet();},
+  'pet-food':function(el){petFeed(+el.dataset.k);},
+  'pet-play':function(){petGameStart();},
+  'pg-hit':function(){if(!pGame||pGame.done)return;pGame.n++;var t=$('#pgs');if(t)t.textContent=pGame.n+' tangkapan';pMove();buzz(10);},
+  'pet-gift':function(){petGift();},
   'pet-kind':function(el){S.pet.kind=el.dataset.k;save();render();toast('Pet jadi '+el.dataset.k);},
   'photo-pick':function(el){ui.photoFor=+el.dataset.i;var f=$('#photoIn');if(f)f.click();},
   'photo-del':function(el){S.couples[+el.dataset.i].photo='';save();render();toast('Foto dihapus');},
