@@ -208,12 +208,6 @@ output.bump{animation:wbmp .3s cubic-bezier(.3,1.7,.5,1)}
 .wl{display:flex;flex-direction:column;gap:12px;padding-bottom:24px}
 .wl .card{padding:14px}
 .wlscene{width:100%;height:auto;display:block;border-radius:16px;margin-bottom:10px;background:#cfe8f7}
-.wlsun{animation:wlsun 6s ease-in-out infinite alternate}@keyframes wlsun{to{transform:translateY(5px)}}
-.wlcl{animation:wlcl 28s linear infinite}.wlcl.c2{animation-duration:40s}@keyframes wlcl{from{transform:translateX(-40px)}to{transform:translateX(420px)}}
-.wlqq{animation:wlbob 1.4s ease-in-out infinite}.wlqq.q1{animation-delay:.3s}.wlqq.q2{animation-delay:.6s}.wlqq.q3{animation-delay:.9s}@keyframes wlbob{50%{transform:translateY(-4px)}}
-.wlkp{animation:wlbob 2s ease-in-out infinite}
-.wlcour{animation:wlcour 4.5s ease-in-out infinite}@keyframes wlcour{0%{transform:translateX(-50px)}60%,100%{transform:translateX(165px)}}
-.wlr{animation:wlrain .7s linear infinite;stroke-linecap:round}@keyframes wlrain{to{transform:translate(-8px,190px)}}
 .wlhud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 8px}
 .wlhud>div{background:var(--surface2);border-radius:14px;padding:8px 10px;min-width:0}
 .wlhud small{display:block;color:var(--muted);font-size:.74rem}.wlhud b{display:block;font-size:1.02rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.wlhud b i{font-style:normal;color:var(--muted);font-weight:600}
@@ -289,6 +283,28 @@ output.bump{animation:wbmp .3s cubic-bezier(.3,1.7,.5,1)}
 .wlit .wle{grid-area:e}.wlit .wlin{grid-area:i}.wlit .wlstep{grid-area:s;justify-content:space-between}
 .wlit .wlstep button{flex:1;min-width:44px}.wlit .wlstep output{flex:1.2}
 @media(min-width:560px){.wlit{grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"e i s"}.wlit .wlstep{justify-content:flex-end}.wlit .wlstep button{flex:none}.wlit .wlstep output{flex:none}}
+
+.wlscene{background:#8fd0f5;box-shadow:0 6px 18px rgba(60,40,20,.15)}
+.wlscene .wlcl{animation:wlcl 34s linear infinite}.wlscene .wlcl.c2{animation-duration:52s;animation-delay:-20s}@keyframes wlcl{from{transform:translateX(-120px)}to{transform:translateX(440px)}}
+.wlrays{animation:wlspin 40s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes wlspin{to{transform:rotate(360deg)}}
+.wlsunw{animation:wlbreathe 5s ease-in-out infinite alternate}@keyframes wlbreathe{to{opacity:.88}}
+.wlbird{animation:wlfly 16s linear infinite}@keyframes wlfly{from{transform:translate(-30px,52px)}50%{transform:translate(200px,38px)}to{transform:translate(430px,56px)}}
+.wlflap{animation:wlflap .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left}@keyframes wlflap{to{transform:scaleY(-1)}}
+.wlsway{transform-box:fill-box;transform-origin:bottom center;animation:wlsway 3.2s ease-in-out infinite alternate}@keyframes wlsway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.wldash{animation:wldash 1.6s linear infinite}@keyframes wldash{to{transform:translateX(-64px)}}
+.wlawn{animation:wlawn 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top}@keyframes wlawn{to{transform:skewX(-.8deg)}}
+.wlwave{transform-box:fill-box;transform-origin:left bottom;animation:wlwave 1.3s ease-in-out infinite alternate}@keyframes wlwave{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
+.wlkpr{animation:wlbob 2.4s ease-in-out infinite}@keyframes wlbob{50%{transform:translateY(-1.5px)}}
+.wlsteam polygon{animation:wlsteam 2.6s ease-out infinite}.wlsteam polygon:nth-child(2){animation-delay:.8s}.wlsteam polygon:nth-child(3){animation-delay:1.6s}@keyframes wlsteam{from{transform:translateY(8px) scale(.6);opacity:0}30%{opacity:.6}to{transform:translateY(-18px) scale(1.4);opacity:0}}
+.wllamp{animation:wllamp 2.4s ease-in-out infinite alternate}@keyframes wllamp{to{opacity:.6}}
+.wlwk{animation:wlwalk 11s ease-in-out infinite both}.wlwk .wllg{transform-box:fill-box;transform-origin:top center;animation:wlleg .55s ease-in-out infinite alternate}.wlwk .wllg.b{animation-direction:alternate-reverse}
+@keyframes wlleg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes wlwalk{0%{transform:translateX(var(--x));opacity:0}6%{opacity:1}42%,66%{transform:translateX(0)}78%{transform:translateX(0) translateY(-3px)}84%{transform:translateX(0)}100%{transform:translateX(var(--x));opacity:0}}
+.wlcour{animation:wlcour 5s ease-in-out infinite}@keyframes wlcour{0%{transform:translateX(430px)}45%,70%{transform:translateX(230px)}100%{transform:translateX(-60px)}}
+.wlwh{animation:wlspin 0.5s linear infinite;transform-box:fill-box;transform-origin:center}
+.wlr{animation:wlrain .6s linear infinite}@keyframes wlrain{to{transform:translate(-10px,215px)}}
+.wlspk{transform-box:fill-box;transform-origin:center;animation:wlspk 2.2s ease-in-out infinite}@keyframes wlspk{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1.3}}
+@media(prefers-reduced-motion:reduce){.wlrays,.wlsunw,.wlbird,.wlflap,.wlsway,.wldash,.wlawn,.wlwave,.wlkpr,.wlsteam polygon,.wllamp,.wlwk,.wlwk .wllg,.wlcour,.wlwh,.wlspk{animation:none!important}.wlwk{opacity:1}}
 </style>
 <style>
 :root{--bg:#f7f0e8;--surface:#fffaf4;--surface2:#f0e4d6;--text:#3b2a1e;--muted:#705e4f;--primary:#a65f35;--ink:#fff;--p0:#b4562e;--p1:#4f7a4b;--line:#e8d9c8;--ok:#3f7d4a;--warn:#a8670c;--bad:#b3392f;--shadow:0 6px 20px rgba(80,50,20,.10);--ok-t:#366c40;--warn-t:#8a540a;--bad-t:#a8362c;--ok-bg:#e0e6d9;--warn-bg:#f1e2cf;--bad-bg:#f3dbd4;--on-ok:#ffffff;--on-bad:#ffffff;color-scheme:light}
@@ -3659,32 +3675,105 @@ function wlFlow(W){
   return '<ol class="wlflow" aria-label="Alur satu hari">'+steps.map(function(s,i){return '<li class="'+(i<cur?'done':(i===cur?'now':''))+'"><span>'+(i<cur?'Selesai':(i===cur?'Sekarang':'Nanti'))+'</span>'+s+'</li>';}).join('')+'</ol>';
 }
 
-/* ---------- panggung: warung kampung beranimasi ---------- */
+/* ---------- panggung: warung kampung low poly beranimasi ---------- */
+function wlP(pts,fill,cls,extra){return '<polygon points="'+pts.map(function(p){return p[0]+','+p[1];}).join(' ')+'" fill="'+fill+'"'+(cls?' class="'+cls+'"':'')+(extra?' '+extra:'')+'/>';}
+function wlLt(c,k){return wMix(c,'#ffffff',k==null?.22:k);}
+function wlDk(c,k){return wMix(c,'#1b1230',k==null?.28:k);}
+function wlOct(cx,cy,r,rot){var a=[],i;for(i=0;i<8;i++){var t=rot+i*Math.PI/4;a.push([+(cx+Math.cos(t)*r).toFixed(1),+(cy+Math.sin(t)*r).toFixed(1)]);}return a;}
+function wlPine(x,y,sz,c,d){
+  var g=sz;return '<g class="wlsway" style="animation-delay:'+d+'s"><polygon points="'+(x-2)+','+y+' '+(x+2)+','+y+' '+(x+2)+','+(y-g*.35)+' '+(x-2)+','+(y-g*.35)+'" fill="#6b4a2a"/>'
+   +wlP([[x,y-g*1.25],[x-g*.5,y-g*.3],[x,y-g*.3]],wlDk(c),null)+wlP([[x,y-g*1.25],[x+g*.5,y-g*.3],[x,y-g*.3]],wlLt(c,.08),null)
+   +wlP([[x,y-g*.95],[x-g*.6,y-g*.1],[x,y-g*.1]],wlDk(c,.18),null)+wlP([[x,y-g*.95],[x+g*.6,y-g*.1],[x,y-g*.1]],c,null)+'</g>';
+}
+function wlPerson(x,y,skin,cloth,hair,sc,cls,sty){
+  var s=sc||1;
+  return '<g class="'+cls+'" style="'+sty+'"><g transform="translate('+x+','+y+') scale('+s+')">'
+   +'<g class="wllg a" ><polygon points="-3.5,-8 -0.5,-8 -1,0 -4,0" fill="'+wlDk(cloth,.45)+'"/></g><g class="wllg b"><polygon points="0.5,-8 3.5,-8 4,0 1,0" fill="'+wlDk(cloth,.35)+'"/></g>'
+   +wlP([[-5,-18],[5,-18],[4,-8],[-4,-8]],cloth)+wlP([[0,-18],[5,-18],[4,-8],[0,-8]],wlDk(cloth,.2))
+   +wlP([[-5,-18],[-7,-11],[-5,-10],[-4,-17]],skin)+wlP([[5,-18],[7,-11],[5,-10],[4,-17]],wlDk(skin,.15))
+   +wlP([[-3,-27],[0,-28.5],[3,-27],[4,-23],[2,-20],[-2,-20],[-4,-23]],skin)+wlP([[0,-28.5],[3,-27],[4,-23],[2,-20],[0,-20]],wlDk(skin,.14))
+   +wlP([[-4,-23],[-3,-28],[0,-29.5],[3,-28],[4,-23],[2,-25.5],[-2,-25.5]],hair)
+   +'</g></g>';
+}
 function wlScene(W){
-  var st=W.st,p=W.plan,ev=p?p.ev:null,rain=ev&&ev.k==='hujan',night=false,u=st.ups,cour=p&&p.lkJ&&!p.lkK;
-  var cust=''+[0,1,2,3].map(function(i){var n=WL.N[(i*3+(W.days.length))%WL.N.length];return '<text class="wlqq q'+i+'" x="'+(300+i*26)+'" y="152" font-size="22" text-anchor="middle">'+n.e+'</text>';}).join('');
-  var rainS='';if(rain){var i;for(i=0;i<22;i++)rainS+='<line class="wlr" x1="'+(i*17+4)+'" y1="-10" x2="'+(i*17-2)+'" y2="6" style="animation-delay:'+(i*.07)+'s"/>';}
-  return '<svg class="wlscene" viewBox="0 0 400 190" role="img" aria-label="Warung kampung'+(rain?', sedang hujan':'')+(cour?', kurir sedang mengantar pesanan':'')+'">'
-   +'<defs><linearGradient id="wlsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(rain?'#9fb2c2':'#8fd0f5')+'"/><stop offset="1" stop-color="'+(rain?'#c9d3da':'#ffe6bf')+'"/></linearGradient></defs>'
-   +'<rect width="400" height="190" fill="url(#wlsk)"/>'
-   +(rain?'':'<circle class="wlsun" cx="340" cy="38" r="17" fill="#ffd36a"/>')
-   +'<g fill="#fff" opacity=".85"><ellipse class="wlcl" cx="70" cy="40" rx="30" ry="9"/><ellipse class="wlcl c2" cx="200" cy="26" rx="22" ry="7"/></g>'
-   +'<rect y="150" width="400" height="40" fill="#b9a98f"/><rect y="150" width="400" height="4" fill="#9a8a70"/><g stroke="#fff" stroke-width="3" stroke-dasharray="14 12" opacity=".7"><line x1="0" y1="176" x2="400" y2="176"/></g>'
-   +'<g><rect x="40" y="70" width="190" height="82" rx="4" fill="#e9d5b4" stroke="#8a6a3b" stroke-width="2"/>'
-   +'<path d="M30 74 L240 74 L230 52 L40 52 Z" fill="#c0405f"/><g fill="#fff" opacity=".9"><path d="M40 52 L70 52 L66 74 L36 74Z"/><path d="M100 52 L130 52 L128 74 L98 74Z"/><path d="M160 52 L190 52 L192 74 L162 74Z"/></g>'
-   +'<rect x="58" y="92" width="86" height="40" rx="3" fill="#6b4a2a"/><rect x="62" y="96" width="78" height="32" fill="#f7e9c8"/>'
-   +'<g font-size="13"><text x="70" y="112">🍜</text><text x="92" y="112">🥚</text><text x="114" y="112">🍬</text><text x="70" y="126">☕</text><text x="92" y="126">💧</text><text x="114" y="126">🍪</text></g>'
-   +'<rect x="156" y="90" width="52" height="62" rx="3" fill="#7b5a36"/><rect x="160" y="94" width="44" height="58" fill="#3b2a1e" opacity=".85"/>'
-   +'<text class="wlkp" x="182" y="132" font-size="24" text-anchor="middle">🧑‍🍳</text>'
-   +(u.spanduk?'<g><rect x="50" y="36" width="170" height="16" rx="3" fill="#2f7fa8"/><text x="135" y="48" font-size="10" fill="#fff" text-anchor="middle" font-weight="800">WARUNG KITA</text></g>':'')
-   +(u.qris?'<g><rect x="214" y="100" width="22" height="26" rx="2" fill="#fff" stroke="#333"/><g fill="#222"><rect x="218" y="104" width="6" height="6"/><rect x="226" y="104" width="6" height="6"/><rect x="218" y="112" width="6" height="6"/><rect x="228" y="116" width="4" height="4"/></g></g>':'')
-   +(u.kursi?'<g><rect x="2" y="134" width="30" height="5" fill="#8a5a2b"/><rect x="4" y="139" width="3" height="12" fill="#8a5a2b"/><rect x="27" y="139" width="3" height="12" fill="#8a5a2b"/></g>':'')
-   +(u.kulkas?'<g><rect x="12" y="96" width="24" height="42" rx="3" fill="#dfeaf2" stroke="#7aa0b8" stroke-width="2"/><line x1="12" y1="112" x2="36" y2="112" stroke="#7aa0b8"/></g>':'')
-   +'</g>'
-   +cust
-   +(cour?'<g class="wlcour"><text x="0" y="172" font-size="30">🛵</text><text x="20" y="150" font-size="16">📦</text></g>':'')
-   +'<g stroke="#5a86b3" stroke-width="2" opacity=".6">'+rainS+'</g>'
-   +'</svg>';
+  var st=W.st,p=W.plan,ev=p?p.ev:null,rain=ev&&ev.k==='hujan',u=st.ups||{},cour=p&&p.lkJ&&!p.lkK,hot=ev&&(ev.k==='viral'||ev.k==='gajian'),
+      ph=((p?p.day:(W.days||[]).length)||0)%3,i,
+      SK=[['#8fd0f5','#ffe9c7'],['#5fb8f0','#d9f2ff'],['#ff9a7a','#ffd9a1']][ph],
+      rnd=wrand('lowpoly'),h='';
+  if(rain)SK=['#8da2b4','#cfd8de'];
+  var dusk=ph===2&&!rain;
+  h+='<svg class="wlscene" viewBox="0 0 400 210" role="img" aria-label="Warung kampung gaya low poly'+(rain?', sedang hujan':'')+(cour?', kurir sedang mengantar pesanan':'')+'"><defs><linearGradient id="wlsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+SK[0]+'"/><stop offset="1" stop-color="'+SK[1]+'"/></linearGradient><radialGradient id="wlglow"><stop offset="0" stop-color="#fff4b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff4b0" stop-opacity="0"/></radialGradient></defs><rect width="400" height="210" fill="url(#wlsk)"/>';
+  /* langit berfaset */
+  h+='<g opacity=".55">';
+  for(i=0;i<9;i++){var x0=i*50-10,y0=Math.round(rnd()*40),tone=rnd()>.5?'#ffffff':SK[0];h+=wlP([[x0,0],[x0+55,0],[x0+22,60+y0]],tone,null,'opacity="'+(.06+rnd()*.1).toFixed(2)+'"');}
+  h+='</g>';
+  /* matahari atau bulan */
+  if(!rain){
+    var sy=dusk?110:46,sx=dusk?70:330;
+    h+='<g class="wlsunw" transform="translate('+sx+','+sy+')"><circle r="34" fill="url(#wlglow)"/><g class="wlrays">'+[0,1,2,3,4,5,6,7].map(function(k){var t=k*Math.PI/4;return wlP([[Math.cos(t-.12)*20,Math.sin(t-.12)*20],[Math.cos(t)*31,Math.sin(t)*31],[Math.cos(t+.12)*20,Math.sin(t+.12)*20]],dusk?'#ffb36b':'#ffd36a',null);}).join('')+'</g>'+wlP(wlOct(0,0,15,.2),dusk?'#ff8f5a':'#ffd23f',null)+wlP([[0,-15],[10.6,-10.6],[15,0],[0,0]],wlLt(dusk?'#ff8f5a':'#ffd23f',.3),null)+'</g>';
+  }
+  /* awan low poly */
+  h+='<g class="wlclw" fill="#fff" opacity="'+(rain?.95:.9)+'"><g class="wlcl"><polygon points="20,40 36,28 52,32 66,24 84,34 92,44 70,48 40,48" fill="'+(rain?'#b9c4cc':'#ffffff')+'"/><polygon points="36,28 52,32 48,46 40,48" fill="'+(rain?'#a3b0ba':'#e8f3fb')+'"/></g><g class="wlcl c2"><polygon points="150,22 164,14 182,18 196,28 176,32 156,32" fill="'+(rain?'#b9c4cc':'#ffffff')+'"/><polygon points="164,14 182,18 176,32 168,30" fill="'+(rain?'#a3b0ba':'#e8f3fb')+'"/></g></g>';
+  /* burung */
+  if(!rain)h+='<g class="wlbird" fill="'+(dusk?'#6a3b4a':'#3b4a5a')+'"><polygon points="0,0 6,-3 12,0 6,-1.5"/><polygon class="wlflap" points="6,-1.5 12,0 18,-3 24,0 18,-1.5" /></g>';
+  /* gunung berlapis */
+  var m1=dusk?'#7d5a8a':'#7fa6b6',m2=dusk?'#5e4276':'#5f8f7a';
+  h+=wlP([[0,150],[0,112],[40,86],[78,120],[118,92],[160,126],[210,98],[262,128],[310,90],[360,118],[400,100],[400,150]],m1)
+   +wlP([[40,86],[78,120],[56,150],[24,150]],wlDk(m1,.16))+wlP([[118,92],[160,126],[128,150],[96,150]],wlDk(m1,.16))+wlP([[210,98],[262,128],[238,150],[196,150]],wlDk(m1,.16))+wlP([[310,90],[360,118],[330,150],[296,150]],wlDk(m1,.16))
+   +wlP([[40,86],[50,96],[34,100]],'#f4fbff')+wlP([[310,90],[322,101],[303,104]],'#f4fbff')
+   +wlP([[0,150],[0,130],[50,116],[110,134],[170,120],[240,138],[300,118],[360,134],[400,124],[400,150]],m2)
+   +wlP([[50,116],[110,134],[80,150],[30,150]],wlDk(m2,.18))+wlP([[170,120],[240,138],[200,150],[150,150]],wlDk(m2,.18))+wlP([[300,118],[360,134],[330,150],[280,150]],wlDk(m2,.18));
+  /* pohon */
+  h+=wlPine(268,160,34,'#3f8f55',0)+wlPine(292,162,26,'#4aa05f',.6)+wlPine(372,160,38,'#357a4a',1.1)+wlPine(14,162,28,'#4aa05f',.3);
+  /* tanah dan jalan */
+  h+=wlP([[0,160],[400,160],[400,210],[0,210]],dusk?'#8a6f6f':'#b7a78a')+wlP([[0,160],[400,160],[400,168],[0,168]],dusk?'#9a8080':'#c8b99c')
+   +wlP([[0,182],[400,182],[400,210],[0,210]],dusk?'#6f5a64':'#8e8f98')+wlP([[0,182],[160,182],[110,210],[0,210]],dusk?'#7a6470':'#9a9ba4')+wlP([[220,182],[400,182],[400,210],[300,210]],dusk?'#675260':'#858690');
+  h+='<g class="wldash" stroke="#fff6" stroke-width="3" stroke-linecap="round"><line x1="0" y1="196" x2="38" y2="196"/><line x1="64" y1="196" x2="102" y2="196"/><line x1="128" y1="196" x2="166" y2="196"/><line x1="192" y1="196" x2="230" y2="196"/><line x1="256" y1="196" x2="294" y2="196"/><line x1="320" y1="196" x2="358" y2="196"/><line x1="384" y1="196" x2="422" y2="196"/></g>';
+  /* warung 3D low poly */
+  var wl='#e9cf9f',wd=wlDk(wl,.2);
+  h+='<ellipse cx="136" cy="166" rx="112" ry="7" fill="#000" opacity=".16"/>'
+   +wlP([[30,92],[200,92],[200,164],[30,164]],wl)+wlP([[200,92],[236,102],[236,164],[200,164]],wd)
+   +wlP([[30,92],[200,92],[236,102],[66,102]],wlLt(wl,.3),null,'opacity=".6"')
+   +wlP([[22,96],[208,96],[170,56],[60,56]],'#b8344f')+wlP([[208,96],[246,104],[206,64],[170,56]],wlDk('#b8344f',.28))+wlP([[60,56],[170,56],[116,40]],wlLt('#b8344f',.18))+wlP([[170,56],[206,64],[116,40]],wlDk('#b8344f',.12))
+   +'<g class="wlawn">'+[0,1,2,3,4].map(function(k){var x=22+k*37.2,c=k%2?'#fff1e8':'#d9486a';return wlP([[x,96],[x+37.2,96],[x+34,106],[x+18,112],[x+3,106]],c)+wlP([[x+18,112],[x+37.2,96],[x+34,106]],wlDk(c,.14));}).join('')+'</g>'
+   +wlP([[44,118],[146,118],[146,152],[44,152]],'#5a3b22')+wlP([[48,122],[142,122],[142,148],[48,148]],'#f6e6bf')+wlP([[95,122],[142,122],[142,148],[95,148]],'#e8d3a2');
+  /* barang di etalase: kotak low poly */
+  var gc=['#d9486a','#f2b134','#4f9b6a','#4f8fc0','#c06a3b','#8b6bbd'];
+  for(i=0;i<6;i++){var gx=54+(i%3)*28,gy=i<3?128:140;h+=wlP([[gx,gy],[gx+16,gy],[gx+16,gy+9],[gx,gy+9]],gc[i])+wlP([[gx+8,gy],[gx+16,gy],[gx+16,gy+9],[gx+8,gy+9]],wlDk(gc[i],.2))+wlP([[gx,gy],[gx+16,gy],[gx+12,gy-3],[gx+4,gy-3]],wlLt(gc[i],.3));}
+  h+=wlP([[162,112],[196,112],[196,164],[162,164]],'#6b4a2a')+wlP([[166,116],[192,116],[192,164],[166,164]],'#2a1d14')+wlP([[179,116],[192,116],[192,164],[179,164]],'#3b2a1e');
+  /* penjaga warung di pintu */
+  h+=wlPerson(180,163,'#e8b98a','#2f7fa8','#2b1d14',1.15,'wlkpr','');
+  h+='<g class="wlwave"><polygon points="188,142 195,134 198,137 191,146" fill="#e8b98a"/></g>';
+  /* papan nama */
+  h+='<g class="'+(u.spanduk?'wlbanner':'')+'">'+(u.spanduk?wlP([[48,30],[190,30],[190,50],[48,50]],'#2f7fa8')+wlP([[119,30],[190,30],[190,50],[119,50]],wlDk('#2f7fa8',.18))+'<text x="119" y="44" font-size="12" fill="#fff" text-anchor="middle" font-weight="800" letter-spacing="1">WARUNG KITA</text>':wlP([[84,56],[146,56],[146,66],[84,66]],'#8a5a2b')+'<text x="115" y="64" font-size="7.5" fill="#fff4dc" text-anchor="middle" font-weight="800">WARUNG</text>')+'</g>';
+  /* perlengkapan */
+  if(u.qris)h+=wlP([[206,118],[230,121],[230,146],[206,143]],'#fff')+wlP([[210,123],[216,124],[216,130],[210,129]],'#222')+wlP([[219,125],[225,126],[225,132],[219,131]],'#222')+wlP([[210,133],[216,134],[216,140],[210,139]],'#222')+wlP([[221,136],[226,137],[226,141],[221,140]],'#222');
+  if(u.kulkas)h+=wlP([[8,118],[34,118],[34,164],[8,164]],'#dfeaf2')+wlP([[22,118],[34,118],[34,164],[22,164]],'#bfd3e0')+wlP([[8,138],[34,138],[34,141],[8,141]],'#8bb0c8');
+  if(u.kursi)h+=wlP([[236,150],[266,150],[266,154],[236,154]],'#8a5a2b')+wlP([[238,154],[241,154],[241,164],[238,164]],'#6b4520')+wlP([[261,154],[264,154],[264,164],[261,164]],'#6b4520');
+  if(u.rak)h+=wlP([[30,102],[44,102],[44,118],[30,118]],'#b07a45');
+  /* lampu jalan */
+  h+='<g><polygon points="318,164 321,164 320,100 319,100" fill="#454a56"/>'+wlP([[310,96],[330,96],[326,104],[314,104]],'#454a56')+(dusk||rain?'<circle class="wllamp" cx="320" cy="106" r="16" fill="url(#wlglow)"/>':'')+'</g>';
+  /* uap dari panci */
+  h+='<g class="wlsteam" fill="#fff"><polygon points="214,112 218,108 222,112 218,116" opacity=".5"/><polygon points="212,102 216,98 220,102 216,106" opacity=".35"/><polygon points="216,92 219,89 222,92 219,95" opacity=".2"/></g>';
+  /* pembeli berjalan */
+  var SKN=['#f0c39a','#d9a073','#b9825a','#8d5a3b'],CL=['#c0405f','#4f7a4b','#7461bd','#d9822b','#2f7fa8','#8a5a2b','#c06a8a','#3b8f8f'],HR=['#2b1d14','#4b2e1c','#1d1d22','#8a6a3a'];
+  var base=(W.days||[]).length;
+  for(i=0;i<4;i++){
+    var ci=(base*3+i*2)%CL.length;
+    h+=wlPerson(250+i*26,178,SKN[(base+i)%4],CL[ci],HR[(i+base)%4],1.05,'wlwk','--x:'+(160+i*30)+'px;animation-delay:'+(-i*2.3)+'s');
+  }
+  /* kurir */
+  if(cour){
+    h+='<g class="wlcour"><g transform="translate(0,176)"><ellipse cx="22" cy="12" rx="26" ry="4" fill="#000" opacity=".18"/>'
+     +wlP([[6,-4],[34,-4],[38,-12],[10,-12]],'#e7633a')+wlP([[22,-4],[34,-4],[38,-12],[26,-12]],wlDk('#e7633a',.2))+wlP([[30,-12],[40,-14],[42,-4],[34,-4]],'#e7633a')
+     +wlP([[-6,-16],[10,-16],[10,-4],[-6,-4]],'#f2b134')+wlP([[2,-16],[10,-16],[10,-4],[2,-4]],wlDk('#f2b134',.2))+wlP([[-6,-16],[10,-16],[6,-20],[-2,-20]],wlLt('#f2b134',.3))
+     +'<g class="wlwh">'+wlP(wlOct(4,10,8,0),'#2a2a30')+'<polygon points="4,3 6,10 4,17 2,10" fill="#c9c9d0"/></g><g class="wlwh">'+wlP(wlOct(36,10,8,0),'#2a2a30')+'<polygon points="36,3 38,10 36,17 34,10" fill="#c9c9d0"/></g>'
+     +wlPerson(22,-4,'#e8b98a','#e7633a','#1d1d22',1,'','')+'</g></g>';
+  }
+  /* efek hujan dan kejadian */
+  if(rain){var g='';for(i=0;i<34;i++)g+='<line class="wlr" x1="'+(i*12+rnd()*6)+'" y1="-10" x2="'+(i*12-4)+'" y2="6" style="animation-delay:'+(-(rnd()*.9)).toFixed(2)+'s"/>';h+='<g stroke="#4d78a3" stroke-width="1.4" opacity=".6" stroke-linecap="round">'+g+'</g>'+wlP([[110,190],[140,188],[160,192],[130,196]],'#7aa4c4',null,'opacity=".5"')+wlP([[260,194],[290,192],[306,196],[276,200]],'#7aa4c4',null,'opacity=".5"');}
+  if(hot){for(i=0;i<9;i++)h+='<polygon class="wlspk" points="0,-5 2,0 0,5 -2,0" fill="'+(ev.k==='viral'?'#ff6a8a':'#ffd23f')+'" style="transform:translate('+(40+i*40)+'px,'+(60+(i*37)%60)+'px);animation-delay:'+(i*.35)+'s"/>';}
+  return h+'</svg>';
 }
 
 /* ---------- layar siap mulai ---------- */
