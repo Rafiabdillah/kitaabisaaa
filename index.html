@@ -726,6 +726,40 @@ button,[data-action]{touch-action:manipulation}
 <div id="toasts" aria-live="polite"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
+<style>/* Dapur Kita: tema spanduk warung */
+#dk,#dkp,.dkl{--kain:#fbfaf4;--sambal:#d7261e;--daun:#0f7a46;--kunyit:#ffc800;--arang:#1c1a17}
+#dk{background:var(--arang);font-family:'Nunito',system-ui,sans-serif}
+#dk #dkh{background:var(--daun);border-bottom:3px solid var(--kunyit);height:calc(48px + env(safe-area-inset-top))}
+#dk .dkh-l span,#dk .dkh-m span{color:#ffe486}
+#dk .dkh-x button{background:var(--kain);color:var(--arang)}
+#dk #dkg{background:var(--arang);color:var(--kain);padding:2px 10px;font-size:.72rem}
+#dk #dko{background:var(--arang);min-height:30px;padding:2px 8px}
+#dk .dko-i{background:linear-gradient(90deg,var(--kunyit) var(--f),#e9e4d3 var(--f));color:var(--arang);font-weight:800}
+#dk #dkco{background:var(--kain);color:var(--arang);min-height:30px;padding:3px 10px;font-size:.76rem;line-height:1.25}
+#dk #dkc{height:min(146px,24vh)}
+#dk #dkz::before,#dk #dkz::after{bottom:14px}
+#dk .dkbtn{opacity:.92;border-color:var(--kain)}
+#dk .dkbtn.big{background:var(--sambal);color:#fff;bottom:24px}
+#dk .dkbtn:not(.big):not(.mini){background:var(--daun);color:#fff}
+#dk .dkbtn.mini{background:var(--kunyit);bottom:72px}
+#dk #dkp{background:rgba(28,26,23,.88);padding-bottom:0}
+#dk .dkp-in{background:var(--kain);color:var(--arang);border-radius:6px;border-top:8px solid var(--sambal);margin-bottom:12px}
+#dk .dkp-t{font-weight:900;font-size:1.45rem;color:var(--sambal)}
+#dk .dkp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+#dk .dkp-tabs button{min-height:44px;border:2px solid var(--daun);border-radius:8px;background:transparent;color:var(--daun);font-weight:900}
+#dk .dkp-tabs button[aria-pressed=true]{background:var(--daun);color:#fff}
+#dk .dkp-b{background:var(--sambal);border-radius:8px}
+#dk .dkp-b:disabled{background:#cfc9b8;color:#55503f}
+#dk .dkp-f{position:sticky;bottom:0;background:var(--kain);padding:10px 0 calc(10px + env(safe-area-inset-bottom));flex-wrap:wrap;margin-bottom:-8px}
+#dk .dkp-go{background:var(--daun);border-radius:8px;flex:1 1 140px}
+#dk .dkp-go.alt{background:var(--arang)}
+.dkl .dkl-hero{background:var(--kain);color:var(--arang);border-radius:6px;border-top:10px solid var(--daun);border-bottom:10px solid var(--sambal);flex-direction:column;text-align:center;padding:18px 12px}
+.dkl .dkl-hero h2{font-size:clamp(2.2rem,11vw,3rem);line-height:1;font-weight:1000;color:var(--sambal);text-shadow:3px 3px 0 var(--kunyit);margin:0 0 8px}
+.dkl .dkl-hero p{color:var(--arang);font-weight:700}
+.dkl .dkl-art{display:none}
+.dkl .dkl-go{background:var(--sambal);border-radius:8px}
+.dkl .dkl-go.alt{background:var(--daun)}
+</style>
 <script>
 (function(){
 'use strict';
@@ -2989,7 +3023,10 @@ DISH:[
  {n:'Nasi tempe goreng',c:['nasi','tempe_g'],p:8000,lv:1},
  {n:'Nasi telur dan lalap',c:['nasi','telur_d','sayur_p'],p:11000,lv:2},
  {n:'Nasi ayam dan lalap',c:['nasi','ayam_g','sayur_p'],p:16000,lv:2},
- {n:'Paket komplit',c:['nasi','ayam_g','tempe_g','sayur_p'],p:22000,lv:2}
+ {n:'Paket komplit',c:['nasi','ayam_g','tempe_g','sayur_p'],p:22000,lv:2},
+ {n:'Nasi telur tempe',c:['nasi','telur_d','tempe_g'],p:15000,lv:4},
+ {n:'Nasi ayam telur',c:['nasi','ayam_g','telur_d'],p:21000,lv:4},
+ {n:'Paket juragan',c:['nasi','ayam_g','telur_d','sayur_p'],p:28000,lv:5}
 ],
 DRINK:4000,
 LV:[0,120000,320000,650000,1100000],
@@ -3044,8 +3081,8 @@ function dkNew(prog,sid){
   G.plates+=G.ups.piring?3:0;
   if(!Object.keys(G.stock).length){DK.ING.forEach(function(g){G.stock[g.k]=[];});dkAdd(G.stock,'beras',1);dkAdd(G.stock,'telur',3);dkAdd(G.stock,'tempe',3);dkAdd(G.stock,'ayam',2);dkAdd(G.stock,'sayur',2);dkAdd(G.stock,'teh',1);}
   G.map=dkMap(G.ups);
-  G.pl=[0,1].map(function(i){return {x:150+i*50,y:75,fx:0,fy:1,hold:null,mx:0,my:0,run:0,stam:1,a:0,b:0};});
-  dkReset(G);G.pl.forEach(function(p,i){p.x=150+i*50;p.y=75;});
+  G.pl=[0,1].map(function(i){return {x:150+i*50,y:105,fx:0,fy:1,hold:null,mx:0,my:0,run:0,stam:1,a:0,b:0};});
+  dkReset(G);G.pl.forEach(function(p,i){p.x=150+i*50;p.y=105;});
   return G;
 }
 function dkGoal(day){return 40000+day*12000;}
@@ -3061,7 +3098,7 @@ function dkReset(G){
     else if(s.t==='cuci')G.s[s.id]={n:0,pg:0};
     else if(s.t==='makan')G.s[s.id]={cu:null,dirty:0,plate:0};
   });
-  G.pl.forEach(function(p,i){p.x=150+i*50;p.y=75;p.hold=null;p.fx=0;p.fy=1;});
+  G.pl.forEach(function(p,i){p.x=150+i*50;p.y=105;p.hold=null;p.fx=0;p.fy=1;});
 }
 function dkFx(G,k,x,y,txt){G.fxn++;G.fx.push({i:G.fxn,k:k,x:Math.round(x),y:Math.round(y),t:txt||''});if(G.fx.length>10)G.fx.shift();}
 /* tabrakan */
@@ -3281,7 +3318,7 @@ function dkNextDay(G){
   G.day++;G.spend=0;G.ph='prep';G.ready=[0,0];dkReset(G);G.ver++;
 }
 function dkBuy(G,k,n){
-  if(G.ph!=='prep')return false;var px=dkPrice(G.sid,G.day,k),cap=dkCapStock(G.ups),have=dkStockN(G.stock,k);
+  if(G.ph!=='prep'||(k==='teh'&&dkLv(G.tot)<3))return false;var px=dkPrice(G.sid,G.day,k),cap=dkCapStock(G.ups),have=dkStockN(G.stock,k);
   n=Math.min(n,cap-have);if(n<=0)return false;if(G.money<px*n){n=Math.floor(G.money/px);if(n<=0)return false;}
   G.money-=px*n;G.spend+=px*n;dkAdd(G.stock,k,n);G.ver++;return true;
 }
@@ -3383,6 +3420,7 @@ function dkTick(ts){
     }
     if(!(DKR.menu&&DKR.mode==='solo'))dkStep(G,dt,inp);
     if(DKR.mode==='host')dkBroadcast(0);
+    if(DKR.pver!==G.ver){DKR.pver=G.ver;dkPanel(0);}
     if(G.ph!=='play'&&DKR.hphase!==G.ph){DKR.hphase=G.ph;dkPhaseChanged();}
   }
   dkSmooth(dt);
@@ -3419,7 +3457,7 @@ function dkSendGuest(force){
   var u=DKR.inp[DKR.me],now=Date.now(),sig=[Math.round(u.mx*20),Math.round(u.my*20),u.run,u.b,DKR.acnt,DKR.cmdSeq].join();
   if(!force&&sig===DKR.lastSig&&now-DKR.lastSend<500)return;
   if(!force&&now-DKR.lastSend<90)return;
-  var ok=dkPut('kg',{sid:DKR.G.sid,mx:Math.round(u.mx*100)/100,my:Math.round(u.my*100)/100,run:u.run,b:u.b,a:DKR.acnt,cmds:DKR.cmds.slice(-8),ts:now},DKR.putG);
+  var ok=dkPut('kg',{sid:DKR.G.sid,j:DKR.join,mx:Math.round(u.mx*100)/100,my:Math.round(u.my*100)/100,run:u.run,b:u.b,a:DKR.acnt,cmds:DKR.cmds.slice(-8),ts:now},DKR.putG);
   if(ok){DKR.lastSig=sig;DKR.lastSend=now;}
   else if(force)DKR.putG.pend=1;
 }
@@ -3447,6 +3485,7 @@ function dkBroadcast(force){
 function dkHostRecv(d){
   if(!d||typeof d!=='object'||d.sid!==DKR.G.sid)return;
   DKR.lastRx=Date.now();
+  if(d.j&&d.j!==DKR.gj){DKR.gj=d.j;DKR.lastA=0;DKR.lastCmd=0;DKR.rinp.a=0;DKR.G.ready[1-DKR.me]=0;DKR.G.ver++;}
   var r=DKR.rinp;r.mx=+d.mx||0;r.my=+d.my||0;r.run=d.run?1:0;r.b=d.b?1:0;if(d.a>r.a)r.a=d.a;
   if(d.cmds&&d.cmds.length)d.cmds.forEach(function(c){if(c.i>DKR.lastCmd){DKR.lastCmd=c.i;dkCmd(1-DKR.me,c);}});
 }
@@ -3512,17 +3551,18 @@ function dkOrders(){
   if(h!==DKR.ohash){DKR.ohash=h;el.innerHTML=h;}
 }
 function dkPrepHtml(G){
-  var h='<div class="dkp-t">Persiapan hari '+G.day+'</div><div class="dkp-s">Uang '+dkMoney(G.money)+'. Belanja bahan dan upgrade, lalu buka warung bareng.</div>';
-  h+='<div class="dkp-h">Stok bahan</div>';
-  DK.ING.forEach(function(g){
+  var h='<div class="dkp-t">Persiapan hari '+G.day+'</div><div class="dkp-s">Uang '+dkMoney(G.money)+'. Siapkan warung, lalu buka.</div>';
+  var tab=DKR.tab||'stok';
+  h+='<div class="dkp-tabs">'+[['stok','Belanja bahan'],['up','Upgrade']].map(function(x){return '<button data-action="dk-tab" data-t="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';
+  if(tab==='stok')DK.ING.forEach(function(g){
+    if(g.k==='teh'&&dkLv(G.tot)<3){h+='<div class="dkp-r"><span class="dkp-e" aria-hidden="true">'+g.e+'</span><span class="dkp-n"><b>Teh</b><small>Terbuka di Level 3</small></span></div>';return;}
     var have=dkStockN(G.stock,g.k),px=dkPrice(G.sid,G.day,g.k),cap=dkCapStock(G.ups),life=dkLife(g.k,G.ups),a=G.stock[g.k]||[],old=0,i;
     for(i=0;i<a.length;i++)if(life-a[i][1]<=1)old+=a[i][0];
     h+='<div class="dkp-r"><span class="dkp-e" aria-hidden="true">'+g.e+'</span><span class="dkp-n"><b>'+g.n+'</b><small>Stok '+have+' dari '+cap+(old?', '+old+' basi besok':'')+(g.life<10?', awet '+life+' hari':'')+'</small></span>'
       +'<button class="dkp-b" data-action="dk-buy" data-k="'+g.k+'" data-n="1"'+(have>=cap||G.money<px?' disabled':'')+'>+1<small>'+dkMoney(px)+'</small></button>'
       +'<button class="dkp-b" data-action="dk-buy" data-k="'+g.k+'" data-n="4"'+(have>=cap||G.money<px?' disabled':'')+'>+4<small>'+dkMoney(px*4)+'</small></button></div>';
   });
-  h+='<div class="dkp-h">Upgrade warung</div>';
-  DK.UP.forEach(function(u){
+  if(tab==='up')DK.UP.forEach(function(u){
     var own=G.ups[u.k];
     h+='<div class="dkp-r"><span class="dkp-n"><b>'+u.n+'</b><small>'+u.d+'</small></span>'+(own?'<span class="dkp-own">Dimiliki</span>':'<button class="dkp-b wide" data-action="dk-up" data-k="'+u.k+'"'+(G.money<u.c?' disabled':'')+'>'+dkMoney(u.c)+'</button>')+'</div>';
   });
@@ -3540,7 +3580,7 @@ function dkSumHtml(G){
   h+='<div class="dkp-r"><span class="dkp-n"><b>Target omzet '+dkMoney(s.goal||0)+'</b><small>Kompak beruntun terbaik: '+(s.bestcb||0)+'</small></span><span class="dkp-own">'+['Belum','★','★★','★★★'][s.stars||0]+'</span></div>';
   h+='<div class="dkp-r"><span class="dkp-n"><b>Reputasi</b></span><span class="dkp-own">'+dkStarsTxt(s.rep)+'</span></div>';
   h+='<div class="dkp-r"><span class="dkp-n"><b>Poin kalian berdua</b><small>'+(s.bonus?'Termasuk bonus naik level':'Dari penjualan hari ini')+'</small></span><span class="dkp-own">+'+(s.pts+s.bonus)+'</span></div>';
-  if(s.lv1>s.lv0)h+='<div class="dkp-s ok">Naik ke Level '+s.lv1+'. '+(s.lv1===2?'Menu lalap dan paket komplit terbuka.':s.lv1===3?'Es teh dan meja tambahan terbuka.':'Warung makin ramai.')+'</div>';
+  if(s.lv1>s.lv0)h+='<div class="dkp-s ok">Naik ke Level '+s.lv1+'. '+['','','Menu lalap dan paket komplit terbuka.','Es teh terbuka. Teh bisa dibeli saat persiapan.','Menu nasi telur tempe dan nasi ayam telur terbuka.','Menu termahal terbuka: paket juragan.'][s.lv1]+'</div>';
   h+='<div class="dkp-f"><button class="dkp-go" data-action="dk-next">Lanjut ke hari '+(G.day+1)+'</button>'+(DKR.mode!=='solo'?'<div class="dkp-s">'+nm(0)+': '+(G.ready[0]?'siap':'belum')+'. '+nm(1)+': '+(G.ready[1]?'siap':'belum')+'.</div>':'')+'</div>';
   return h;
 }
@@ -3559,7 +3599,7 @@ function dkHelpHtml(){
       +'<div class="dkh-row"><span class="dkh-ic" style="background:#2f7d4f;font-size:.8rem">Kompak</span><p><b>Kompak.</b> Layani pelanggan berurutan dalam 22 detik untuk bonus tip. Pelanggan yang pergi marah memutus bonus.</p></div>'
       +'<div class="dkh-row"><span class="dkh-ic" style="background:#b8860b;font-size:1.3rem">&#9733;</span><p><b>Target omzet</b> di atas dapur. Capai target untuk bintang, bintang menambah poin.</p></div>';
   }else{
-    h+='<ul class="dkh-tips"><li>Hari 1 dan 2 menunya dibuat mudah. Menu lengkap muncul dari hari 3.</li><li>Jangan biarkan makanan terlalu lama di kompor, nanti gosong. Buang di tempat sampah.</li><li>Piring terbatas. Cuci piring kotor supaya tidak kehabisan.</li><li>Bahan punya umur. Ayam dan sayur cepat basi, jadi belanja secukupnya.</li><li>Bagi tugas berdua: satu memasak, satu melayani dan menjaga kasir.</li></ul>';
+    h+='<ul class="dkh-tips"><li>Hari 1 dan 2 menunya dibuat mudah. Menu baru terbuka tiap naik level, sampai Level 5.</li><li>Jangan biarkan makanan terlalu lama di kompor, nanti gosong. Buang di tempat sampah.</li><li>Piring terbatas. Cuci piring kotor supaya tidak kehabisan.</li><li>Bahan punya umur. Ayam dan sayur cepat basi, jadi belanja secukupnya.</li><li>Bagi tugas berdua: satu memasak, satu melayani dan menjaga kasir.</li></ul>';
   }
   h+='<div class="dkp-f">'+(pg>0?'<button class="dkp-go alt" data-action="dk-help-p">Kembali</button>':'')+(pg<N-1?'<button class="dkp-go" data-action="dk-help-n">Lanjut</button>':'<button class="dkp-go" data-action="dk-help-x">Mulai main</button>')+'</div>';
   return h;
@@ -3590,7 +3630,7 @@ function dkPanel(force){
 
 function dkOpen(mode,G,me){
   dkClose(1);
-  DKR.on=1;DKR.mode=mode;DKR.G=G;DKR.me=me;DKR.ctl=me;DKR.hphase=G.ph;DKR.seenFx=G.fx.length?G.fx[G.fx.length-1].i:0;DKR.vp={pl:[null,null],cu:{}};DKR.P=null;
+  DKR.on=1;DKR.join=uid();DKR.gj='';DKR.pver=-1;DKR.tab='stok';DKR.mode=mode;DKR.G=G;DKR.me=me;DKR.ctl=me;DKR.hphase=G.ph;DKR.seenFx=G.fx.length?G.fx[G.fx.length-1].i:0;DKR.vp={pl:[null,null],cu:{}};DKR.P=null;
   DKR.pk='';DKR.hint='';DKR.hudk='';DKR.ohash='';DKR.ended=0;DKR.notice='';DKR.fxv=[];DKR.lastSig='';DKR.lastSend=0;DKR.putG={busy:0,t:0,dirty:1};DKR.putH={busy:0,t:0,ver:-1};
   DKR.rinp={mx:0,my:0,run:0,b:0,a:0};DKR.lastA=0;DKR.acnt=0;DKR.cmdSeq=0;DKR.cmds=[];DKR.lastCmd=0;DKR.rxT=Date.now();DKR.lastRx=0;DKR.n=0;DKR.loc={};DKR.keys={};DKR.help=0;DKR.hp=0;DKR.menu=0;DKR.wait='';
   var d=document.createElement('div');d.id='dk';d.setAttribute('role','dialog');d.setAttribute('aria-label','Dapur Kita');
@@ -3650,6 +3690,7 @@ function dkBind(){
 Object.assign(actions,{
   'dk-buy':function(el){dkDo({c:'buy',k:el.dataset.k,n:+el.dataset.n});wSnd('coin');},
   'dk-up':function(el){dkDo({c:'up',k:el.dataset.k});wSnd('win');},
+  'dk-tab':function(el){DKR.tab=el.dataset.t;dkPanel(1);},
   'dk-ready':function(){var G=DKR.G,me=dkCtlIdx();
     if(DKR.mode==='solo'){dkStart(G);dkSaveProg(G);wSnd('open');dkPanel(1);return;}
     dkDo({c:'ready',v:G.ready[me]?0:1});},
@@ -3764,12 +3805,12 @@ function dkFloorBuild(){
   var c=cv.getContext('2d');c.setTransform(sc*dpr,0,0,sc*dpr,0,0);
   var x,y,r=wrand('dkfloor'),base;
   for(y=0;y<9;y++)for(x=0;x<12;x++){
-    base=((x+y)&1)?'#e9d9ba':'#e0cca4';var j=.94+r()*.1;
+    base=((x+y)&1)?'#f3f1e6':'#a9d3bf';var j=.94+r()*.1;
     dkP(c,[x*30,y*30,x*30+30,y*30,x*30,y*30+30],dkSh(base,j*1.05));
     dkP(c,[x*30+30,y*30,x*30+30,y*30+30,x*30,y*30+30],dkSh(base,j*.93));
   }
   for(y=9;y<18;y++)for(x=0;x<7;x++){
-    var px=x*60+((y&1)?-20:0),w=60,col=(r()<.5)?'#c99d66':'#bd8f58',j=.92+r()*.14;
+    var px=x*60+((y&1)?-20:0),w=60,col=(r()<.5)?'#b8624a':'#ad5942',j=.92+r()*.14;
     dkP(c,[px,y*30,px+w+8,y*30,px+w,y*30+30,px-8,y*30+30],dkSh(col,j));
     dkP(c,[px+w+8,y*30,px+w+8-3,y*30+14,px+w-1,y*30+30,px+w,y*30+30],dkSh(col,.8));
     c.fillStyle='rgba(60,30,10,.18)';c.fillRect(px-8,y*30+29,w+16,1);
@@ -3787,9 +3828,9 @@ function dkLayout(){
   var el=DKR.el;if(!el)return;
   var W=window.innerWidth,H=window.innerHeight,top=0,ctrlEl=dkEl('dkc');
   ['dkh','dkg','dko','dkco'].forEach(function(k){var e=dkEl(k);if(e)top+=e.offsetHeight;});
-  var ctrl=ctrlEl?ctrlEl.offsetHeight:Math.min(190,H*.26);
+  var ctrl=ctrlEl?ctrlEl.offsetHeight:Math.min(146,H*.22);
   var avail=H-top-ctrl-4,overlap=0;
-  if(avail<DK.H*.62){avail=H-top-ctrl*.4;overlap=1;}
+  if(avail<DK.H*.78){avail=H-top-ctrl*.4;overlap=1;}
   var sc=Math.min(W/DK.W,avail/DK.H);if(sc>2.2)sc=2.2;if(sc<.3)sc=.3;
   DKR.sc=sc;var dpr=Math.min(2,window.devicePixelRatio||1);
   var cv=DKR.cv;cv.style.width=Math.round(DK.W*sc)+'px';cv.style.height=Math.round(DK.H*sc)+'px';
@@ -3809,11 +3850,11 @@ function dkBlock(c,x,y,w,h,col,ht){
 }
 function dkStation(c,G,s,t){
   var x=s.x,y=s.y,w=s.w,h=s.h,st=G.s[s.id],cx=x+w/2,cy=y+(h-6)/2+1,k;
-  function lab(txt,col,yy){dkTx(c,txt,cx,yy==null?y+h-3:yy,7.5,col||'#fff');}
+  function lab(txt,col,yy){dkTag(c,txt,cx,yy==null?y+h-4:yy);}
   function badge(n,bad){var bx=x+w-9,by=y+h-9;dkP(c,[bx-6,by-4,bx+6,by-4,bx+7,by+4,bx-7,by+4],bad?'#c63d2f':'#2a1d17');dkTx(c,''+n,bx,by,8,'#fff');}
   if(s.t==='crate'){k=dkIng(s.k);dkBlock(c,x,y,w,h,'#b98650',7);
     c.fillStyle='rgba(60,30,10,.35)';c.fillRect(x+3,y+8,w-6,1);c.fillRect(x+3,y+14,w-6,1);
-    dkIcon(c,s.k,cx,cy+1,1.0);dkTx(c,k.n,cx-3,y+5,6.5,'#fff3dc');var n=dkStockN(G.stock,s.k);badge(n,n<=0);}
+    dkIcon(c,s.k,cx,cy+1,1.0);dkTag(c,k.n,cx,y+4);var n=dkStockN(G.stock,s.k);badge(n,n<=0);}
   else if(s.t==='piring'){dkBlock(c,x,y,w,h,'#cfd8dd',7);dkIcon(c,'piring',cx-2,cy+1,1.1);dkIcon(c,'piring',cx+2,cy-2,1.1);badge(G.plates,G.plates<=0);}
   else if(s.t==='cuci'){dkBlock(c,x,y,w,h,'#7fb4c6',7);dkP(c,[x+5,y+4,x+w/2-2,y+4,x+w/2-4,y+16,x+7,y+16],'#4c8da6');dkP(c,[x+w/2+2,y+4,x+w-5,y+4,x+w-7,y+16,x+w/2+4,y+16],'#4c8da6');
     dkP(c,[x+w/2-1,y+1,x+w/2+1,y+1,x+w/2+1,y+6,x+w/2-1,y+6],'#e8eef1');
@@ -3823,7 +3864,7 @@ function dkStation(c,G,s,t){
   else if(s.t==='kulkas'){dkBlock(c,x,y,w,h,'#e3ebee',8);dkP(c,[x+4,y+h/2-2,x+6,y+h/2-2,x+6,y+h/2+8,x+4,y+h/2+8],'#8fa0aa');dkP(c,[x+4,y+6,x+w-4,y+6,x+w-4,y+9,x+4,y+9],'#c9d5da');lab('Kulkas','#5b6a72',y+h-5);}
   else if(s.t==='magic'){dkBlock(c,x,y,w,h,'#dfe3e6',7);dkP(c,[x+5,y+3,x+w-5,y+3,x+w-3,y+13,x+3,y+13],'#9aa6ad');dkP(c,[x+5,y+3,x+w/2,y+3,x+w/2-1,y+13,x+3,y+13],'#b3bdc3');
     if(st.st==='cook'){dkBar(c,x+4,y+h-4,w-8,st.pg/8,'#ffcf3f');lab('Masak','#5b6a72',y+19);}
-    else if(st.st==='ready'){dkIcon(c,'nasi',cx,y+9,.8);badge(st.n,0);}else lab('Magic com','#5b6a72',y+19);}
+    else if(st.st==='ready'){dkIcon(c,'nasi',cx,y+9,.8);badge(st.n,0);}else lab('Nasi','',y+19);}
   else if(s.t==='kompor'){dkBlock(c,x,y,w,h,'#4b4f55',7);dkP(c,[cx-10,cy-3,cx-4,cy-9,cx+4,cy-9,cx+10,cy-3,cx+4,cy+4,cx-4,cy+4],'#1c1e21');
     if(st.it){var ci=DK.COOK[st.it],k2=G.ups.wajan?.7:1;
       if(st.it==='gosong'){dkIcon(c,'gosong',cx,cy-3,1);dkTx(c,'Gosong',cx,y+4,7.5,'#ff8a6b');}
@@ -3850,6 +3891,7 @@ function dkStation(c,G,s,t){
   }
 }
 /* ---------- karakter low poly ---------- */
+function dkTag(c,t,x,y){c.font='900 8.5px Nunito,system-ui,sans-serif';var w=c.measureText(t).width+7;x=Math.max(w/2+1,Math.min(DK.W-w/2-1,x));dkRR(c,x-w/2,y-6,w,12,4,'rgba(28,26,23,.88)');dkTx(c,t,x,y+.5,8.5,'#fff','900');}
 var DKSK=['#f3c9a0','#e4ad7f','#c98e5f','#a8704a','#f7d8b8'],DKHR=['#2b1d16','#4a2f1d','#7a4a24','#1f1f24','#8a5a3a','#b8863c'],DKSH=['#e8a13a','#5aa7d6','#8dc06a','#d36b8e','#9b79c9','#e0705a','#4fb3a6'],DKPN=['#38465e','#5b4636','#2f3a33','#4a4a55'];
 function dkLook(id){var r=wrand('dklook'+id);return {sk:DKSK[Math.floor(r()*DKSK.length)],hr:DKHR[Math.floor(r()*DKHR.length)],sh:DKSH[Math.floor(r()*DKSH.length)],pn:DKPN[Math.floor(r()*DKPN.length)],st:Math.floor(r()*3)};}
 function dkPerson(c,x,y,o){
@@ -3930,11 +3972,11 @@ function dkPlDraw(c,G,p,i,v,t){
   var fx=p.fx||0,fy=p.fy||1;
   dkPerson(c,x,y,{sk:lk.sk,hr:lk.hr,sh:lk.sh,pn:lk.pn,st:lk.st,fx:fx,fy:fy,ph:v.ph,mv:v.mv,apron:1,tint:tint,hat:i===1,band:i===0,hold:!!p.hold});
   var mine=DKR.mode==='solo'?(i===DKR.ctl):(i===DKR.me);
-  if(mine){var by=y-41+Math.sin(t*5)*1.6;dkP(c,[x-6,by-8,x+6,by-8,x,by],'#ffd23f');dkTx(c,'KAMU',x,by-14,8,'#ffd23f');}
+  if(mine){var by=y-41+Math.sin(t*5)*1.6;dkP(c,[x-6,by-8,x+6,by-8,x,by],'#ffd23f');dkTag(c,'Kamu',x,by-15);}
   if(p.hold)dkItemDraw(c,p.hold,x+(Math.abs(fx)>.5?fx*8:0),y-(mine?50:46)+6);
   if(p.working){var k=Math.floor(t*10)%3;dkP(c,[x-5+k*3,y-30,x-3+k*3,y-30,x-4+k*3,y-33],'#ffe066');}
   if(p.stam<.99)dkBar(c,x-9,y+12,18,p.stam,'#6ec1ff');
-  dkTx(c,nm(i).slice(0,6),x,y+19,7.5,'rgba(255,255,255,.85)');
+  if(!mine){var who=String(nm(i));dkTag(c,/^Pasangan/.test(who)?'Dia':who.split(' ')[0].slice(0,8),x,y+19);}
 }
 function dkSmooth(dt){
   var G=DKR.G,i,k=1-Math.exp(-dt*16);
@@ -3960,7 +4002,7 @@ function dkDraw(G,dt,t){
   for(i=0;i<2;i++){var pv=DKR.vp.pl[i]||G.pl[i];objs.push({y:pv.y+1,k:'p',o:G.pl[i],i:i,v:pv});}
   objs.sort(function(a,b){return a.y-b.y;});
   objs.forEach(function(ob){if(ob.k==='c')dkCuDraw(c,G,ob.o,ob.v,t);else dkPlDraw(c,G,ob.o,ob.i,ob.v,t);});
-  if(G.ph==='play'){dkP(c,[318,512,372,512,376,556,314,556],'rgba(255,255,255,.12)');dkTx(c,'ANTRE',345,562,8,'rgba(255,255,255,.75)');}
+  if(G.ph==='play'){dkP(c,[318,512,372,512,376,556,314,556],'rgba(255,255,255,.12)');dkTag(c,'Antre',338,532);}
   if(DKR.gst&&G.ph==='play'){var gs=null;for(i=0;i<G.map.length;i++)if(G.map[i].id===DKR.gst)gs=G.map[i];
     if(gs){var gx=gs.x+gs.w/2,gy=gs.y-6-Math.abs(Math.sin(t*4))*6,pu=1+Math.sin(t*5)*.12;c.globalAlpha=.9;dkP(c,[gx-9*pu,gy-12,gx+9*pu,gy-12,gx,gy],'#ffd23f');dkP(c,[gx-5,gy-12,gx+5,gy-12,gx+5,gy-20,gx-5,gy-20],'#ffd23f');c.globalAlpha=.55;c.strokeStyle='#ffd23f';c.lineWidth=3;c.strokeRect(gs.x-2,gs.y-2,gs.w+4,gs.h+4);c.globalAlpha=1;}}
   DKR.fxv=(DKR.fxv||[]).filter(function(f){return t-f.t0<1.4;});
