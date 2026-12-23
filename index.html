@@ -129,9 +129,9 @@ output.bump{animation:wbmp .3s cubic-bezier(.3,1.7,.5,1)}
 #dkco{width:100%;flex:none;min-height:28px;padding:5px 10px;font-size:.8rem;font-weight:600;background:#3d2b1f;color:#ffe3a0;text-align:center;box-sizing:border-box;line-height:1.25}
 .dkp-mn{display:flex;flex-direction:column;gap:8px;margin-top:10px}.dkp-go.alt{background:#4a352a}
 .gbar{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gbar::-webkit-scrollbar{display:none}
-.gchip{flex:none;min-height:48px;display:flex;align-items:center;gap:7px;padding:0 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:inherit;font:inherit;position:relative}
-.gchip b{font-size:.88rem}.gchip span{font-size:1.15rem}
-.gchip[aria-pressed="true"]{background:var(--primary);color:var(--ink);border-color:transparent}
+
+
+
 .gdot{position:absolute;top:5px;right:6px;width:10px;height:10px;border-radius:50%;background:#e4572e;border:2px solid #fff}
 .gnote .btn{min-height:44px;padding:0 14px;white-space:nowrap}
 .gnote{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;margin-bottom:8px;border-radius:12px;background:rgba(0,0,0,.05);font-size:.84rem}
@@ -671,6 +671,36 @@ button.pile.go{box-shadow:0 0 0 4px var(--primary),0 6px 12px rgba(0,0,0,.3),ins
 .bzl-go small{font-weight:500;font-size:12px;opacity:.9}
 .bzl-go.alt{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
 .bzl-n{margin:0;font-size:12px;color:var(--muted);line-height:1.4}
+
+.gsb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 12px;margin-bottom:10px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.gs-p{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;text-align:center}
+.gs-p b{font-size:.84rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gs-p small{color:var(--muted);font-weight:700}
+.gs-av{width:44px;height:44px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:3px solid transparent}
+.gs-p.me .gs-av{border-color:var(--primary)}
+.gs-mid{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:96px}
+.gs-mid small{font-size:.7rem;color:var(--muted);font-weight:700}
+.gs-mid b{font-size:1.5rem;font-weight:900;line-height:1}
+.gs-mid b i{font-style:normal;color:var(--muted);margin:0 2px}
+.gs-bar{display:block;width:92px;height:6px;border-radius:3px;background:var(--p1);overflow:hidden}
+.gs-bar i{display:block;height:100%;background:var(--p0);transition:width .5s}
+.gbar{gap:10px;scroll-snap-type:x proximity;padding:4px 14px 12px;margin:0 -14px 4px;scroll-padding:0 14px}
+.gchip{flex:none;scroll-snap-align:center;width:122px;min-height:92px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:2px;padding:10px 12px;border-radius:18px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:inherit;text-align:left;position:relative;transition:transform .18s,background .18s}
+.gchip .gi{width:34px;height:34px;border-radius:11px;background:var(--ga);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.gchip b{font-size:.9rem;line-height:1.15;margin-top:4px}
+.gchip small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem;color:var(--muted);font-weight:700;line-height:1.2}
+.gchip[aria-pressed="true"]{background:var(--ga);border-color:transparent;color:#fff;transform:translateY(-2px);box-shadow:0 6px 14px -8px var(--ga)}
+.gchip[aria-pressed="true"] .gi{background:rgba(255,255,255,.2)}
+.gchip[aria-pressed="true"] small{color:rgba(255,255,255,.88)}
+.gtt{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px;border-radius:18px;background:var(--ga);color:#fff}
+.gtt>div{flex:1;min-width:0}.gtt b{display:block;font-size:1.05rem}.gtt small{opacity:.88;font-size:.78rem}
+.gt-i{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex:none}
+.gt-s{flex:none;font-size:.74rem;font-weight:800;padding:6px 10px;border-radius:12px;background:rgba(0,0,0,.22)}
+.gt-s.on{background:#fff;color:var(--ga)}
+.gstage.gin{animation:ginn .3s ease-out}
+@keyframes ginn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gstage.gin{animation:none}.gchip,.gs-bar i{transition:none}}
+@media (min-width:700px){.gbar{flex-wrap:wrap;overflow:visible}.gchip{width:calc(25% - 8px)}}
 </style>
 <nav class="bottom" aria-label="Navigasi utama"><div class="in" id="nav"></div></nav>
 <div id="toasts" aria-live="polite"></div>
@@ -1610,13 +1640,15 @@ function vGames(){
   var G=GM(),st=G.stats;
   var h='';
   if(!live()&&ui.gsub!=='warung'&&ui.gsub!=='math'&&ui.gsub!=='bisnis')h+='<div class="gnote"><span>'+(RT.cfg?'Sinkron offline. Cek internet di kedua HP.':'Giliran dikirim manual.')+'</span>'+(RT.cfg?'':'<button class="btn" data-action="tab" data-t="settings">Aktifkan sinkron</button>')+'</div>';
-  h+=wSwitch();
+  h+=gScore()+wSwitch();
   var gk=ui.gsub||'snake',body=({warung:vWarung,math:vMath,bisnis:vBisnis,snake:vSnake,uno:vUno,suit:vSuit,quiz:vQuiz})[gk]();
   var act;
   if(gk==='warung'||gk==='math'||gk==='bisnis'){act=false;}else if(gk==='snake'||gk==='uno'){var g=G[gk];act=g&&!g.over;}
   else{var dd=duel(gk);act=dd&&!dd.over&&ui.dsetup!==gk;}
   if(act)body+='<div class="rxbar" role="group" aria-label="Kirim reaksi ke pasangan">'+['❤️','😂','😈','👏','🔥','😭'].map(function(e){return '<button data-action="rx" data-e="'+e+'" aria-label="Reaksi '+e+'">'+e+'</button>';}).join('')+'</div>';
-  return h+body;
+  var anim=ui.gShown!==gk;ui.gShown=gk;
+  if(gk==='snake'||gk==='uno'||gk==='suit'||gk==='quiz')body=gTitle(gk)+body;
+  return h+'<div class="gstage'+(anim?' gin':'')+'">'+body+'</div>';
 }
 function pstrip(g,kind){
   return '<div class="pstrip">'+[0,1].map(function(i){
@@ -1960,6 +1992,7 @@ function placeTok(g,i,pos,slide){
 function sqPulse(n){var e=$('#sq'+n);if(!e||reduce.matches)return;e.classList.remove('land');void e.offsetWidth;e.classList.add('land');}
 function afterGames(){
   duelSweep();duelReveal();
+  if(ui.gScrolled!==ui.gsub){var sc=document.querySelector('.gchip[aria-pressed="true"]');if(sc&&sc.scrollIntoView){ui.gScrolled=ui.gsub;try{sc.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}}}
   if(ui.gsub==='warung')wAfter();
   if(ui.gsub==='math')mtAfter();
   if(ui.gsub==='uno')unoAfter();
@@ -2646,9 +2679,21 @@ Object.assign(actions,{
   
 });
 
+var GA={warung:['#b85a14','🍳','Dapur Kita','Masak dan layani'],math:['#1f6b52','🧮','Adu Hitung','Duel hitung kilat'],bisnis:['#a8322a','💼','Juragan Muda','Kasus dagang nyata'],snake:['#3a7a30','🐍','Ular Tangga','Balapan dadu'],uno:['#b92b2b','🃏','Uno','Habiskan kartu'],suit:['#65479a','✊','Suit','Tebak jurus'],quiz:['#b8426f','💞','Kuis Kenal','Seberapa kenal?']};
 function wSwitch(){
-  var l=[['warung','🍳','Dapur Kita'],['math','🧮','Adu Hitung'],['bisnis','💼','Juragan Muda'],['snake','🐍','Ular Tangga'],['uno','🃏','Uno'],['suit','✊','Suit'],['quiz','💞','Kuis Kenal']];
-  return '<div class="gbar" role="group" aria-label="Pilih game">'+l.map(function(x){var g=gstat(x[0]);return '<button class="gchip" data-action="sub" data-k="gsub" data-v="'+x[0]+'" aria-pressed="'+(ui.gsub===x[0])+'"><span aria-hidden="true">'+x[1]+'</span><b>'+x[2]+'</b>'+(g.on?'<i class="gdot" aria-label="giliranmu"></i>':'')+'</button>';}).join('')+'</div>';
+  var l=['warung','math','bisnis','snake','uno','suit','quiz'];
+  return '<div class="gbar" role="group" aria-label="Pilih game">'+l.map(function(k){var a=GA[k],g=gstat(k);return '<button class="gchip" data-action="sub" data-k="gsub" data-v="'+k+'" aria-pressed="'+(ui.gsub===k)+'" style="--ga:'+a[0]+'"><span class="gi" aria-hidden="true">'+a[1]+'</span><b>'+a[2]+'</b><small>'+esc(g.t)+'</small>'+(g.on?'<i class="gdot" aria-label="giliranmu"></i>':'')+'</button>';}).join('')+'</div>';
+}
+function gScore(){
+  var G=GM(),w=[0,0];['snake','uno','suit','quiz'].forEach(function(k){var t=G.stats[k]||[0,0];w[0]+=t[0]||0;w[1]+=t[1]||0;});
+  if(G.mt&&G.mt.w){w[0]+=G.mt.w[0]||0;w[1]+=G.mt.w[1]||0;}
+  var tot=w[0]+w[1],pc=tot?Math.round(w[0]/tot*100):50,me=S.active;
+  function side(i){return '<div class="gs-p'+(i===me?' me':'')+'"><span class="gs-av" aria-hidden="true">'+av(i,40)+'</span><b>'+esc(nm(i))+'</b><small>⭐ '+S.couples[i].points+'</small></div>';}
+  return '<div class="gsb" role="group" aria-label="Papan skor berdua">'+side(0)+'<div class="gs-mid"><small>Kemenangan</small><b>'+w[0]+' <i>:</i> '+w[1]+'</b><span class="gs-bar" aria-hidden="true"><i style="width:'+pc+'%"></i></span></div>'+side(1)+'</div>';
+}
+function gTitle(k){
+  var a=GA[k],g=gstat(k);
+  return '<div class="gtt" style="--ga:'+a[0]+'"><span class="gt-i" aria-hidden="true">'+a[1]+'</span><div><b>'+a[2]+'</b><small>'+a[3]+'</small></div><span class="gt-s'+(g.on?' on':'')+'">'+esc(g.t)+'</span></div>';
 }
 
 
