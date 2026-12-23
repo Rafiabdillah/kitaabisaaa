@@ -701,6 +701,25 @@ button.pile.go{box-shadow:0 0 0 4px var(--primary),0 6px 12px rgba(0,0,0,.3),ins
 @keyframes ginn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.gstage.gin{animation:none}.gchip,.gs-bar i{transition:none}}
 @media (min-width:700px){.gbar{flex-wrap:wrap;overflow:visible}.gchip{width:calc(25% - 8px)}}
+
+html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+button,[data-action]{touch-action:manipulation}
+.stat:active,.who:active,.chip:active,.card[data-action]:active,button.card:active{transform:scale(.98)}
+.stat,.who,button.card{transition:transform .12s,background .2s,box-shadow .2s}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:10px}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 14px}
+.hero h1{margin:2px 0}
+.hero-cta{grid-column:1/-1;min-height:48px;width:100%}
+.hring{position:relative;width:72px;height:72px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.hring svg{position:absolute;inset:0}
+.hring .rt{fill:none;stroke:var(--surface2);stroke-width:7}
+.hring .rf{fill:none;stroke:var(--primary);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.3,1,.4,1)}
+.hring.full .rf{stroke:var(--ok)}
+.hring b{font-size:1.05rem;font-weight:900;line-height:1;position:relative;margin-top:-4px}
+.hring small{font-size:.58rem;font-weight:800;color:var(--muted);position:relative}
+#view.vin{animation:vinn .28s ease-out}
+@keyframes vinn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#view.vin{animation:none}.hring .rf{transition:none}html{scroll-behavior:auto}}
 </style>
 <nav class="bottom" aria-label="Navigasi utama"><div class="in" id="nav"></div></nav>
 <div id="toasts" aria-live="polite"></div>
@@ -1093,6 +1112,7 @@ function render(){
   renderHeader();renderNav();
   var f={home:vHome,tasks:vTasks,rewards:vRewards,punish:vPunish,games:vGames,settings:vSettings}[ui.tab];
   $('#view').innerHTML=(storeOK?'':storeWarn())+f();
+  if(ui.shownTab!==ui.tab){ui.shownTab=ui.tab;var vv=$('#view');vv.classList.remove('vin');void vv.offsetWidth;vv.classList.add('vin');}
   ui.pop=null;
   if(ui.tab==='games'&&typeof afterGames==='function')afterGames();
 }
@@ -1177,12 +1197,12 @@ function vHome(){
   var myV=S.vouchers.filter(function(v){return v.owner===a&&v.status==='active';}).length;
   var h='';
   if(!S.intro)h+='<div class="banner"><span aria-hidden="true" style="font-size:1.6rem">👋</span><p><b>Selamat datang di '+esc(appName())+'!</b> Data contoh sudah terisi supaya bisa langsung dicoba. Ubah nama, tugas, hadiah, dan hukuman sesuka kalian.</p><button class="btn small" data-action="dismiss-intro">Oke</button></div>';
-  h+='<section class="card hero"><div><p class="eyebrow">'+greet()+', '+esc(nm(a))+' '+esc(em(a))+'</p><h1>Hari ke-'+S.day+'</h1><p class="muted">'+longDate()+'</p></div><button class="btn primary" data-action="newday">🌅 Mulai Hari Baru</button></section>';
+  h+='<section class="card hero"><div><p class="eyebrow">'+greet()+', '+esc(nm(a))+' '+esc(em(a))+'</p><h1>Hari ke-'+S.day+'</h1><p class="muted">'+longDate()+'</p></div>'+heroRing(a)+'<button class="btn primary hero-cta" data-action="newday">🌅 Mulai Hari Baru</button></section>';
   h+=hsubHTML();if(ui.hsub==='progress')return h+vProgress();
   h+=petCard();if(boostOn(a))h+='<div class="banner" style="margin-top:12px"><span aria-hidden="true" style="font-size:1.4rem">⚡</span><p><b>Poin Ganda aktif.</b> Tugas yang kamu selesaikan bernilai 2x.</p></div>';
   h+='<h2 class="sec">Progres hari ini</h2><div class="grid2">'+progCard(0)+progCard(1)+'</div>';
   h+='<div class="grid3" style="margin-top:12px"><button class="stat" data-action="tab" data-t="rewards"><b>⭐ '+S.couples[a].points+'</b><small>Poinku</small></button><button class="stat" data-action="tab" data-t="rewards" data-sub="vouchers"><b>🎟️ '+myV+'</b><small>Voucher aktif</small></button><button class="stat" data-action="tab" data-t="punish"><b>⚖️ '+myDebt+'</b><small>Hutang hukuman</small></button></div>';
-  var sw=GM().stats;h+='<button class="card" style="width:100%;margin-top:12px;text-align:left" data-action="tab" data-t="games"><b>🎮 Main berdua</b><br><span class="muted">Ular Tangga '+sw.snake[0]+' : '+sw.snake[1]+' • Uno '+sw.uno[0]+' : '+sw.uno[1]+'. Menang dapat poin, kalah bisa kena hukuman.</span></button>';
+  var sw=GM().stats;h+='<button class="card" style="width:100%;margin-top:12px;text-align:left" data-action="tab" data-t="games"><b>🎮 Main berdua</b><br><span class="muted">Ular Tangga '+sw.snake[0]+' : '+sw.snake[1]+' • Uno '+sw.uno[0]+' : '+sw.uno[1]+'. Ada juga Dapur Kita, Adu Hitung, dan Juragan Muda. Menang dapat poin.</span></button>';
   h+='<h2 class="sec">Tugasmu hari ini</h2>';
   if(!S.tasks.length)h+='<div class="card empty"><b>📝</b>Belum ada tugas. Yuk tambah yang pertama di tab Tugas.</div>';
   else if(!todos.length)h+='<div class="card empty"><b>🎉</b>Semua tugasmu sudah beres. Mantap!</div>';
@@ -1190,6 +1210,10 @@ function vHome(){
   var l=S.history[0];
   if(l)h+='<h2 class="sec">Kemarin</h2><div class="card"><b>Hari ke-'+l.day+' • '+esc(l.date)+'</b><p class="muted" style="margin-top:4px">'+esc(nm(0))+' '+l.stats[0].done+'/'+l.stats[0].total+' • '+esc(nm(1))+' '+l.stats[1].done+'/'+l.stats[1].total+(l.penalties.length?'<br>Hukuman: '+esc(l.penalties.join('; ')):'')+'</p></div>';
   return h;
+}
+function heroRing(a){
+  var p=prog(a),C=163.4,off=C-C*(p.total?p.done/p.total:0),all=p.total&&p.done===p.total;
+  return '<div class="hring'+(all?' full':'')+'" role="img" aria-label="'+p.done+' dari '+p.total+' tugasmu selesai"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="32" r="26" class="rt"/><circle cx="32" cy="32" r="26" class="rf" style="stroke-dasharray:'+C+';stroke-dashoffset:'+off+'" transform="rotate(-90 32 32)"/></svg><b>'+(p.total?p.pct+'%':'-')+'</b><small>'+(all?'Beres!':p.done+'/'+p.total+' tugas')+'</small></div>';
 }
 function badge(t,i,personal){
   var s=status(t,i);var ic=s==='done'?'✅':s==='failed'?'❌':'⏳';var tx=s==='done'?'Sudah':s==='failed'?'Gagal':'Belum';
