@@ -928,6 +928,18 @@ h2.sec{margin-top:24px}
 #syncBtn{white-space:nowrap}
 @media (max-width:390px){.brand b span{font-size:.86rem}.brand b{gap:6px}.brand .row{gap:6px!important}.pchip{padding:0 9px}#syncBtn{padding:6px 8px;font-size:.74rem}}
 </style>
+<style>/* Pesan semangat: secarik kertas ditempel di papan */
+.surat{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;margin:12px 0 0;padding:12px 10px;background:var(--warn-bg);border-radius:4px 4px 18px 4px;box-shadow:0 6px 14px rgba(40,25,15,.12)}
+.surat::before{content:"";position:absolute;top:-8px;left:50%;width:74px;height:18px;margin-left:-37px;background:var(--coin);opacity:.55;transform:rotate(-2deg)}
+.surat-av{width:34px;height:34px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--surface);font-size:1.4rem}
+.surat-teks{font-size:.94rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.surat small{color:var(--muted);font-weight:700}
+@media (max-height:700px){.kal{gap:6px 12px;padding:10px 12px}.kal-pad b{font-size:1.7rem}.kal-pad small{padding-bottom:2px}.kal-pad{margin-bottom:6px}.lane{padding:1px 0}.kal-side h1{font-size:1rem}#view h2.sec{margin-top:14px}}
+textarea.pesan{font-family:inherit}
+.ide{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ide button{min-height:44px;padding:6px 12px;border-radius:12px;background:var(--surface2);font-size:.82rem;font-weight:700;text-align:left}
+.riw{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}.riw>div{flex:1;min-width:0}
+</style>
 <script>
 (function(){
 'use strict';
@@ -977,7 +989,7 @@ function newGames(){return {cfg:{stake:20,pen:true,ucouple:false},stats:{snake:[
 function seed(){
   var tn=0;var T=function(title,note,time,type,cat,points,punish,done){tn++;return {id:'t'+tn,title:title,note:note,time:time,type:type,cat:cat,points:points,punish:punish,routine:true,done:done||[false,false],failed:[false,false]};};
   return {
-    v:1,appName:'Bismillah Kita Bisa!',games:newGames(),ledger:[{id:'seed0',who:0,d:60,why:'Poin awal',t:0},{id:'seed1',who:1,d:35,why:'Poin awal',t:0}],reg:{},ids:{},del:{},theme:'latte',active:0,day:1,intro:false,
+    v:1,notes:[],appName:'Bismillah Kita Bisa!',games:newGames(),ledger:[{id:'seed0',who:0,d:60,why:'Poin awal',t:0},{id:'seed1',who:1,d:35,why:'Poin awal',t:0}],reg:{},ids:{},del:{},theme:'latte',active:0,day:1,intro:false,
     couples:[{name:'Pasangan 1',emoji:'🐻',points:60},{name:'Pasangan 2',emoji:'🐰',points:35}],
     cats:CATS.slice(),
     tasks:[
@@ -1010,7 +1022,7 @@ function load(){
 }
 function valid(d){return d&&typeof d==='object'&&Array.isArray(d.tasks)&&Array.isArray(d.couples)&&d.couples.length===2&&Array.isArray(d.rewards)&&Array.isArray(d.punish);}
 function normalize(d){
-  d.vouchers=d.vouchers||[];d.debts=d.debts||[];d.history=d.history||[];d.cats=d.cats||CATS.slice();
+  d.vouchers=d.vouchers||[];d.debts=d.debts||[];d.notes=d.notes||[];d.history=d.history||[];d.cats=d.cats||CATS.slice();
   d.theme=THEMES.some(function(t){return t.id===d.theme;})?d.theme:'latte';
   d.active=d.active===1?1:0;d.day=d.day||1;
   d.appName=String(d.appName||'').trim()||'Bismillah Kita Bisa!';
@@ -1027,7 +1039,7 @@ function normalize(d){
 }
 function save(){stamp();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storeOK=false;}if(typeof rtSchedule==='function')rtSchedule();}
 function storeWarn(){return '<div class="banner" role="alert"><span aria-hidden="true" style="font-size:1.6rem">⚠️</span><p><b>Data belum bisa disimpan di browser ini.</b> Perubahan hilang saat halaman ditutup. Salin kode data di Pengaturan sebagai cadangan.</p></div>';}
-var COLLS=['tasks','rewards','punish','vouchers','debts'];
+var COLLS=['tasks','rewards','punish','vouchers','debts','notes'];
 var ME_KEY='kitasync.me',myId=null;
 try{var mv=localStorage.getItem(ME_KEY);if(mv==='0'||mv==='1')myId=+mv;}catch(e){}
 S=normalize(load());S.active=myId==null?0:myId;fixCaches();
@@ -1192,10 +1204,10 @@ function rtPush(force){
 }
 function rtMerge(raw){
   var d=parseCode(raw);if(!d)return;
-  var before=stateKey(),g0=gsnap();
+  var before=stateKey(),g0=gsnap(),n0=noteNew();
   mergeIn(normalize(d));S.active=myId==null?0:myId;checkBadges(false);
   if(stateKey()!==before){
-    var ev=gEvents(g0);
+    var ev=noteNew()!==n0?'💌 Pesan semangat dari '+nm(1-S.active):gEvents(g0);
     duelSweep();
     save();if(modal){renderHeader();renderNav();}else render();
     toast(ev||'Data pasangan masuk 🔄');
@@ -1405,6 +1417,7 @@ function vHome(){
   var dn=new Date();
   if(ui.hsub==='progress')return '<div class="head"><h1>Progres</h1><button class="btn ghost small" data-action="sub" data-k="hsub" data-v="today">Kembali</button></div>'+vProgress();
   h+='<section class="kal" aria-label="Hari ke-'+S.day+'"><div class="kal-pad"><span class="kal-top">Hari ke</span><b>'+S.day+'</b><small>'+dn.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+'</small></div><div class="kal-side"><h1>'+greet()+', '+esc(nm(a))+'</h1><p>'+(todos.length?todos.length+' tugas menunggu kamu':(S.tasks.length?'Tugasmu hari ini beres 🎉':'Belum ada tugas'))+'</p></div><button class="kal-race" data-action="sub" data-k="hsub" data-v="progress" aria-label="Lihat progres dan grafik">'+[a,1-a].map(function(i){var p=prog(i);return '<span class="lane"><span class="la" aria-hidden="true">'+av(i,26)+'</span><span class="ln">'+esc(i===a?'Kamu':nm(i))+'</span><span class="bar" role="progressbar" aria-valuenow="'+p.pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progres '+esc(nm(i))+'"><i style="width:'+p.pct+'%;background:var(--p'+i+')"></i></span><b>'+p.done+'/'+p.total+'</b></span>';}).join('')+'</button></section>';
+  h+=noteCard();
   if(boostOn(a))h+='<div class="banner"><span aria-hidden="true" style="font-size:1.4rem">⚡</span><p><b>Poin Ganda aktif.</b> Tugas yang kamu selesaikan bernilai 2x.</p></div>';
   var closeDay='<div class="tutup'+(S.tasks.length&&!todos.length?' siap':'')+'"><div><b>Sudah selesai untuk hari ini?</b><p>Tutup hari: riwayat dicatat, tugas rutin diulang.</p></div><button class="btn'+(S.tasks.length&&!todos.length?' primary':' ghost')+'" data-action="newday">🌅 Hari Baru</button></div>';
   if(!S.tasks.length)h+='<div class="card empty"><b>📝</b>Belum ada tugas.<br><button class="btn primary" style="margin-top:10px" data-action="task-add">＋ Tambah tugas pertama</button></div>';
@@ -1421,6 +1434,29 @@ function vHome(){
   if(S.tasks.length&&todos.length)h+=closeDay;
   if(!S.intro)h+='<div class="banner" style="margin-top:12px"><p><b>Ini data contoh.</b> Ubah nama, tugas, dan hadiah sesuka kalian.</p><button class="btn small" data-action="dismiss-intro">Oke</button></div>';
   return h;
+}
+var SEMANGAT=['Semangat ya, kamu pasti bisa! 💪','Aku bangga sama kamu 🥹','Jangan lupa makan dan minum 🍚','Capek boleh, menyerah jangan 🌱','Makasih sudah berusaha hari ini 🤍','Yuk selesaikan bareng!'];
+function notesOf(i){return (S.notes||[]).filter(function(n){return n.from===i;}).sort(function(x,y){return y.t-x.t;});}
+function noteNew(){var n=notesOf(1-S.active)[0];return n?n.id:'';}
+function noteWhen(t){var d=new Date(t),j=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===new Date().toDateString()?'Hari ini '+j:d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+' '+j;}
+function noteCard(){
+  var a=S.active,o=1-a,got=notesOf(o)[0];
+  return '<section class="surat" aria-label="Pesan semangat"><span class="surat-av" aria-hidden="true">'+av(o,40)+'</span><div class="surat-isi">'
+   +(got?'<p class="surat-teks">'+esc(got.text)+'</p><small>Dari '+esc(nm(o))+', '+noteWhen(got.t)+'</small>':'<p class="surat-teks">Belum ada pesan dari '+esc(nm(o))+'.</p><small>Kirim duluan, yuk.</small>')
+   +'</div><button class="btn primary small" data-action="note-open" aria-label="'+(got?'Balas pesan':'Kirim pesan semangat')+'">💌 '+(got?'Balas':'Kirim')+'</button></section>';
+}
+function noteModal(){
+  var a=S.active,o=1-a,list=(S.notes||[]).slice().sort(function(x,y){return y.t-x.t;}).slice(0,8);
+  openModal('<h2>Semangati '+esc(nm(o))+'</h2><form data-form="note" novalidate><label for="f-pesan">Pesanmu</label><textarea id="f-pesan" class="pesan" name="text" maxlength="140" placeholder="Tulis dengan kata-katamu sendiri"></textarea>'
+   +'<div class="ide" role="group" aria-label="Contoh pesan">'+SEMANGAT.map(function(x){return '<button type="button" data-action="note-ide">'+esc(x)+'</button>';}).join('')+'</div>'
+   +'<div class="row end aksi"><button type="button" class="btn ghost" data-action="close-modal">Batal</button><button class="btn primary" type="submit">Kirim semangat</button></div></form>'
+   +(list.length?'<h2 class="sec">Pesan sebelumnya</h2>'+list.map(function(n){return '<div class="hist riw"><div><b>'+(n.from===a?'Kamu':esc(nm(n.from)))+'</b> <span class="muted">'+noteWhen(n.t)+'</span><br>'+esc(n.text)+'</div>'+(n.from===a?'<button class="btn small ghost" data-action="note-del" data-id="'+n.id+'">Hapus</button>':'')+'</div>';}).join(''):''),{nofocus:true});
+}
+function noteSend(text){
+  var t=String(text||'').trim().slice(0,140);if(!t){toast('Pesannya masih kosong','err');return;}
+  var a=S.active;S.notes.push({id:uid(),from:a,text:t,t:Date.now()});
+  notesOf(a).slice(20).forEach(function(n){S.del=S.del||{};S.del[n.id]=Date.now();S.notes=S.notes.filter(function(x){return x!==n;});});
+  save();closeModal();render();toast(live()?'Pesan terkirim 💌':'Tersimpan. Tekan Sinkron supaya sampai ke '+nm(1-a)+'.');
 }
 function heroRing(a){
   var p=prog(a),C=163.4,off=C-C*(p.total?p.done/p.total:0),all=p.total&&p.done===p.total;
@@ -1764,6 +1800,9 @@ var actions={
   'task-del':function(el){var t=S.tasks.find(function(x){return x.id===el.dataset.id;});if(!t)return;ask({title:'Hapus tugas?',body:'“'+esc(t.title)+'” akan dihapus permanen.',ok:'Hapus',danger:true,cb:function(){S.tasks=S.tasks.filter(function(x){return x.id!==t.id;});save();render();toast('Tugas dihapus');}});},
   'set-pts':function(el){var f=$('#f-pts');if(f)f.value=el.dataset.v;},
   'newday':function(){newDayModal();},
+  'note-open':function(){noteModal();},
+  'note-ide':function(el){var f=$('#f-pesan');if(f){f.value=el.textContent;}},
+  'note-del':function(el){var id=el.dataset.id;S.del=S.del||{};S.del[id]=Date.now();S.notes=S.notes.filter(function(n){return n.id!==id;});save();render();noteModal();},
   'newday-go':function(){doNewDay();},
   'reward-add':function(){openModal(simpleForm('reward',null));},
   'reward-edit':function(el){openModal(simpleForm('reward',S.rewards.find(function(r){return r.id===el.dataset.id;})));},
@@ -4816,6 +4855,7 @@ document.addEventListener('submit',function(e){
   var form=e.target.closest('form[data-form]');if(!form)return;e.preventDefault();
   var kind=form.dataset.form,id=form.dataset.id,fd=new FormData(form);
   if(kind==='task'){if(saveTask(fd,id)){closeModal();render();toast(id?'Tugas diperbarui':'Tugas ditambahkan ✨');}}
+  else if(kind==='note'){noteSend(fd.get('text'));}
   else if(kind==='reward'){
     var n=String(fd.get('name')||'').trim(),pr=parseInt(fd.get('price'),10);
     if(!n){toast('Nama hadiah belum diisi','err');return;}if(!(pr>0)){toast('Harga poin harus lebih dari 0','err');return;}
