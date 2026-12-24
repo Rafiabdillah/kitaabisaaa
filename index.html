@@ -898,6 +898,36 @@ h2.sec{margin-top:24px}
 .lane{grid-template-columns:26px minmax(0,92px) 1fr 34px}
 @media (max-width:370px){.who{gap:6px;padding:6px}.who .av{width:30px;height:30px;font-size:1.1rem}.who .wn small{gap:4px;font-size:.75rem}.kal{grid-template-columns:88px 1fr;padding:12px}.kal-pad b{font-size:2.7rem}.tix{grid-template-columns:48px minmax(0,1fr) auto 30px;gap:7px}.tix .stub{font-size:1.6rem}}
 </style>
+<style>/* App v4: alur harian */
+.top{padding-bottom:6px}.top .switch{display:none}.brand{margin:0;min-height:44px}
+#dayLabel{display:block!important}
+.pchip{min-height:44px;padding:0 12px;border-radius:12px;background:var(--warn-bg);color:var(--warn-t);font-weight:900;white-space:nowrap;font-size:.95rem}
+.kal{grid-template-columns:72px minmax(0,1fr);gap:10px 14px;padding:14px;margin-bottom:6px}
+.kal-pad::before,.kal-pad::after{left:16px;height:13px}.kal-pad::after{left:auto;right:16px}
+.kal-top{font-size:.72rem;padding:6px 0 2px}.kal-pad b{font-size:2.2rem}.kal-pad small{font-size:.74rem}
+.kal-side h1{font-size:1.12rem}
+.kal-race{display:block;text-align:left;width:100%;border-radius:10px;min-height:44px}
+.lane{margin:0;padding:3px 0}
+.tutup{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;padding:14px;border-radius:16px;border:1.5px dashed var(--muted)}
+.tutup div{flex:1;min-width:180px}.tutup p{font-size:.84rem;color:var(--muted);font-weight:700}
+.tutup.siap{background:var(--ok-bg);border:1.5px solid var(--ok);margin-top:14px}
+.jalan{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.jalan button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;text-align:left;font-weight:800}
+.jalan button+button{border-top:1px solid var(--line)}
+.jalan button::after{content:"";width:8px;height:8px;flex:none;border:solid var(--muted);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.donebox{margin-top:18px}.donebox>summary{min-height:44px;font-weight:800;color:var(--muted);padding:10px 4px}
+.fab{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:12;display:block;margin:14px 0 0 auto;min-height:52px;padding:0 20px;border-radius:99px;background:var(--primary);color:var(--ink);font-weight:900;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.check:not(.ghost){cursor:pointer}
+.pts-row{display:flex;gap:6px}.pts-row input{min-width:0;flex:1}
+.lain{margin-top:12px}.lain>summary{min-height:44px;padding:10px 0;font-weight:800;color:var(--primary)}
+.sheet .aksi{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));background:var(--surface);padding:10px 0 calc(12px + env(safe-area-inset-bottom));margin-bottom:-12px}
+.sheet .aksi .primary{flex:1}
+.target{margin-bottom:12px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-weight:700}
+.target .bar{margin-top:6px}
+.brand b span{font-size:1.02rem;color:var(--text)}
+#syncBtn{white-space:nowrap}
+@media (max-width:390px){.brand b span{font-size:.86rem}.brand b{gap:6px}.brand .row{gap:6px!important}.pchip{padding:0 9px}#syncBtn{padding:6px 8px;font-size:.74rem}}
+</style>
 <script>
 (function(){
 'use strict';
@@ -1265,7 +1295,7 @@ document.addEventListener('click',function(e){var m=e.target.closest&&e.target.c
 document.addEventListener('toggle',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-fold');if(k){if(!ui.open)ui.open={};ui.open[k]=e.target.open;}},true);
 function renderHeader(){
   var bn=$('#brandName');bn.innerHTML=LOGO+'<span style="overflow:hidden;text-overflow:ellipsis">'+esc(appName())+'</span>';document.title=appName();
-  $('#dayLabel').textContent='Hari ke-'+S.day+' • '+shortDate();
+  $('#dayLabel').innerHTML='<button class="pchip" data-action="tab" data-t="rewards" aria-label="'+S.couples[S.active].points+' poin, buka Hadiah">⭐ '+S.couples[S.active].points+'</button>';
   var sb=$('#syncBtn');if(sb){var dy=syncDirty();if(RT.cfg){sb.innerHTML='🔄 '+(RT.ok?'Live':'Offline')+' <span class="sdot '+(RT.ok?'ok':'off')+'" aria-hidden="true"></span>';sb.setAttribute('aria-label',RT.ok?'Sinkron otomatis tersambung':'Sinkron otomatis menunggu koneksi');}else{sb.innerHTML='🔄 Sinkron'+(dy?' <span class="sdot" aria-hidden="true"></span>':'');sb.setAttribute('aria-label',dy?'Sinkron, ada perubahan yang belum dikirim':'Sinkron');}}
   $('#switch').innerHTML=[S.active,1-S.active].map(function(i,k){
     return '<div class="who'+(k===0?' on':'')+'"><span class="av" aria-hidden="true" style="overflow:hidden">'+av(i,36)+'</span><span class="wn"><span>'+esc(nm(i))+'</span><small>'+(k===0?'<em>Kamu</em>':'')+'Lv '+lvl(xpOf(i)).l+'<i>⭐ '+S.couples[i].points+'</i></small></span></div>';
@@ -1372,20 +1402,24 @@ function vHome(){
   var myDebt=S.debts.filter(function(d){return d.owner===a&&d.status==='open';}).length;
   var myV=S.vouchers.filter(function(v){return v.owner===a&&v.status==='active';}).length;
   var h='';
-  if(!S.intro)h+='<div class="banner"><span aria-hidden="true" style="font-size:1.6rem">👋</span><p><b>Selamat datang di '+esc(appName())+'!</b> Data contoh sudah terisi supaya bisa langsung dicoba. Ubah nama, tugas, hadiah, dan hukuman sesuka kalian.</p><button class="btn small" data-action="dismiss-intro">Oke</button></div>';
   var dn=new Date();
-  h+='<section class="kal" aria-label="Hari ke-'+S.day+'"><div class="kal-pad"><span class="kal-top">Hari ke</span><b>'+S.day+'</b><small>'+dn.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+'</small></div><div class="kal-side"><h1>'+greet()+', '+esc(nm(a))+'</h1><p>'+(todos.length?todos.length+' tugas menunggu kamu':(S.tasks.length?'Tugasmu hari ini beres':'Belum ada tugas'))+'</p></div><div class="kal-race">'+[a,1-a].map(function(i){var p=prog(i);return '<div class="lane"><span class="la" aria-hidden="true">'+av(i,26)+'</span><span class="ln">'+esc(i===a?'Kamu':nm(i))+'</span><span class="bar" role="progressbar" aria-valuenow="'+p.pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progres '+esc(nm(i))+'"><i style="width:'+p.pct+'%;background:var(--p'+i+')"></i></span><b>'+p.done+'/'+p.total+'</b></div>';}).join('')+'</div><button class="btn ghost kal-new" data-action="newday">🌅 Mulai Hari Baru</button></section>';
-  h+=hsubHTML();if(ui.hsub==='progress')return h+vProgress();
-  if(boostOn(a))h+='<div class="banner" style="margin-top:12px"><span aria-hidden="true" style="font-size:1.4rem">⚡</span><p><b>Poin Ganda aktif.</b> Tugas yang kamu selesaikan bernilai 2x.</p></div>';
-  h+='<h2 class="sec">Tugasmu hari ini</h2>';
-  if(!S.tasks.length)h+='<div class="card empty"><b>📝</b>Belum ada tugas. Yuk tambah yang pertama di tab Tugas.</div>';
-  else if(!todos.length)h+='<div class="card empty"><b>🎉</b>Semua tugasmu sudah beres. Mantap!</div>';
-  else h+='<div class="list">'+todos.slice(0,3).map(taskCard).join('')+'</div>'+(todos.length>3?'<div class="row center" style="margin-top:12px"><button class="btn ghost" data-action="tab" data-t="tasks">Lihat semua ('+todos.length+') →</button></div>':'');
-  h+='<div class="grid3" style="margin-top:22px"><button class="stat" data-action="tab" data-t="rewards"><b>⭐ '+S.couples[a].points+'</b><small>Poinku</small></button><button class="stat" data-action="tab" data-t="rewards" data-sub="vouchers"><b>🎟️ '+myV+'</b><small>Voucher aktif</small></button><button class="stat" data-action="tab" data-t="punish"><b>⚖️ '+myDebt+'</b><small>Hutang hukuman</small></button></div>';
+  if(ui.hsub==='progress')return '<div class="head"><h1>Progres</h1><button class="btn ghost small" data-action="sub" data-k="hsub" data-v="today">Kembali</button></div>'+vProgress();
+  h+='<section class="kal" aria-label="Hari ke-'+S.day+'"><div class="kal-pad"><span class="kal-top">Hari ke</span><b>'+S.day+'</b><small>'+dn.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+'</small></div><div class="kal-side"><h1>'+greet()+', '+esc(nm(a))+'</h1><p>'+(todos.length?todos.length+' tugas menunggu kamu':(S.tasks.length?'Tugasmu hari ini beres 🎉':'Belum ada tugas'))+'</p></div><button class="kal-race" data-action="sub" data-k="hsub" data-v="progress" aria-label="Lihat progres dan grafik">'+[a,1-a].map(function(i){var p=prog(i);return '<span class="lane"><span class="la" aria-hidden="true">'+av(i,26)+'</span><span class="ln">'+esc(i===a?'Kamu':nm(i))+'</span><span class="bar" role="progressbar" aria-valuenow="'+p.pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progres '+esc(nm(i))+'"><i style="width:'+p.pct+'%;background:var(--p'+i+')"></i></span><b>'+p.done+'/'+p.total+'</b></span>';}).join('')+'</button></section>';
+  if(boostOn(a))h+='<div class="banner"><span aria-hidden="true" style="font-size:1.4rem">⚡</span><p><b>Poin Ganda aktif.</b> Tugas yang kamu selesaikan bernilai 2x.</p></div>';
+  var closeDay='<div class="tutup'+(S.tasks.length&&!todos.length?' siap':'')+'"><div><b>Sudah selesai untuk hari ini?</b><p>Tutup hari: riwayat dicatat, tugas rutin diulang.</p></div><button class="btn'+(S.tasks.length&&!todos.length?' primary':' ghost')+'" data-action="newday">🌅 Hari Baru</button></div>';
+  if(!S.tasks.length)h+='<div class="card empty"><b>📝</b>Belum ada tugas.<br><button class="btn primary" style="margin-top:10px" data-action="task-add">＋ Tambah tugas pertama</button></div>';
+  else if(!todos.length)h+=closeDay;
+  else h+='<h2 class="sec">Giliranmu</h2><div class="list">'+todos.map(taskCard).join('')+'</div>';
+  var rows=[];
+  if(myV)rows.push('<button data-action="tab" data-t="rewards" data-sub="vouchers"><span>🎟️ '+myV+' voucher siap dipakai</span></button>');
+  if(myDebt)rows.push('<button data-action="tab" data-t="punish"><span>⚖️ '+myDebt+' hukuman belum dijalankan</span></button>');
+  var sw=GM().stats;rows.push('<button data-action="tab" data-t="games"><span>🎮 Main berdua, Ular Tangga '+sw.snake[0]+' : '+sw.snake[1]+'</span></button>');
+  h+='<div class="jalan">'+rows.join('')+'</div>';
   h+='<div style="margin-top:12px">'+petCard()+'</div>';
-  var sw=GM().stats;h+='<button class="card" style="width:100%;margin-top:12px;text-align:left" data-action="tab" data-t="games"><b>🎮 Main berdua</b><br><span class="muted">Ular Tangga '+sw.snake[0]+' : '+sw.snake[1]+' • Uno '+sw.uno[0]+' : '+sw.uno[1]+'. Ada juga Dapur Kita, Adu Hitung, dan Juragan Muda. Menang dapat poin.</span></button>';
   var l=S.history[0];
-  if(l)h+='<h2 class="sec">Kemarin</h2><div class="card"><b>Hari ke-'+l.day+' • '+esc(l.date)+'</b><p class="muted" style="margin-top:4px">'+esc(nm(0))+' '+l.stats[0].done+'/'+l.stats[0].total+' • '+esc(nm(1))+' '+l.stats[1].done+'/'+l.stats[1].total+(l.penalties.length?'<br>Hukuman: '+esc(l.penalties.join('; ')):'')+'</p></div>';
+  if(l)h+='<h2 class="sec">Kemarin</h2><div class="card"><b>Hari ke-'+l.day+', '+esc(l.date)+'</b><p class="muted" style="margin-top:4px">'+esc(nm(0))+' '+l.stats[0].done+'/'+l.stats[0].total+', '+esc(nm(1))+' '+l.stats[1].done+'/'+l.stats[1].total+(l.penalties.length?'<br>Hukuman: '+esc(l.penalties.join('; ')):'')+'</p></div>';
+  if(S.tasks.length&&todos.length)h+=closeDay;
+  if(!S.intro)h+='<div class="banner" style="margin-top:12px"><p><b>Ini data contoh.</b> Ubah nama, tugas, dan hadiah sesuka kalian.</p><button class="btn small" data-action="dismiss-intro">Oke</button></div>';
   return h;
 }
 function heroRing(a){
@@ -1402,8 +1436,8 @@ function taskCard(t){
   var owner=t.type==='both'?null:+t.type.charAt(1);
   var chk=mine?'<button class="check '+st+(ui.pop===t.id?' pop':'')+'" data-action="toggle" data-id="'+t.id+'" aria-pressed="'+(st==='done')+'" aria-label="'+(st==='done'?'Batalkan selesai: ':'Tandai selesai: ')+esc(t.title)+'"'+(st==='failed'?' disabled':'')+'>'+(st==='done'?'✓':st==='failed'?'✕':'')+'</button>'
     :'<span class="check ghost" title="Tugas '+esc(nm(owner))+'" aria-hidden="true">'+esc(em(owner))+'</span>';
-  var who=t.type==='both'?[0,1]:[owner];
-  var stamps=who.map(function(i){var x=status(t,i),tx=x==='done'?'Sudah':x==='failed'?'Gagal':'Belum';return '<span class="stamp '+x+'"><span class="sa" aria-hidden="true">'+av(i,22)+'</span>'+(i===a?'Kamu':esc(nm(i)))+' '+tx.toLowerCase()+'</span>';}).join('');
+  var who=t.type==='both'?[1-a]:(mine?[]:[owner]);
+  var stamps=who.map(function(i){var x=status(t,i),tx=x==='done'?'Sudah':x==='failed'?'Gagal':'Belum';return '<span class="stamp '+x+'"><span class="sa" aria-hidden="true">'+av(i,18)+'</span>'+esc(nm(i))+' '+tx.toLowerCase()+'</span>';}).join('');
   return '<article class="task'+(fullyDone(t)?' full':'')+'"><div>'+chk+'</div><div class="tb"><p class="tt">'+esc(t.title)+'</p>'+(t.note?'<p class="note">'+esc(t.note)+'</p>':'')
    +'<p class="tm"><b>+'+t.points+' poin</b>'+(t.time?'<span>⏰ '+esc(t.time)+'</span>':'')+'<span>'+esc(t.cat||'Umum')+'</span>'+(t.routine?'':'<span>Sekali saja</span>')+'</p>'
    +'<div class="stamps">'+stamps+'</div></div>'
@@ -1411,32 +1445,38 @@ function taskCard(t){
 }
 function vTasks(){
   var a=S.active;
-  var F=[['all','Semua'],['todo','Belum Selesai'],['both','Tugas Bersama'],['mine','Tugas Saya']];
+  var F=[['all','Semua'],['mine','Tugas Saya'],['both','Bersama']];
+  if(ui.filter==='todo')ui.filter='all';
   var list=S.tasks.filter(function(t){
-    if(ui.filter==='todo')return !fullyDone(t);
     if(ui.filter==='both')return t.type==='both';
     if(ui.filter==='mine')return t.type==='p'+a;
     return true;
   });
-  var ord=function(t){return rel(t,a)&&status(t,a)==='todo'?0:(!fullyDone(t)?1:2);};
-  list=list.map(function(t,i){return {t:t,i:i};}).sort(function(x,y){return ord(x.t)-ord(y.t)||x.i-y.i;}).map(function(x){return x.t;});
-  var h='<div class="head"><h1>Tugas</h1><div class="row"><button class="btn ghost small" data-action="newday">🌅 Hari Baru</button><button class="btn primary small" data-action="task-add">＋ Tambah</button></div></div>';
+  var mineTodo=[],wait=[],done=[];
+  list.forEach(function(t){(rel(t,a)&&status(t,a)==='todo'?mineTodo:(fullyDone(t)||(rel(t,a)&&!(t.type==='both'&&status(t,1-a)==='todo'))?done:wait)).push(t);});
+  var sec=function(title,arr){return arr.length?'<h2 class="sec">'+title+'</h2><div class="list">'+arr.map(taskCard).join('')+'</div>':'';};
+  var h='<div class="head"><h1>Tugas</h1></div>';
   h+='<div class="chips" role="group" aria-label="Filter tugas">'+F.map(function(f){return '<button class="fchip" data-action="filter" data-f="'+f[0]+'" aria-pressed="'+(ui.filter===f[0])+'">'+f[1]+'</button>';}).join('')+'</div>';
-  h+=list.length?'<div class="list">'+list.map(taskCard).join('')+'</div>':'<div class="card empty"><b>🔍</b>'+(S.tasks.length?'Tidak ada tugas di filter ini.':'Belum ada tugas. Tekan “Tambah” untuk mulai.')+'</div>';
+  h+=sec('Giliranmu',mineTodo)+sec('Menunggu pasangan',wait);
+  if(done.length)h+='<details class="donebox" data-fold="done"'+(ui.open&&ui.open.done?' open':'')+'><summary>Selesai ('+done.length+')</summary><div class="list">'+done.map(taskCard).join('')+'</div></details>';
+  if(!list.length)h+='<div class="card empty"><b>🔍</b>'+(S.tasks.length?'Tidak ada tugas di filter ini.':'Belum ada tugas. Tekan “Tambah tugas” untuk mulai.')+'</div>';
+  h+='<button class="fab" data-action="task-add">＋ Tambah tugas</button>';
   return h;
 }
 function vRewards(){
   var a=S.active;
-  var h='<div class="head"><h1>Hadiah</h1><b class="price" style="font-size:1.1rem">⭐ '+S.couples[a].points+' poin</b></div>';
+  var h='<div class="head"><h1>Hadiah</h1></div>';
   h+='<div class="subtabs"><button data-action="sub" data-k="rsub" data-v="shop" aria-pressed="'+(ui.rsub==='shop')+'">🛍️ Toko Hadiah</button><button data-action="sub" data-k="rsub" data-v="vouchers" aria-pressed="'+(ui.rsub==='vouchers')+'">🎟️ Voucher Saya</button></div>';
   if(ui.rsub==='shop'){
-    h+='<div class="row between" style="margin-bottom:12px"><p class="muted">Tukar poin '+esc(nm(a))+' dengan hadiah dari pasangan.</p><button class="btn primary small" data-action="reward-add">＋ Hadiah</button></div>';
+    var pt=S.couples[a].points,nx=S.rewards.filter(function(r){return r.price>pt;}).sort(function(x,y){return x.price-y.price;})[0];
+    if(nx)h+='<div class="target"><p><b>'+(nx.price-pt)+' poin lagi</b> untuk '+esc(nx.emoji+' '+nx.name)+'</p><div class="bar" role="progressbar" aria-valuenow="'+pt+'" aria-valuemin="0" aria-valuemax="'+nx.price+'"><i style="width:'+Math.round(100*pt/nx.price)+'%;background:var(--coin)"></i></div></div>';
     h+='<div class="rfilter" role="group" aria-label="Kategori hadiah"><button data-action="sub" data-k="rcat" data-v="all" aria-pressed="'+(ui.rcat==='all')+'">Semua</button>'+RCATS.map(function(c){return '<button data-action="sub" data-k="rcat" data-v="'+esc(c)+'" aria-pressed="'+(ui.rcat===c)+'">'+esc(c)+'</button>';}).join('')+'</div>';
     var shown=S.rewards.filter(function(r){return ui.rcat==='all'||r.cat===ui.rcat;}).sort(function(x,y){return x.price-y.price;});
     h+=shown.length?'<div class="list">'+shown.map(function(r){
       var ok=S.couples[a].points>=r.price;
       return '<div class="tix'+(ok?' ok':'')+'"><span class="stub" aria-hidden="true">'+esc(r.emoji)+'</span><div class="tix-m"><b>'+esc(r.name)+'</b><span>'+esc(r.cat||'Lainnya')+(r.fx==='x2'?', booster':'')+'</span><span class="price">⭐ '+r.price+'</span></div><button class="btn small'+(ok?' primary':'')+'" data-action="redeem" data-id="'+r.id+'"'+(ok?'':' disabled')+'>'+(ok?'Tukar':'Kurang '+(r.price-S.couples[a].points))+'</button><details class="more"><summary aria-label="Opsi untuk '+esc(r.name)+'">⋯</summary><div class="menu"><button data-action="reward-edit" data-id="'+r.id+'">Ubah</button><button data-action="reward-del" data-id="'+r.id+'">Hapus</button></div></details></div>';
-    }).join('')+'</div>':'<div class="card empty"><b>🎁</b>Belum ada hadiah di kategori ini. Tambah dengan tombol ＋ Hadiah.</div>';
+    }).join('')+'</div>':'<div class="card empty"><b>🎁</b>Belum ada hadiah di kategori ini. Tambah dengan tombol di bawah.</div>';
+    h+='<button class="fab" data-action="reward-add">＋ Tambah hadiah</button>';
   }else{
     var mine=S.vouchers.filter(function(v){return v.owner===a;});
     var act=mine.filter(function(v){return v.status==='active';}),used=mine.filter(function(v){return v.status==='used';});
@@ -1552,17 +1592,18 @@ function taskForm(t){
   t=t||{type:'both',points:10,punish:'spin',routine:true,cat:S.cats[0]||''};
   return '<h2>'+(t.id?'Ubah tugas':'Tugas baru')+'</h2><form data-form="task" data-id="'+(t.id||'')+'" novalidate>'
   +'<label for="f-title">Judul kegiatan</label><input type="text" id="f-title" name="title" value="'+esc(t.title||'')+'" maxlength="80" placeholder="Contoh: Siram tanaman" required>'
-  +'<div class="two"><div><label for="f-note">Catatan singkat</label><input type="text" id="f-note" name="note" value="'+esc(t.note||'')+'" maxlength="100"></div><div><label for="f-time">Jam (opsional)</label><input type="text" id="f-time" name="time" value="'+esc(t.time||'')+'" maxlength="12" placeholder="19:30"></div></div>'
   +'<label>Jenis tugas</label><div class="seg" role="radiogroup">'
   +'<label><input type="radio" name="type" value="both"'+(t.type==='both'?' checked':'')+'><span>🤝 Bersama</span></label>'
   +'<label><input type="radio" name="type" value="p0"'+(t.type==='p0'?' checked':'')+'><span>'+esc(em(0))+' '+esc(nm(0))+'</span></label>'
   +'<label><input type="radio" name="type" value="p1"'+(t.type==='p1'?' checked':'')+'><span>'+esc(em(1))+' '+esc(nm(1))+'</span></label></div>'
-  +'<div class="two"><div><label for="f-cat">Kategori</label><input type="text" id="f-cat" name="cat" value="'+esc(t.cat||'')+'" list="catlist" maxlength="24" placeholder="Pilih / ketik baru"><datalist id="catlist">'+S.cats.map(function(c){return '<option value="'+esc(c)+'">';}).join('')+'</datalist></div>'
-  +'<div><label for="f-pts">Poin reward</label><input type="number" id="f-pts" name="points" value="'+t.points+'" min="0" max="1000" inputmode="numeric"></div></div>'
-  +'<div class="qp">'+[10,20,50].map(function(v){return '<button type="button" class="btn small" data-action="set-pts" data-v="'+v+'">+'+v+'</button>';}).join('')+'</div>'
+  +'<label for="f-pts">Poin</label><div class="pts-row"><input type="number" id="f-pts" name="points" value="'+t.points+'" min="0" max="1000" inputmode="numeric">'+[10,20,50].map(function(v){return '<button type="button" class="btn small" data-action="set-pts" data-v="'+v+'">'+v+'</button>';}).join('')+'</div>'
+  +'<details class="lain"'+(t.id?' open':'')+'><summary>Detail lain: catatan, jam, kategori, hukuman</summary>'
+  +'<label for="f-note">Catatan singkat</label><input type="text" id="f-note" name="note" value="'+esc(t.note||'')+'" maxlength="100">'
+  +'<div class="two"><div><label for="f-time">Jam (opsional)</label><input type="text" id="f-time" name="time" value="'+esc(t.time||'')+'" maxlength="12" placeholder="19:30"></div><div><label for="f-cat">Kategori</label><input type="text" id="f-cat" name="cat" value="'+esc(t.cat||'')+'" list="catlist" maxlength="24" placeholder="Pilih / ketik baru"><datalist id="catlist">'+S.cats.map(function(c){return '<option value="'+esc(c)+'">';}).join('')+'</datalist></div>'
+  +'</div>'
   +'<label for="f-pun">Hukuman jika gagal / terlewat</label><select id="f-pun" name="punish"><option value="spin"'+(t.punish==='spin'?' selected':'')+'>🎲 Spin Hukuman Acak</option>'+S.punish.map(function(p){return '<option value="'+p.id+'"'+(t.punish===p.id?' selected':'')+'>'+esc(p.emoji+' '+p.name)+'</option>';}).join('')+'<option value="none"'+(t.punish==='none'?' selected':'')+'>🙌 Tanpa hukuman</option></select>'
   +'<div class="check-row"><input type="checkbox" id="f-rt" name="routine"'+(t.routine?' checked':'')+'><label for="f-rt" style="margin:0">Tugas rutin (ulang setiap hari)</label></div>'
-  +'<div class="row end"><button type="button" class="btn ghost" data-action="close-modal">Batal</button><button class="btn primary" type="submit">Simpan</button></div></form>';
+  +'</details><div class="row end aksi"><button type="button" class="btn ghost" data-action="close-modal">Batal</button><button class="btn primary" type="submit">Simpan tugas</button></div></form>';
 }
 function saveTask(fd,id){
   var title=String(fd.get('title')||'').trim();
