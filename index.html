@@ -133,8 +133,8 @@
 <style>
 :root{--bg:#f7f0e8;--surface:#fffaf4;--surface2:#f0e4d6;--text:#3b2a1e;--muted:#705e4f;--primary:#a65f35;--ink:#fff;--p0:#b4562e;--p1:#4f7a4b;--line:#e8d9c8;--ok:#3f7d4a;--warn:#a8670c;--bad:#b3392f;--shadow:0 6px 20px rgba(80,50,20,.10);--ok-t:#366c40;--warn-t:#8a540a;--bad-t:#a8362c;--ok-bg:#e0e6d9;--warn-bg:#f1e2cf;--bad-bg:#f3dbd4;--on-ok:#ffffff;--on-bad:#ffffff;color-scheme:light}
 [data-theme=navy]{--bg:#0f1829;--surface:#172238;--surface2:#1f2d49;--text:#eaf0ff;--muted:#9fb0d0;--primary:#6ea8ff;--ink:#0b1220;--p0:#6ea8ff;--p1:#ffb86b;--line:#263552;--ok:#6fd08c;--warn:#ffc15e;--bad:#ff8a80;--shadow:0 6px 20px rgba(0,0,0,.35);--ok-t:#6fd08c;--warn-t:#ffc15e;--bad-t:#ff8a80;--ok-bg:#253e45;--warn-bg:#3c3b3e;--bad-bg:#3c3344;--on-ok:#0b1220;--on-bad:#0b1220;color-scheme:dark}
-[data-theme=matcha]{--bg:#eef3ea;--surface:#fbfdf8;--surface2:#dfe9d8;--text:#243225;--muted:#556555;--primary:#4a7646;--ink:#fff;--p0:#4a7646;--p1:#b0693a;--line:#d4e0cc;--ok:#3a7a45;--warn:#9a6209;--bad:#b3392f;--shadow:0 6px 20px rgba(40,70,40,.10)--ok-t:#346e3e;--warn-t:#885608;--bad-t:#ac372d;--ok-bg:#dce8db;--warn-bg:#ebe4d2;--bad-bg:#efded8;--on-ok:#ffffff;--on-bad:#ffffff;}
-[data-theme=rose]{--bg:#fdf0f2;--surface:#fffafa;--surface2:#f8dfe4;--text:#4a2530;--muted:#7c5660;--primary:#c0405f;--ink:#fff;--p0:#c0405f;--p1:#7461bd;--line:#f2d3da;--ok:#3f7d4a;--warn:#a8670c;--bad:#b3392f;--shadow:0 6px 20px rgba(120,40,60,.10)--ok-t:#366c40;--warn-t:#8a540a;--bad-t:#a8362c;--ok-bg:#e0e6de;--warn-bg:#f1e2d4;--bad-bg:#f3dbda;--on-ok:#ffffff;--on-bad:#ffffff;}
+[data-theme=matcha]{--bg:#eef3ea;--surface:#fbfdf8;--surface2:#dfe9d8;--text:#243225;--muted:#556555;--primary:#4a7646;--ink:#fff;--p0:#4a7646;--p1:#b0693a;--line:#d4e0cc;--ok:#3a7a45;--warn:#9a6209;--bad:#b3392f;--shadow:0 6px 20px rgba(40,70,40,.10);--ok-t:#346e3e;--warn-t:#885608;--bad-t:#ac372d;--ok-bg:#dce8db;--warn-bg:#ebe4d2;--bad-bg:#efded8;--on-ok:#ffffff;--on-bad:#ffffff;}
+[data-theme=rose]{--bg:#fdf0f2;--surface:#fffafa;--surface2:#f8dfe4;--text:#4a2530;--muted:#7c5660;--primary:#c0405f;--ink:#fff;--p0:#c0405f;--p1:#7461bd;--line:#f2d3da;--ok:#3f7d4a;--warn:#a8670c;--bad:#b3392f;--shadow:0 6px 20px rgba(120,40,60,.10);--ok-t:#366c40;--warn-t:#8a540a;--bad-t:#a8362c;--ok-bg:#e0e6de;--warn-bg:#f1e2d4;--bad-bg:#f3dbda;--on-ok:#ffffff;--on-bad:#ffffff;}
 *{box-sizing:border-box;margin:0}
 body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 body.noscroll{overflow:hidden}
@@ -1600,12 +1600,20 @@ function punishFor(i,reason,pid,cb,quiet,key){
   if(!quiet)toast('Hukuman untuk '+nm(i)+': '+pu.name);
   cb&&cb(pu);
 }
+/* antrean hukuman disimpan supaya lanjut walau app ditutup di tengah roda */
+function pqGet(){try{return JSON.parse(localStorage.getItem('kitasync.pq'))||[];}catch(e){return [];}}
+function pqSet(a){try{if(a.length)localStorage.setItem('kitasync.pq',JSON.stringify(a));else localStorage.removeItem('kitasync.pq');}catch(e){}}
+function pqDrop(k){pqSet(pqGet().filter(function(x){return x.key!==k;}));}
+function pqResume(){
+  var q=pqGet().filter(function(x){return !S.debts.some(function(d){return d.id==='x'+x.key;});});
+  pqSet(q);if(q.length)runQueue(q,function(){save();render();});
+}
 function runQueue(items,done){
   var k=0,n=0;
   (function next(){
     if(k>=items.length){if(n)toast(n+' hukuman baru dicatat ⚖️');done&&done();return;}
     var it=items[k++];
-    punishFor(it.i,it.reason,it.pid,function(pu){if(pu){n++;it.log&&it.log(nm(it.i)+': '+pu.name);}setTimeout(next,250);},true,it.key);
+    punishFor(it.i,it.reason,it.pid,function(pu){pqDrop(it.key);if(pu){n++;it.log&&it.log(nm(it.i)+': '+pu.name);}setTimeout(next,250);},true,it.key);
   })();
 }
 function pendingList(){
@@ -1638,6 +1646,7 @@ function doNewDay(){
   var q=p.map(function(x){return {key:'d'+dayNo+'-'+x.t.id+'-'+x.i,i:x.i,pid:x.t.punish,reason:'Tidak menyelesaikan “'+x.t.title+'”',log:function(s){entry.penalties.push(s);save();}};});
   if(!q.length){toast('Hari baru dimulai, semua tugas kemarin beres! 🎉');if(all)confetti(null,null,100);return;}
   toast('Hari baru dimulai. Memproses hukuman…');
+  pqSet(pqGet().concat(q));
   runQueue(q,function(){save();render();});
 }
 
@@ -1754,7 +1763,7 @@ var actions={
   'sync-paste':function(){pasteText(function(t){var ta=$('#sy-in');if(ta){ta.value=t;}});},
   'ask-me':function(){ask({title:'Ganti identitas HP ini?',body:'Hanya perlu kalau tadi salah pilih. Data tidak berubah.',ok:'Ganti',cb:function(){askMe();}});},
   'set-me':function(el){myId=+el.dataset.i;try{localStorage.setItem(ME_KEY,String(myId));}catch(e){}closeModal();render();rtStart();toast('HP ini milik '+nm(myId)+' '+em(myId));},
-  'reset-all':function(){ask({title:'Kembalikan data contoh?',body:'Semua tugas, poin, voucher, dan riwayat akan diganti data contoh awal.',ok:'Kembalikan',danger:true,cb:function(){var th=S.theme,an=S.appName;S=seed();S.theme=th;S.appName=an;S.intro=true;save();ui.filter='all';render();toast('Data contoh dipulihkan');}});}
+  'reset-all':function(){ask({title:'Kembalikan data contoh?',body:'Semua tugas, poin, voucher, dan riwayat akan diganti data contoh awal.',ok:'Kembalikan',danger:true,cb:function(){var th=S.theme,an=S.appName;pqSet([]);S=seed();S.theme=th;S.appName=an;S.intro=true;save();ui.filter='all';render();toast('Data contoh dipulihkan');}});}
 };
 function simpleForm(kind,o){
   var isR=kind==='reward';o=o||{emoji:isR?'🎁':'😈',name:'',price:50};
@@ -2314,7 +2323,7 @@ function snakeLand(r){
   var sp=B.SPS[p];
   if(sp==='star'){addPts(me,10,'Kotak bintang');sSay(g,nm(me)+' dapat +10 poin');gfx('⭐','+10 poin');confetti(null,null,30);done();return;}
   if(sp==='gift'){
-    if(S.rewards.length){var rw=S.rewards[Math.floor(Math.random()*S.rewards.length)];S.vouchers.unshift({id:uid(),owner:me,emoji:rw.emoji,name:rw.name,price:rw.price,date:shortDate(),status:'active'});sSay(g,nm(me)+' dapat voucher: '+rw.name);gfx('🎁','Voucher: '+rw.name);confetti(null,null,50);}
+    if(S.rewards.length){var rw=S.rewards[Math.floor(Math.random()*S.rewards.length)];S.vouchers.unshift({id:uid(),owner:me,emoji:rw.emoji,name:rw.name,price:rw.price,cat:rw.cat||'',fx:rw.fx||'',date:shortDate(),status:'active'});sSay(g,nm(me)+' dapat voucher: '+rw.name);gfx('🎁','Voucher: '+rw.name);confetti(null,null,50);}
     else{addPts(me,10,'Kotak hadiah');sSay(g,nm(me)+' dapat +10 poin');gfx('🎁','+10 poin');}
     done();return;
   }
@@ -4843,7 +4852,7 @@ document.addEventListener('keydown',function(e){
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}
 try{if(localStorage.getItem('kitasync.syncKey')===null)localStorage.setItem('kitasync.syncKey',syncKey());}catch(e){}
 render();
-if(myId==null)askMe();
+if(myId==null)askMe();else pqResume();
 rtStart();
 window.addEventListener('online',function(){rtStart();});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&RT.cfg){if(!RT.es)rtStart();else rtPush(true);}});
