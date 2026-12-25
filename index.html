@@ -947,6 +947,22 @@ textarea.pesan{font-family:inherit}
 .ide{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .ide button{min-height:44px;padding:6px 12px;border-radius:12px;background:var(--surface2);font-size:.82rem;font-weight:700;text-align:left}
 .riw{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}.riw>div{flex:1;min-width:0}
+
+.nkartu{position:fixed;z-index:200;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));max-width:440px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left;font:inherit;color:var(--text);background:var(--surface);border:2.5px solid var(--primary,#d9466f);border-radius:26px;box-shadow:0 6px 0 rgba(217,70,111,.22),0 14px 30px rgba(0,0,0,.2);animation:nk-turun .55s cubic-bezier(.3,1.5,.5,1)}
+.nkartu.pergi{animation:nk-naik .28s ease-in forwards}
+.nk-av{position:relative;width:48px;height:48px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:1.7rem;flex:none}
+.nk-av img{border-radius:50%;object-fit:cover}
+.nk-av i{position:absolute;right:-7px;bottom:-5px;font-style:normal;font-size:1.15rem;animation:nk-goyang 1.1s .5s 2}
+.nk-isi{display:flex;flex-direction:column;min-width:0;flex:1}
+.nk-isi b{font-size:.95rem}
+.nk-isi span{font-size:.88rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nk-hati{color:var(--primary,#d9466f);font-size:1.3rem;animation:nk-denyut .9s infinite alternate}
+.nset-st{display:flex;align-items:center;gap:10px;margin:0 0 10px}.nset-st span{font-size:2rem}
+@keyframes nk-turun{from{transform:translateY(-140%) scale(.8)}to{transform:none}}
+@keyframes nk-naik{to{transform:translateY(-150%);opacity:0}}
+@keyframes nk-goyang{25%{transform:rotate(-18deg)}75%{transform:rotate(18deg)}}
+@keyframes nk-denyut{to{transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.nkartu,.nkartu *{animation:none!important}}
 </style>
 <script>
 (function(){
@@ -1045,7 +1061,7 @@ function normalize(d){
   d.tasks.forEach(function(t){t.done=t.done||[false,false];t.failed=t.failed||[false,false];});
   return d;
 }
-function save(){stamp();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storeOK=false;}if(typeof rtSchedule==='function')rtSchedule();}
+function save(){stamp();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storeOK=false;}if(typeof rtSchedule==='function')rtSchedule();if(typeof ntLater==='function')ntLater();}
 function storeWarn(){return '<div class="banner" role="alert"><span aria-hidden="true" style="font-size:1.6rem">⚠️</span><p><b>Data belum bisa disimpan di browser ini.</b> Perubahan hilang saat halaman ditutup. Salin kode data di Pengaturan sebagai cadangan.</p></div>';}
 var COLLS=['tasks','rewards','punish','vouchers','debts','notes'];
 var ME_KEY='kitasync.me',myId=null;
@@ -1224,13 +1240,15 @@ function rtPush(force){
 }
 function rtMerge(raw){
   var d=parseCode(raw);if(!d)return;
-  var before=stateKey(),g0=gsnap(),n0=noteNew();
+  ntFlush();
+  var before=stateKey(),g0=gsnap(),n0=noteNew(),p0=ntSnap();
   mergeIn(normalize(d));S.active=myId==null?0:myId;checkBadges(false);
   if(stateKey()!==before){
     var ev=noteNew()!==n0?'💌 Pesan semangat dari '+nm(1-S.active):gEvents(g0);
     duelSweep();
+    var kabar=ntDiff(p0,1-S.active);NT.prev=ntSnap();
     save();if(modal){renderHeader();renderNav();}else render();
-    toast(ev||'Data pasangan masuk 🔄');
+    if(kabar.length)ntIncoming(kabar.slice(0,3));else toast(ev||'Data pasangan masuk 🔄');
   }
 }
 function rtJoinCode(){return RT.cfg?'KSR1:'+btoa(unescape(encodeURIComponent(RT.cfg.url+'|'+RT.cfg.room))):'';}
@@ -1242,7 +1260,7 @@ function rtApply(uu,rm){
   if(!/^(https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)|http:\/\/localhost:\d+)$/i.test(uu)){toast('Alamat database tidak valid. Salin databaseURL dari Firebase.','err');return false;}
   if(!/^[A-Za-z0-9_-]{12,64}$/.test(rm)){toast('Kode ruang 12 sampai 64 huruf atau angka','err');return false;}
   try{localStorage.setItem('kitasync.rt',JSON.stringify({url:uu,room:rm}));}catch(x){}
-  rtStart();render();toast('Sinkron otomatis diaktifkan ⚡');return true;
+  rtStart();render();toast('Sinkron otomatis diaktifkan ⚡');if(NT)ntStart();return true;
 }
 function rtCard(){
   var c=RT.cfg;
@@ -1583,6 +1601,7 @@ function vSettings(){
   h+='<div class="sechead">🏷️ Kategori tugas</div><div class="card"><div class="cats">'+S.cats.map(function(c,i){return '<span class="chip">'+esc(c)+'<button data-action="cat-del" data-i="'+i+'" aria-label="Hapus kategori '+esc(c)+'">✕</button></span>';}).join('')+'</div><form data-form="cat"><label for="catn" style="margin-top:0">Kategori baru</label><div class="row" style="flex-wrap:nowrap"><input type="text" id="catn" name="cat" placeholder="Contoh: Keuangan" maxlength="24"><button class="btn primary" type="submit">Tambah</button></div></form></div>';
   h+='<div class="sechead">📱 Dua HP</div><div class="card"><p>HP ini milik <b>'+esc(gname(S.active))+'</b>.</p><p class="muted" style="margin:6px 0 12px">Tiap HP menyimpan datanya sendiri. Tekan Sinkron setelah mengubah sesuatu agar pasangan ikut melihat. Data digabung, bukan saling menimpa.</p><div class="row"><button class="btn primary" data-action="sync-open">🔄 Sinkron sekarang</button><button class="btn ghost" data-action="ask-me">Ganti identitas HP ini</button></div></div>';
   h+='<div class="sechead">📜 Riwayat hari-hari lalu</div><div class="card">'+(S.history.length?S.history.slice(0,10).map(function(x){return '<div class="hist"><b>Hari ke-'+x.day+' • '+esc(x.date)+'</b><br>'+esc(nm(0))+': '+x.stats[0].done+'/'+x.stats[0].total+' • '+esc(nm(1))+': '+x.stats[1].done+'/'+x.stats[1].total+(x.penalties.length?'<br><span class="muted">Hukuman: '+esc(x.penalties.join('; '))+'</span>':'')+'</div>';}).join(''):'<p class="muted">Riwayat akan muncul setelah “Mulai Hari Baru” pertama.</p>')+'</div>';
+  h+=ntCard();
   h+=rtCard();
   h+='<div class="sechead">❓ Cara pakai berdua</div><div class="card"><ol class="rules" style="padding-left:18px"><li>Tiap HP pilih identitas sendiri sekali saja.</li><li>Selesai mengubah sesuatu, tekan Sinkron lalu Kirim ke pasangan.</li><li>Pasangan menempel kode di kolom Terima lalu tekan Gabungkan.</li><li>Titik merah di tombol Sinkron berarti ada perubahan yang belum dikirim.</li><li>Tekan Mulai Hari Baru setelah kalian berdua sinkron.</li></ol></div>';
   h+='<input type="file" id="photoIn" accept="image/*" hidden>';
@@ -4017,7 +4036,7 @@ function dkFresh(){var p=dkReg();return dkNew(p,uid());}
 function dkStartSolo(){var G=dkFresh();if(G.ph==='prep'){}dkOpen('solo',G,dkMeId());}
 function dkStartHost(){
   if(!dkOnline()){toast('Sinkron realtime belum aktif. Mainkan Latihan sendiri dulu.');return;}
-  var G=dkFresh();dkOpen('host',G,dkMeId());dkBroadcast(1);
+  var G=dkFresh();dkOpen('host',G,dkMeId());dkBroadcast(1);ntInvite('warung','Dapur Kita');
 }
 function dkJoin(){
   if(!dkOnline())return;
@@ -4746,7 +4765,7 @@ Object.assign(actions,{
   },
   'mt-solo':function(){var M=mtNew(uid(),dkMeId());mtOpen('solo',M,dkMeId());},
   'mt-diff':function(el){ui.mdiff=+el.dataset.v;MTR.diff=ui.mdiff;render();},
-  'mt-host':function(){if(!mtOnline()){toast('Sinkron realtime belum aktif. Coba lawan bot dulu.');return;}var M=mtNew(uid(),dkMeId());mtOpen('host',M,dkMeId());mtBroadcast(1);},
+  'mt-host':function(){if(!mtOnline()){toast('Sinkron realtime belum aktif. Coba lawan bot dulu.');return;}var M=mtNew(uid(),dkMeId());mtOpen('host',M,dkMeId());mtBroadcast(1);ntInvite('math','Adu Hitung');},
   'mt-join':function(){
     if(!mtOnline())return;var s=mtLobby.snap;if(!s||!mtLobbyLive()){toast('Pasangan belum membuka Adu Hitung.');return;}
     MTR.sid=s.sid;mtOpen('guest',s,dkMeId());MTR.sid=s.sid;MTR.rxAt=Date.now();MTR.M=s;
@@ -5026,6 +5045,131 @@ document.addEventListener('keydown',function(e){
   }
 });
 
+/* ---------- Notifikasi: banner di dalam app, notif HP, dan push saat app tertutup ---------- */
+var NT={prev:null,t:0,seen:{},queue:[],busy:0,reg:null};
+function ntGet(k){try{return localStorage.getItem('kitasync.nt'+k)||'';}catch(e){return '';}}
+function ntSet(k,v){try{localStorage.setItem('kitasync.nt'+k,v);}catch(e){}}
+function ntHas(){return 'Notification' in window&&'serviceWorker' in navigator;}
+function ntOn(){return ntHas()&&ntGet('on')==='1'&&Notification.permission==='granted';}
+function ntSnap(){
+  var g=S.games||{},o={notes:{},tasks:{},turn:{},duel:{},vch:{},debt:{}};
+  (S.notes||[]).forEach(function(n){o.notes[n.id]=1;});
+  S.tasks.forEach(function(t){o.tasks[t.id]=[!!t.done[0],!!t.done[1]];});
+  ['snake','uno'].forEach(function(k){var x=g[k];o.turn[k]=x&&!x.over?x.turn:-1;});
+  [0,1].forEach(function(i){var p=g['p'+i];o.duel[i]=p&&p.sid?p.sid:'';});
+  (S.vouchers||[]).forEach(function(v){o.vch[v.id]=1;});
+  (S.debts||[]).forEach(function(v){o.debt[v.id]=1;});
+  return o;
+}
+/* apa yang baru dilakukan pasangan ke-a sejak potret p */
+function ntDiff(p,a){
+  var ev=[],fresh=[],nama=nm(a),g=S.games||{};
+  (S.notes||[]).forEach(function(n){if(!p.notes[n.id]&&n.from===a&&Date.now()-n.t<864e5)ev.push({id:'n'+n.id,ic:'💌',title:nama+' kirim semangat',body:n.text,tab:'home'});});
+  S.tasks.forEach(function(t){
+    var was=p.tasks[t.id];
+    if(!was)fresh.push(t);
+    else if(!was[a]&&t.done[a])ev.push({id:'d'+t.id+a+S.day,ic:'🌟',title:nama+' selesai satu tugas',body:t.title,tab:'tasks'});
+  });
+  if(fresh.length&&fresh.length<4)fresh.forEach(function(t){ev.push({id:'t'+t.id,ic:'📝',title:'Tugas baru dari '+nama,body:t.title,tab:'tasks'});});
+  [['snake','Ular Tangga'],['uno','Uno']].forEach(function(k){var x=g[k[0]];if(x&&!x.over&&x.turn===1-a&&p.turn[k[0]]!==1-a)ev.push({id:'g'+k[0]+JSON.stringify(k[0]==='uno'?[x.disc&&x.disc.length,x.turn]:[x.pos,x.turn]),ic:'🎲',title:'Giliranmu di '+k[1],body:nama+' sudah jalan.',tab:'games',game:k[0]});});
+  var d=g['p'+a];if(d&&d.sid&&d.sid!==p.duel[a]&&d.sid!==p.duel[1-a])ev.push({id:'u'+d.sid,ic:'⚔️',title:nama+' menantangmu',body:d.kind==='quiz'?'Adu Kuis. Berani?':'Suit. Berani?',tab:'games',game:d.kind});
+  return ev;
+}
+function ntLater(){if(!NT||NT.t)return;NT.t=setTimeout(ntFlush,300);}
+/* kirim kabar tentang perubahanku sendiri ke HP pasangan */
+function ntFlush(){
+  if(!NT)return;clearTimeout(NT.t);NT.t=0;
+  if(myId==null)return;
+  var p=NT.prev;NT.prev=ntSnap();
+  if(!p)return;
+  var ev=ntDiff(p,myId);
+  if(ev.length>3)ev=[{id:'s'+Date.now(),ic:'✨',title:'Ada '+ev.length+' kabar dari '+nm(myId),body:'Buka Kita Bisa, yuk.',tab:'home'}];
+  ev.forEach(ntSend);
+}
+function ntDb(name){return RT.cfg.url+'/rooms/'+encodeURIComponent(RT.cfg.room)+'/'+name+'.json';}
+function ntWorker(){return ntGet('url');}
+function ntSend(e){
+  if(!RT.cfg||myId==null||!ntWorker())return;
+  fetch(ntDb('push'+(1-myId))).then(function(r){return r.json();}).then(function(v){
+    if(!v)return;
+    return fetch(ntWorker(),{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:JSON.parse(v),msg:{id:e.id,title:e.ic+' '+e.title,body:e.body,tab:e.tab,game:e.game||''}})});
+  }).catch(function(){});
+}
+function ntInvite(game,label){ntSend({id:'i'+Date.now(),ic:'🎮',title:nm(myId)+' ngajak main!',body:label+' sudah dibuka. Ayo gabung.',tab:'games',game:game});}
+function ntIncoming(list){
+  list.forEach(function(e){
+    if(NT.seen[e.id])return;NT.seen[e.id]=1;
+    if(document.visibilityState==='visible'){NT.queue.push(e);ntShow();}
+    else if(ntOn()&&NT.reg)NT.reg.showNotification(e.ic+' '+e.title,{body:e.body,tag:e.id,icon:'notif-192.png',badge:'badge-96.png',data:{tab:e.tab,game:e.game||''}});
+  });
+}
+function ntGo(tab,game){closeModal();ui.tab=tab||'home';if(game)ui.gsub=game;render();window.scrollTo(0,0);}
+/* surat kecil yang turun dari atas */
+function ntShow(){
+  if(NT.busy||!NT.queue.length)return;
+  var e=NT.queue.shift();NT.busy=1;
+  var d=document.createElement('button');d.type='button';d.className='nkartu';d.setAttribute('role','status');
+  d.innerHTML='<span class="nk-av">'+av(1-S.active,48)+'<i>'+esc(e.ic)+'</i></span><span class="nk-isi"><b>'+esc(e.title)+'</b><span>'+esc(e.body)+'</span></span><span class="nk-hati" aria-hidden="true">♥</span>';
+  var done=function(){if(!d.parentNode)return;d.classList.add('pergi');setTimeout(function(){d.remove();NT.busy=0;ntShow();},280);};
+  d.onclick=function(){done();ntGo(e.tab,e.game);};
+  document.body.appendChild(d);buzz([20,60,20]);setTimeout(done,4200);
+}
+function ntKey(s){var b=atob(s.replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+/* daftarkan HP ini supaya bisa dikirimi push */
+function ntSubscribe(){
+  if(!ntOn()||!ntWorker()||!RT.cfg||myId==null||!NT.reg||!NT.reg.pushManager)return Promise.resolve(false);
+  return fetch(ntWorker()).then(function(r){return r.json();}).then(function(k){
+    return NT.reg.pushManager.getSubscription().then(function(s){return s||NT.reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ntKey(k.key)});});
+  }).then(function(s){return fetch(ntDb('push'+myId),{method:'PUT',body:JSON.stringify(JSON.stringify(s))});}).then(function(r){ntSet('sub',r.ok?'1':'');return r.ok;}).catch(function(){ntSet('sub','');return false;});
+}
+/* alamat pengirim cukup diisi di satu HP, HP pasangan ikut lewat database */
+function ntStart(){
+  if(NT.prev==null&&myId!=null)NT.prev=ntSnap();
+  if(!RT.cfg)return ntSubscribe();
+  return fetch(ntDb('notifurl')).then(function(r){return r.json();}).then(function(u){if(typeof u==='string'&&/^https:\/\//.test(u))ntSet('url',u);}).catch(function(){}).then(ntSubscribe);
+}
+function ntEnable(){
+  if(!ntHas()){toast('HP atau browser ini belum mendukung notifikasi','err');return;}
+  Notification.requestPermission().then(function(p){
+    if(p!=='granted'){toast('Izin notifikasi ditolak. Aktifkan lewat pengaturan situs di browser.','err');render();return;}
+    ntSet('on','1');render();
+    ntStart().then(function(){render();ntIncoming([{id:'ok'+Date.now(),ic:'🔔',title:'Notifikasi aktif',body:'Kabar dari pasanganmu muncul di sini.',tab:'settings'}]);});
+  });
+}
+function ntTest(){
+  var e={id:'x'+Date.now(),ic:'💗',title:'Halo dari Kita Bisa',body:'Begini rupa notifikasinya.',tab:'home'};
+  NT.queue.push(e);ntShow();
+  if(ntOn()&&NT.reg)NT.reg.showNotification(e.ic+' '+e.title,{body:e.body,tag:'uji',icon:'notif-192.png',badge:'badge-96.png',data:{tab:'home'}});
+}
+function ntSaveUrl(){
+  var el=$('#nt-url'),u=String(el&&el.value||'').trim().replace(/\/+$/,'');
+  if(u&&!/^https:\/\/[^\s]+$/.test(u)){toast('Alamat harus diawali https://','err');return;}
+  ntSet('url',u);
+  if(RT.cfg)fetch(ntDb('notifurl'),{method:'PUT',body:JSON.stringify(u)}).catch(function(){});
+  if(!u){render();toast('Pengirim notifikasi dilepas');return;}
+  ntSubscribe().then(function(ok){render();toast(ok?'HP ini terdaftar 🔔':(ntOn()?'Belum terdaftar. Cek alamat dan internet.':'Alamat disimpan. Aktifkan notifikasi dulu.'),ok?'':'err');});
+}
+function ntCard(){
+  var on=ntOn(),push=on&&ntWorker()&&ntGet('sub')==='1';
+  return '<div class="sechead">🔔 Notifikasi</div><div class="card nset"><p class="nset-st"><span aria-hidden="true">'+(on?'🐣':'😴')+'</span><b>'+(push?'Aktif, juga saat app ditutup':on?'Aktif selama app masih berjalan':'Belum aktif')+'</b></p>'
+    +'<div class="row">'+(on?'<button class="btn" data-action="nt-test">Coba notifikasi</button><button class="btn ghost" data-action="nt-off">Matikan</button>':'<button class="btn primary" data-action="nt-on">Aktifkan notifikasi</button>')+'</div>'
+    +'<details style="margin-top:10px"><summary>Notif saat app ditutup</summary><p class="muted">Perlu sinkron otomatis dan alamat pengirim (Cloudflare Worker, gratis). Isi di salah satu HP, lalu aktifkan notifikasi di kedua HP.</p><label for="nt-url">Alamat pengirim</label><input type="url" id="nt-url" value="'+esc(ntWorker())+'" placeholder="https://nama.akunmu.workers.dev" autocapitalize="off" autocomplete="off"><div class="row" style="margin-top:8px"><button class="btn primary" data-action="nt-save">Simpan alamat</button></div></details></div>';
+}
+actions['nt-on']=ntEnable;
+actions['nt-off']=function(){if(NT.reg&&NT.reg.pushManager)NT.reg.pushManager.getSubscription().then(function(x){if(x)x.unsubscribe();}).catch(function(){});ntSet('on','');ntSet('sub','');if(RT.cfg&&myId!=null)fetch(ntDb('push'+myId),{method:'PUT',body:'null'}).catch(function(){});render();};
+actions['nt-test']=ntTest;
+actions['nt-save']=ntSaveUrl;
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')ntFlush();});
+try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
+  navigator.serviceWorker.addEventListener('message',function(ev){
+    var m=ev.data||{};
+    if(m.nt==='push'){var x=m.msg;if(!NT.seen[x.id]){NT.seen[x.id]=1;NT.queue.push({id:x.id,ic:'💗',title:x.title,body:x.body,tab:x.tab,game:x.game});ntShow();}}
+    else if(m.nt==='open')ntGo(m.tab,m.game);
+  });
+  navigator.serviceWorker.ready.then(function(r){NT.reg=r;ntStart();});
+}}catch(e){}
+NT.prev=myId!=null?ntSnap():null;
+var ntq=/[#&]n=([a-z]+)(?:\.([a-z]+))?/.exec(location.hash);if(ntq){ntGo(ntq[1],ntq[2]);history.replaceState(null,'',location.pathname+location.search);}
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}
 try{if(localStorage.getItem('kitasync.syncKey')===null)localStorage.setItem('kitasync.syncKey',syncKey());}catch(e){}
 render();
