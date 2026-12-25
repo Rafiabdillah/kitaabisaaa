@@ -318,7 +318,7 @@ nav.bottom button .ic{font-size:1.35rem;line-height:1.2;transition:transform .2s
 nav.bottom button[aria-current=page]{background:var(--primary);color:var(--ink)}
 nav.bottom button[aria-current=page] .ic{transform:translateY(-1px) scale(1.1)}
 nav.bottom .dot{position:absolute;top:3px;right:calc(50% - 24px);min-width:18px;height:18px;border-radius:99px;background:var(--bad);color:var(--on-bad);font-size:.68rem;display:grid;place-items:center;padding:0 5px}
-.overlay{position:fixed;inset:0;z-index:50;background:rgba(15,10,5,.5);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.overlay{position:fixed;inset:0;z-index:75;background:rgba(15,10,5,.5);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
 .sheet{position:relative;width:100%;max-width:520px;max-height:92vh;max-height:92dvh;overflow-y:auto;background:var(--surface);border-radius:26px 26px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,.9,.3,1)}
 @media (min-width:600px){.overlay{align-items:center}.sheet{border-radius:26px}}
 @keyframes fade{from{opacity:0}}
@@ -591,67 +591,101 @@ button.pile.go{box-shadow:0 0 0 4px var(--primary),0 6px 12px rgba(0,0,0,.3),ins
 .mtl-df{display:flex;gap:8px}
 .mtl-df button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:700;font-family:inherit}
 .mtl-df button[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
-#bz{position:fixed;inset:0;z-index:70;background:#f1e6c8;color:#33291a;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(70,110,160,.14) 31px 32px)}
+#bz{--leaf:#12372a;--green:#2f7d4a;--chili:#c92f24;--tur:#ffc531;--paper:#fbfdf7;--mist:#e6efe4;position:fixed;inset:0;z-index:70;background:var(--mist);color:var(--leaf);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 #bz *{box-sizing:border-box}
-#bz button{font-family:inherit;cursor:pointer}
-#bz button:focus-visible{outline:3px solid #b3382c;outline-offset:2px}
-.bz-top{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:560px;width:100%;margin:0 auto}
-.bz-x{min-height:44px;min-width:64px;background:transparent;border:2px solid #33291a;border-radius:10px;font-weight:800;color:#33291a}
-.bz-st{font-weight:900;font-size:16px}
-.bz-sc{font-weight:900;font-size:24px;color:#b3382c;min-width:64px;text-align:right}
-.bz-sc small{font-size:12px;color:#6b5a3c}
-.bz-dots{display:flex;gap:6px;justify-content:center;margin:6px 0 8px}
-.bz-dots i{width:26px;height:8px;border-radius:4px;background:#d3c397}
-.bz-dots i.cur{background:#33291a}.bz-dots i.ok{background:#4a8a3a}.bz-dots i.no{background:#b3382c}
-.bz-body{flex:1;overflow:auto;max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding-bottom:6px}
-.bz-nota{background:#fffaf0;border:2px solid #33291a;border-radius:6px;padding:12px 14px;box-shadow:4px 4px 0 #d3c397}
-.bz-hd b{font-size:20px}
-.bz-story{margin:6px 0 10px;font-size:14px;line-height:1.45;color:#4d3f27}
-.bz-rows>div{display:flex;align-items:baseline;gap:6px;font-size:15px;padding:3px 0}
-.bz-rows i{flex:1;border-bottom:2px dotted #b9a97c;transform:translateY(-3px)}
-.bz-rows b{text-align:right}
-.bz-q{margin-top:10px;padding-top:8px;border-top:2px solid #33291a;font-weight:900;font-size:17px}
-.bz-in{display:flex;align-items:baseline;justify-content:center;gap:8px;background:#fff;border:2px solid #33291a;border-radius:10px;min-height:60px;padding:8px 12px;font-size:32px;font-weight:900}
-.bz-in small{font-size:16px;color:#6b5a3c}
-.bz-ph{font-size:16px;font-weight:600;color:#9b8b66}
-.bz-wr{color:#b3382c;font-weight:800;text-align:center;font-size:14px}
-.bz-hint{background:#fff3b8;border:2px dashed #c9a21e;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.4}
-.bz-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.bz-pad button{min-height:52px;font-size:22px;font-weight:900;background:#fffaf0;color:#33291a;border:2px solid #33291a;border-bottom-width:4px;border-radius:10px}
+#bz button{font-family:inherit;cursor:pointer;color:inherit}
+#bz button:focus-visible,#bz summary:focus-visible{outline:3px solid var(--chili);outline-offset:2px}
+#bz>*{width:100%;max-width:560px;margin-left:auto;margin-right:auto}
+.bz-top{display:flex;align-items:center;gap:10px;padding:8px 12px 4px}
+.bz-x{min-height:40px;padding:0 12px;background:var(--paper);border:0;border-radius:12px;font-weight:800;font-size:14px}
+.bz-title{flex:1;min-width:0}
+.bz-title b{display:block;font-size:17px;font-weight:900;line-height:1.2}
+.bz-dots{display:flex;gap:4px;margin-top:4px}
+.bz-dots i{flex:1;height:6px;border-radius:3px;background:#c3d4c0}
+.bz-dots i.cur{background:var(--leaf)}.bz-dots i.ok{background:var(--green)}.bz-dots i.no{background:var(--chili)}.bz-dots i.pil{background:var(--tur)}
+.bz-hud{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 14px 6px}
+.bz-hud small{font-size:11px;color:#4f6a5c;margin-right:4px}
+.bz-hud b{font-size:16px;font-weight:900}
+.bz-hud .bz-sc small{margin:0 0 0 3px}
+.bz-hearts{display:flex;gap:2px}
+.bz-hearts svg{width:17px;height:17px;fill:#c3d4c0}.bz-hearts svg.on{fill:var(--chili)}
+.bz-scene{height:130px;flex:none;overflow:hidden;transition:height .25s}
+.bz-scene.small{height:44px}
+.bz-art{display:block;width:100%;height:130px}
+.bz-scene.small .bz-art{transform:translateY(-78px)}
+.bz-chat{flex:1;min-height:0;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:9px}
+.bz-chat>*{flex:none}
+.bz-nar{margin:0;align-self:center;text-align:center;font-size:14px;line-height:1.45;color:#3d5a4b;max-width:320px}
+.bz-msg{display:flex;gap:8px;align-items:flex-start;max-width:92%}
+.bz-face{width:38px;height:38px;flex:none;border-radius:50%}
+.bz-msg>div{background:var(--paper);border-radius:4px 16px 16px 16px;padding:7px 12px 9px}
+.bz-msg small{display:block;font-size:12px;font-weight:900}
+.bz-msg p{margin:1px 0 0;font-size:15px;line-height:1.45}
+.bz-msg.me{flex-direction:row-reverse;align-self:flex-end}
+.bz-msg.me>div{border-radius:16px 4px 16px 16px}
+.bz-msg.react.ok>div{background:#d8f2cf}.bz-msg.react.no>div{background:#ffe0da}
+.bz-num{background:var(--tur);border-radius:5px;padding:0 4px;font-weight:900;white-space:nowrap;color:#2a1d00}
+.bz-chg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:13px;font-weight:900}
+.bz-chg span{border-radius:20px;padding:3px 10px}
+.bz-chg .up{background:var(--green);color:#fff}.bz-chg .down{background:var(--chili);color:#fff}
+.bz-sol{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.5}
+.bz-sol summary{font-weight:900;cursor:pointer;min-height:28px}
+.bz-sol ol{margin:6px 0 0;padding-left:20px}
+.bz-dock{flex:none;display:flex;flex-direction:column;gap:7px;padding:8px 12px max(10px,env(safe-area-inset-bottom));background:var(--paper);border-radius:20px 20px 0 0}
+.bz-chat+.bz-dock{box-shadow:0 -2px 0 #cfe0cb}
+.bz-q{font-weight:900;font-size:16px;line-height:1.3;text-align:center}
+.bz-in{display:flex;align-items:baseline;justify-content:center;gap:8px;background:var(--mist);border-radius:12px;min-height:48px;padding:5px 12px;font-size:28px;font-weight:900}
+.bz-in small{font-size:15px;color:#4f6a5c}
+.bz-ph{font-size:15px;font-weight:600;color:#6d8678}
+.bz-wr{color:var(--chili);font-weight:900;text-align:center;font-size:13px}
+.bz-hint{background:#fff0b8;border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.4}
+.bz-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bz-pad button{min-height:46px;font-size:20px;font-weight:900;background:#fff;border:2px solid #c3d4c0;border-bottom-width:4px;border-radius:12px}
+.bz-pad button.fn{font-size:13px;background:var(--mist)}
 .bz-pad button:active{transform:translateY(2px)}
-.bz-pad .neg{grid-column:1/-1;min-height:44px;font-size:16px}
-.bz-act{display:flex;gap:8px}
-.bz-go,.bz-sec{flex:1;min-height:50px;border-radius:12px;font-weight:900;font-size:16px;border:2px solid #33291a}
-.bz-go{background:#b3382c;color:#fff;border-bottom-width:4px}
-.bz-sec{background:transparent;color:#33291a}
-.bz-act button:disabled{opacity:.4;cursor:default}
-.bz-res{background:#fffaf0;border:2px solid #33291a;border-radius:6px;padding:14px;position:relative;box-shadow:4px 4px 0 #d3c397}
-.bz-res>b{font-size:20px;display:block;margin-bottom:6px}
-.bz-res ol{margin:0 0 8px;padding-left:20px;line-height:1.55;font-size:15px}
-.bz-tip{margin:0;font-size:14px;color:#4d3f27;line-height:1.45;background:#f1e6c8;padding:8px 10px;border-radius:8px}
-.bz-stamp{display:inline-block;border:3px solid;border-radius:6px;padding:2px 10px;font-weight:900;letter-spacing:2px;transform:rotate(-6deg);margin-bottom:8px;font-size:18px}
-.bz-res.ok .bz-stamp{color:#3f7d32}.bz-res.no .bz-stamp{color:#b3382c}
-.bz-nota.end{text-align:center}
-.bz-stamp.big{color:#b3382c;font-size:24px;padding:6px 16px}
-.bz-big{font-size:56px;font-weight:900;line-height:1}
-.bz-big small{font-size:16px;color:#6b5a3c}
-.bz-pt{font-weight:800;color:#6b5a3c}
-.bz-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
-.bz-cmp>div{background:#f1e6c8;border-radius:8px;padding:8px}
-.bz-cmp small{display:block;font-size:12px}.bz-cmp b{font-size:24px}
-@media (prefers-reduced-motion:no-preference){.bz-stamp{animation:bzst .35s ease-out}}
-@keyframes bzst{0%{transform:rotate(-6deg) scale(2);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:1}}
+.bz-act{display:flex;gap:7px}
+.bz-go,.bz-sec{min-height:48px;border-radius:14px;font-weight:900;font-size:16px;border:0;padding:0 14px}
+.bz-act>*{flex:1}
+.bz-go{background:var(--chili);box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+#bz .bz-go{color:#fff}
+.bz-sec{background:var(--mist)}
+#bz button:disabled{opacity:.4;cursor:default}
+.bz-opt{min-height:52px;border-radius:14px;border:2px solid var(--leaf);background:#fff;font-weight:900;font-size:15px;padding:8px 14px;text-align:left}
+.bz-card{background:var(--paper);border-radius:20px;padding:16px;text-align:center}
+.bz-card h3{margin:6px 0 4px;font-size:26px;font-weight:900}
+.bz-card p{margin:0 0 10px;line-height:1.45;font-size:14px}
+.bz-card dl{margin:0 0 10px;text-align:left}
+.bz-card dl>div{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #dbe8d8}
+.bz-card dd{margin:0;font-weight:900}
+.bz-pt{font-weight:800}
+.bz-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bz-cmp>div{background:var(--mist);border-radius:12px;padding:8px}
+.bz-cmp small{display:block;font-size:12px}.bz-cmp b{font-size:22px}
+.bz-chat>.bz-dock{background:transparent;padding:0}
+.bz-stars{display:inline-flex;gap:2px}
+.bz-stars svg{width:16px;height:16px;fill:rgba(128,128,128,.3)}.bz-stars svg.on{fill:#f2a900}
+.bz-card .bz-stars svg{width:40px;height:40px}
+@media (max-height:700px){.bz-scene{height:96px}.bz-scene .bz-art{transform:translateY(-34px)}.bz-scene.small{height:0}.bz-pad button{min-height:40px}.bz-go,.bz-sec{min-height:44px}.bz-in{min-height:42px;font-size:24px}}
+@media (prefers-reduced-motion:no-preference){.bz-msg.new,.bz-nar.new{animation:bzin .25s ease-out}}
+@media (prefers-reduced-motion:reduce){.bz-scene{transition:none}}
+@keyframes bzin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .bzl{display:flex;flex-direction:column;gap:12px}
-.bzl-hero{display:flex;gap:12px;align-items:center;background:#fffaf0;color:#33291a;border:3px solid #33291a;border-radius:8px;padding:14px;box-shadow:4px 4px 0 #d3c397}
-.bzl-hero h2{margin:0 0 4px;font-size:20px}.bzl-hero p{margin:0;font-size:13px;line-height:1.4}
-.bzl-stamp{flex:none;border:3px solid #b3382c;color:#b3382c;border-radius:6px;padding:6px 8px;font-weight:900;letter-spacing:1px;transform:rotate(-8deg);font-size:15px}
+.bzl-today{display:block;width:100%;padding:0;border:0;border-radius:20px;overflow:hidden;background:#12372a;color:#fbfdf7;text-align:left;font-family:inherit;cursor:pointer}
+.bzl-today .bz-art{height:130px}
+.bzl-tx{display:flex;flex-direction:column;gap:3px;padding:12px 16px 16px}
+.bzl-tx small{font-size:12px;opacity:.8}.bzl-tx b{font-size:22px;font-weight:900}.bzl-tx>span{font-size:13px;line-height:1.4}
+.bzl-tx em{font-style:normal;font-weight:900;background:#ffc531;color:#2a1d00;border-radius:12px;text-align:center;padding:12px;margin-top:9px}
 .bzl-k{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bzl-k>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .bzl-k b{display:block;font-size:22px}.bzl-k small{color:var(--muted);font-size:12px}
-.bzl-a{display:flex;flex-direction:column;gap:10px}
-.bzl-go{min-height:56px;border-radius:14px;border:0;background:var(--primary);color:#fff;font-weight:800;font-size:16px;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px}
-.bzl-go small{font-weight:500;font-size:12px;opacity:.9}
-.bzl-go.alt{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+.bzl-h{margin:6px 0 0;font-size:16px}
+.bzl-map{list-style:none;margin:0;padding:0;position:relative}
+.bzl-map::before{content:'';position:absolute;left:19px;top:20px;bottom:20px;border-left:3px dashed var(--line)}
+.bzl-map li{position:relative;margin-bottom:8px}
+.bzl-map button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;padding:0;text-align:left;font-family:inherit;color:var(--text);cursor:pointer}
+.bzl-map i{flex:none;width:41px;height:41px;border-radius:50%;background:#2f7d4a;color:#fff;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;border:4px solid var(--bg)}
+.bzl-map button>span{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}
+.bzl-map small{color:var(--muted);font-size:12px}
 .bzl-n{margin:0;font-size:12px;color:var(--muted);line-height:1.4}
 
 .gsb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 12px;margin-bottom:10px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
@@ -3016,7 +3050,7 @@ Object.assign(actions,{
   
 });
 
-var GA={warung:['#b85a14','🍳','Dapur Kita','Masak dan layani'],math:['#1f6b52','🧮','Adu Hitung','Duel hitung kilat'],bisnis:['#a8322a','💼','Juragan Muda','Kasus dagang nyata'],snake:['#3a7a30','🐍','Ular Tangga','Balapan dadu'],uno:['#b92b2b','🃏','Uno','Habiskan kartu'],suit:['#65479a','✊','Suit','Tebak jurus'],quiz:['#b8426f','💞','Kuis Kenal','Seberapa kenal?']};
+var GA={warung:['#b85a14','🍳','Dapur Kita','Masak dan layani'],math:['#1f6b52','🧮','Adu Hitung','Duel hitung kilat'],bisnis:['#a8322a','💼','Juragan Muda','Cerita usaha sayur'],snake:['#3a7a30','🐍','Ular Tangga','Balapan dadu'],uno:['#b92b2b','🃏','Uno','Habiskan kartu'],suit:['#65479a','✊','Suit','Tebak jurus'],quiz:['#b8426f','💞','Kuis Kenal','Seberapa kenal?']};
 function wSwitch(){
   var l=['warung','math','bisnis','snake','uno','suit','quiz'];
   return '<div class="gbar" role="group" aria-label="Pilih game">'+l.map(function(k){var a=GA[k],g=gstat(k);return '<button class="gchip" data-action="sub" data-k="gsub" data-v="'+k+'" aria-pressed="'+(ui.gsub===k)+'" style="--ga:'+a[0]+'"><span class="gi" aria-hidden="true">'+a[1]+'</span><b>'+a[2]+'</b><small>'+esc(g.t)+'</small>'+(g.on?'<i class="gdot" aria-label="giliranmu"></i>':'')+'</button>';}).join('')+'</div>';
@@ -4787,176 +4821,388 @@ function vMath(){
 function mtAfter(){if(mtOnline())mtWatchStart();}
 
 /* ====================================================================
-   Juragan Muda: matematika bisnis dari kasus nyata (UMKM, dagang, pinjaman).
-   Satu pemain per HP; kasus harian sama untuk berdua, skor dibandingkan.
+   Juragan Muda: cerita usaha sayur siap masak, 6 bab.
+   Angka soal muncul dari percakapan. Satu pemain per HP; bab dan angka
+   harian sama untuk berdua.
    ==================================================================== */
-var BZ={on:0,sid:'',daily:0,k:0,cases:[],sc:0,res:[],inp:'',tries:0,hint:0,ph:'ask',fb:null,combo:0};
-var BZT=['untung','margin','bep','diskon','cicilan','basi','pilih'];
+var BZ={on:0,sid:'',daily:0,ch:0,k:0,n:1,steps:[],sc:0,res:[],kas:0,trust:3,inp:'',tries:0,hint:0,ph:'story',fb:null};
+var BZCH=[
+  ['Lapak pertama','Modal, harga jual, dan untung hari pertama','lapak'],
+  ['Pesanan anak kos','Total pesanan, diskon, dan ongkos antar','kos'],
+  ['Hujan di Batu','Sayur layu, rugi, dan stok besok','hujan'],
+  ['Motor buat antar','Uang muka, cicilan, dan titik impas','motor'],
+  ['Saingan di gang sebelah','Perang harga, paket hemat, dan margin','saingan'],
+  ['Hajatan Bu RT','Pesanan besar, pelunasan, dan bagi hasil','hajatan']
+];
+var BZW={
+  tatik:['Bu Tatik','pemasok di Pasar Karangploso','#2f7d4a'],
+  rina:['Bu Rina','ibu kos','#8a4fa3'],
+  bagas:['Mas Bagas','tetangga yang punya bengkel','#2466a8'],
+  darmo:['Pak Darmo','pemilik kios','#8a6217'],
+  rt:['Bu RT','yang punya hajat','#c2457a'],
+  kamu:['Kamu','','#12372a'],
+  mitra:['','rekan usahamu','#d9382c']
+};
 function bzRp(n){return 'Rp '+mtNum(n);}
 function bzToday(){var d=new Date(),p=function(x){return (x<10?'0':'')+x;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
-function bzCase(sid,k){
-  var rg=wrand(sid+':bz:'+k);
+function bzDayCh(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%BZCH.length;}
+function bzStars(){try{return JSON.parse(localStorage.getItem('kitasync.bzstar'))||{};}catch(e){return {};}}
+function bzStory(ch,sid,mitra){
+  var rg=wrand(sid+':cerita:'+ch);
   function ri(a,b){return a+Math.floor(rg()*(b-a+1));}
   function pk(a){return a[Math.floor(rg()*a.length)];}
-  var ord=BZT.slice(),i,j,t,rs=wrand(sid+':ord');
-  for(i=ord.length-1;i>0;i--){j=Math.floor(rs()*(i+1));t=ord[i];ord[i]=ord[j];ord[j]=t;}
-  var ty=ord[k%ord.length],c={ty:ty,unit:'Rp'},a,b,d,e,f,g,h;
-  if(ty==='untung'){
-    var nm2=pk(['Gorengan Bu Sari','Es Teh Pak Jono','Nasi Kuning Mbak Ayu','Kopi Keliling Rudi']);
-    a=ri(6,20)*10;b=ri(10,30)*100;d=b+ri(8,12)*100;e=ri(1,3)*10000;
-    c.t='Untung bersih sehari';c.story=nm2+' membeli bahan jadi '+a+' porsi, lalu menjual habis semuanya. Ada biaya plastik dan gas yang tetap tiap hari.';
-    c.rows=[['Modal per porsi',bzRp(b)],['Harga jual per porsi',bzRp(d)],['Porsi terjual',a+' porsi'],['Biaya plastik dan gas',bzRp(e)]];
-    c.q='Berapa untung bersih hari itu?';c.ans=a*(d-b)-e;
-    c.hint='Untung bersih = jumlah x (harga jual - modal) - biaya tetap.';
-    c.sol=['Untung per porsi = '+bzRp(d)+' - '+bzRp(b)+' = '+bzRp(d-b),'Untung kotor = '+a+' x '+bzRp(d-b)+' = '+bzRp(a*(d-b)),'Untung bersih = '+bzRp(a*(d-b))+' - '+bzRp(e)+' = '+bzRp(c.ans)];
-    c.tip='Banyak pedagang lupa memasukkan biaya kecil seperti plastik dan gas. Kalau dijumlah tiap hari, itu menggerus untung.';
-  }else if(ty==='margin'){
-    a=ri(5,40)*1000;b=pk([10,20,25,40,50]);
-    c.t='Menentukan harga jual';c.story='Kamu mau menjual produk titipan dengan target margin tetap. Harga jual harus naik dari harga pokok sesuai persen margin.';
-    c.rows=[['Harga pokok (HPP)',bzRp(a)],['Target margin',b+'% dari HPP']];
-    c.q='Berapa harga jual yang pas?';c.ans=a*(100+b)/100;
-    c.hint='Harga jual = HPP + (HPP x margin%). Atau HPP x (100 + margin) / 100.';
-    c.sol=['Margin = '+bzRp(a)+' x '+b+'% = '+bzRp(a*b/100),'Harga jual = '+bzRp(a)+' + '+bzRp(a*b/100)+' = '+bzRp(c.ans)];
-    c.tip='Margin dihitung dari HPP. Kalau dihitung dari harga jual, hasilnya beda. Pastikan satu cara dipakai konsisten.';
-  }else if(ty==='bep'){
-    var u=pk([2000,2500,4000,5000]);d=ri(20,120);e=u*d;a=ri(8,20)*1000;b=a-u;
-    c.t='Titik impas (BEP)';c.story='Kamu menyewa mesin pembuat kopi dengan biaya sewa tetap per bulan. Tiap cup yang terjual menyumbang selisih harga dan biaya bahan.';
-    c.rows=[['Biaya tetap sebulan',bzRp(e)],['Harga jual per cup',bzRp(a)],['Biaya bahan per cup',bzRp(b)]];
-    c.q='Berapa cup yang harus terjual agar impas?';c.ans=d;c.unit='cup';
-    c.hint='BEP (unit) = biaya tetap / (harga jual - biaya variabel per unit).';
-    c.sol=['Sumbangan per cup = '+bzRp(a)+' - '+bzRp(b)+' = '+bzRp(u),'BEP = '+bzRp(e)+' / '+bzRp(u)+' = '+d+' cup'];
-    c.tip='Di bawah titik impas kamu rugi, di atasnya baru untung. Angka ini membantu menetapkan target jualan harian.';
-  }else if(ty==='diskon'){
-    a=ri(5,40)*10000;b=pk([10,20,25,30,50]);d=ri(1,4)*5000;
-    c.t='Belanja kulakan dengan diskon';c.story='Supplier memberi diskon untuk pembelian grosir, tetapi ongkos kirim tetap dibayar penuh di luar diskon.';
-    c.rows=[['Harga normal',bzRp(a)],['Diskon',b+'%'],['Ongkos kirim',bzRp(d)]];
-    c.q='Berapa total yang harus dibayar?';c.ans=a*(100-b)/100+d;
-    c.hint='Total = harga normal x (100 - diskon) / 100 + ongkir.';
-    c.sol=['Potongan = '+bzRp(a)+' x '+b+'% = '+bzRp(a*b/100),'Harga setelah diskon = '+bzRp(a-a*b/100),'Total = '+bzRp(a-a*b/100)+' + '+bzRp(d)+' = '+bzRp(c.ans)];
-    c.tip='Diskon hanya berlaku untuk barang. Selalu hitung ongkir dan biaya lain sebelum membandingkan penawaran.';
-  }else if(ty==='cicilan'){
-    var P,bb,tt,ok=0,n=0;
-    while(!ok&&n++<50){P=ri(2,12)*1000000;bb=pk([12,18,24]);tt=pk([6,12]);var tot=P*(100+bb*tt/12)/100;if(tot%tt===0&&(P*bb*tt/12)%100===0){ok=1;}}
-    if(!ok){P=6000000;bb=12;tt=12;}
-    var bunga=P*bb*tt/12/100,tot2=P+bunga;
-    c.t='Cicilan pinjaman usaha';c.story='Kamu mengajukan pinjaman modal untuk membeli gerobak. Bank memakai bunga flat per tahun, jadi bunga dihitung dari pokok awal selama tenor.';
-    c.rows=[['Pinjaman pokok',bzRp(P)],['Bunga flat per tahun',bb+'%'],['Tenor',tt+' bulan']];
-    c.q='Berapa cicilan per bulan?';c.ans=tot2/tt;
-    c.hint='Bunga = pokok x bunga/tahun x tenor/12. Cicilan = (pokok + bunga) / tenor.';
-    c.sol=['Bunga = '+bzRp(P)+' x '+bb+'% x '+tt+'/12 = '+bzRp(bunga),'Total bayar = '+bzRp(P)+' + '+bzRp(bunga)+' = '+bzRp(tot2),'Cicilan = '+bzRp(tot2)+' / '+tt+' = '+bzRp(c.ans)];
-    c.tip='Bunga flat terlihat kecil, padahal bunga efektifnya lebih besar. Bandingkan total bayar, bukan hanya cicilan.';
-  }else if(ty==='basi'){
-    var N,Bp,ok2=0,m=0;
-    while(!ok2&&m++<50){N=pk([20,40,50,60,80]);Bp=pk([10,20,25,30,40]);if((N*Bp)%100===0)ok2=1;}
-    if(!ok2){N=20;Bp=10;}
-    a=ri(8,20)*1000;b=a+ri(3,8)*1000;var sold=N*(100-Bp)/100;
-    c.t='Sayur siap masak yang basi';c.story='Kamu kulakan sayur untuk paket siap masak. Sebagian layu dan tidak bisa dijual, sisanya laku dengan harga normal.';
-    c.rows=[['Beli',N+' kg @ '+bzRp(a)],['Busuk atau layu',Bp+'% dari yang dibeli'],['Harga jual per kg',bzRp(b)]];
-    c.q='Berapa untung atau rugi bersihnya? (rugi pakai minus)';c.ans=sold*b-N*a;c.neg=1;
-    c.hint='Kg terjual = beli x (100 - busuk)/100. Hasil = kg terjual x harga jual - total modal.';
-    c.sol=['Kg terjual = '+N+' x '+(100-Bp)+'% = '+sold+' kg','Pendapatan = '+sold+' x '+bzRp(b)+' = '+bzRp(sold*b),'Modal = '+N+' x '+bzRp(a)+' = '+bzRp(N*a),'Hasil = '+bzRp(sold*b)+' - '+bzRp(N*a)+' = '+(c.ans<0?'-':'')+bzRp(Math.abs(c.ans))];
-    c.tip='Barang yang cepat busuk harus dihitung dengan susut. Atur stok kecil dan sering supaya tidak terbuang.';
+  var S=[],R=bzRp;
+  function soal(o){o.unit=o.unit||'Rp';o.kind='soal';S.push(o);}
+  function pilih(lines,q,a,b){S.push({kind:'pilih',lines:lines,q:q,opt:[a,b]});}
+  if(ch===0){
+    var a=ri(10,20),b=ri(2,5),c=ri(2,6)*5000,tot=a*2500+b*12000+c;
+    soal({lines:[['','Jam 5 pagi, Pasar Karangploso. Hari pertama kamu dan '+mitra+' jualan sayur siap masak.'],['tatik','Juragan baru! Bayamnya {'+a+' ikat}, seikat {Rp 2.500}.'],['tatik','Wortel {'+b+' kg}, sekilo {Rp 12.000}. Bumbunya sekalian {'+R(c)+'}.'],['mitra','Uangnya aku yang pegang. Totalnya berapa?']],
+      q:'Berapa total belanja ke Bu Tatik?',ans:tot,hint:'Kalikan jumlah dengan harga tiap barang, lalu jumlahkan semuanya.',
+      sol:['Bayam '+a+' x Rp 2.500 = '+R(a*2500),'Wortel '+b+' x Rp 12.000 = '+R(b*12000),'Ditambah bumbu '+R(c)+' = '+R(tot)],
+      ok:['tatik','Pas! Kalau hitunganmu secepat ini, aku berani kasih harga langganan.'],no:['tatik','Eh, uangnya kurang pas. Hitung lagi pelan-pelan besok, ya.'],kas:40000});
+    var N=ri(4,8)*5,h=pk([4000,5000,6000,7000]),kem=pk([500,1000]);
+    soal({lines:[['','Di teras rumah, sayur dipotong dan dibungkus.'],['mitra','Semua bahan hari ini habis {'+R(N*h)+'}. Jadinya {'+N+' paket}.'],['mitra','Plastik dan stikernya {'+R(kem)+'} tiap paket.']],
+      q:'Berapa modal untuk satu paket?',ans:h+kem,hint:'Bagi biaya bahan dengan jumlah paket, lalu tambah kemasan.',
+      sol:['Bahan per paket = '+R(N*h)+' : '+N+' = '+R(h),'Tambah kemasan '+R(kem)+' = '+R(h+kem)],
+      ok:['mitra','Nah, jadi kita tahu batas paling bawah harga jual.'],no:['mitra','Kalau modalnya salah hitung, harga kita ikut salah.'],kas:25000});
+    var hp=pk([6000,8000,10000,12000]),m=pk([25,50]);
+    pilih([['darmo','Mau jualan di depan kiosku? Boleh. Tapi sisa sore nanti jangan sampai busuk di sini.'],['mitra','Masih ada 3 paket yang layunya tinggal tunggu waktu.']],'Sisa 3 paket mau diapakan?',
+      {t:'Obral sore ini',kas:15000,trust:0,say:['darmo','Laku juga. Ibu-ibu memang suka diskon sore.']},
+      {t:'Bagikan ke tetangga sebagai contoh',kas:-5000,trust:1,say:['rina','Ini enak dan segar. Besok saya pesan, ya!']});
+    soal({lines:[['mitra','Buat menu spesial, modalnya {'+R(hp)+'} per paket.'],['mitra','Aku mau untungnya {'+m+'%} dari modal.']],
+      q:'Berapa harga jual menu spesial?',ans:hp*(100+m)/100,hint:'Harga jual = modal + (modal x persen untung).',
+      sol:['Untung = '+R(hp)+' x '+m+'% = '+R(hp*m/100),'Harga jual = '+R(hp)+' + '+R(hp*m/100)+' = '+R(hp*(100+m)/100)],
+      ok:['mitra','Harganya pas. Tidak kemahalan, kita tetap untung.'],no:['mitra','Harganya meleset. Untung kita bisa bocor.'],kas:30000});
+    var t=ri(15,30),j=pk([10000,12000,15000]),hh=j-pk([2000,3000,4000]),sw=ri(2,4)*5000;
+    soal({lines:[['','Siang. Dagangan ludes sebelum zuhur.'],['mitra','Terjual {'+t+' paket}, harganya {'+R(j)+'}, modalnya {'+R(hh)+'} per paket.'],['darmo','Jangan lupa uang tempat ke aku, {'+R(sw)+'}.']],
+      q:'Berapa untung bersih hari ini?',ans:t*(j-hh)-sw,hint:'Untung per paket dikali jumlah terjual, lalu kurangi uang tempat.',
+      sol:['Untung per paket = '+R(j-hh),'Untung kotor = '+t+' x '+R(j-hh)+' = '+R(t*(j-hh)),'Dikurangi uang tempat '+R(sw)+' = '+R(t*(j-hh)-sw)],
+      ok:['darmo','Teliti juga. Biaya kecil sering bikin pedagang tekor.'],no:['darmo','Uang tempatku sudah kamu hitung belum? Cek lagi.'],kas:50000});
+    var u=pk([30000,40000,50000]),hr=ri(8,20);
+    soal({lines:[['','Malam. Kalian duduk menghitung uang receh.'],['mitra','Modal awal dari tabungan kita {'+R(u*hr)+'}.'],['mitra','Kalau sehari bisa sisihkan {'+R(u)+'}, kapan balik modal?']],
+      q:'Berapa hari sampai modal kembali?',ans:hr,unit:'hari',hint:'Modal dibagi uang yang disisihkan per hari.',
+      sol:[R(u*hr)+' : '+R(u)+' = '+hr+' hari'],
+      ok:['mitra','Kita tandai di kalender. Semangat!'],no:['mitra','Aku cek lagi ya, biar targetnya tidak meleset.'],kas:30000});
+  }else if(ch===1){
+    var p=ri(6,15),og=pk([5000,7000,10000]);
+    soal({lines:[['','Grup kos putri mendadak ramai.'],['rina','Anak-anak saya mau pesan {'+p+' paket} yang {Rp 12.000}.'],['mitra','Ongkos antarnya {'+R(og)+'}, sekali jalan untuk semua.']],
+      q:'Berapa yang harus Bu Rina bayar?',ans:p*12000+og,hint:'Harga semua paket ditambah satu kali ongkos antar.',
+      sol:[p+' x Rp 12.000 = '+R(p*12000),'Ditambah ongkir '+R(og)+' = '+R(p*12000+og)],
+      ok:['rina','Cepat sekali hitungnya. Saya suka.'],no:['rina','Lho, hitungan saya beda. Dicek lagi, ya.'],kas:40000});
+    var T=ri(10,30)*10000,d=pk([10,15,20]);
+    soal({lines:[['rina','Minggu depan saya pesan senilai {'+R(T)+'}. Dapat potongan?'],['mitra','Boleh, Bu. Kami kasih {'+d+'%}.']],
+      q:'Berapa yang dibayar setelah diskon?',ans:T*(100-d)/100,hint:'Hitung besar potongannya dulu, lalu kurangkan.',
+      sol:['Potongan = '+R(T)+' x '+d+'% = '+R(T*d/100),'Bayar = '+R(T)+' - '+R(T*d/100)+' = '+R(T*(100-d)/100)],
+      ok:['rina','Deal. Jadi langganan mingguan, ya.'],no:['rina','Potongannya kok beda dari yang dijanjikan?'],kas:35000});
+    pilih([['rina','Boleh tidak bayarnya akhir bulan? Anak kos belum dapat kiriman.'],['mitra','Modal kita tipis. Tapi Bu Rina pelanggan bagus.']],'Kamu jawab apa?',
+      {t:'Boleh, bayar akhir bulan',kas:-30000,trust:1,say:['rina','Terima kasih. Saya ceritakan ke ibu kos sebelah.']},
+      {t:'Uang muka separuh dulu',kas:20000,trust:0,say:['rina','Ya sudah, adil. Ini separuhnya.']});
+    var x=ri(12,38)*1000+500,pay=Math.ceil(x/50000)*50000;
+    soal({lines:[['','Antaran pertama sampai. Seorang anak kos keluar bawa uang.'],['','Belanjanya {'+R(x)+'}, ia menyodorkan {'+R(pay)+'}.']],
+      q:'Berapa kembaliannya?',ans:pay-x,hint:'Uang yang diberikan dikurangi total belanja.',
+      sol:[R(pay)+' - '+R(x)+' = '+R(pay-x)],
+      ok:['kamu','Kembalian pas. Dia senyum dan minta nomor pesananmu.'],no:['mitra','Kembaliannya salah. Untung dia jujur.'],kas:20000});
+    var w=pk([20,40,50]),pc=pk([10,20,30,50]);
+    soal({lines:[['mitra','Minggu lalu terjual {'+w+' paket}.'],['mitra','Minggu ini {'+(w+w*pc/100)+' paket}. Naik banyak, ya?']],
+      q:'Berapa persen kenaikannya?',ans:pc,unit:'%',hint:'Selisih dibagi angka minggu lalu, dikali 100.',
+      sol:['Selisih = '+(w*pc/100)+' paket',(w*pc/100)+' : '+w+' x 100 = '+pc+'%'],
+      ok:['mitra','Tanda bagus. Saatnya tambah stok.'],no:['mitra','Coba bandingkan dengan minggu lalu, bukan minggu ini.'],kas:30000});
+    var km=pk([2,3,4]),tr=ri(6,12);
+    soal({lines:[['','Sore. Bensin motor pinjaman hampir habis.'],['mitra','Hari ini {'+tr+' antaran}. Rata-rata jaraknya {'+km+' km} sekali jalan, jadi bolak-balik.'],['mitra','Bensinnya kira-kira {Rp 300} per km.']],
+      q:'Berapa biaya bensin hari ini?',ans:tr*km*2*300,hint:'Jarak dikali dua untuk pulang, dikali jumlah antaran, dikali Rp 300.',
+      sol:['Jarak total = '+tr+' x '+km+' x 2 = '+(tr*km*2)+' km',(tr*km*2)+' x Rp 300 = '+R(tr*km*600)],
+      ok:['mitra','Masuk catatan. Bensin juga modal.'],no:['mitra','Jangan lupa jalan pulangnya juga pakai bensin.'],kas:25000});
+  }else if(ch===2){
+    var n=pk([20,40,50,60]),bs=pk([10,20,30]),good=n*(100-bs)/100;
+    soal({lines:[['','Tiga hari hujan deras di Batu. Gudang kecil kalian lembap.'],['mitra','Kita beli sawi {'+n+' kg}. Yang busuk {'+bs+'%}.']],
+      q:'Berapa kg yang masih layak jual?',ans:good,unit:'kg',hint:'Sisa yang bagus = 100% dikurangi persen busuk.',
+      sol:['Layak = '+(100-bs)+'%',n+' x '+(100-bs)+'% = '+good+' kg'],
+      ok:['mitra','Aku pisahkan yang segar sekarang.'],no:['mitra','Timbangannya tidak cocok. Sortir ulang.'],kas:20000});
+    var bl=ri(8,12)*1000,jl=bl+ri(1,3)*1000,hasil=good*jl-n*bl;
+    soal({lines:[['tatik','Kemarin belinya {'+R(bl)+'} per kg, kan?'],['mitra','Iya. Yang {'+good+' kg} bagus kita jual {'+R(jl)+'} per kg. Belinya {'+n+' kg}.']],
+      q:'Untung atau rugi? Kalau rugi, pakai tanda minus.',ans:hasil,neg:1,hint:'Uang dari yang terjual dikurangi modal seluruh pembelian.',
+      sol:['Terjual '+good+' x '+R(jl)+' = '+R(good*jl),'Modal '+n+' x '+R(bl)+' = '+R(n*bl),'Hasil = '+(hasil<0?'-':'')+R(Math.abs(hasil))],
+      ok:['tatik','Kamu jujur sama angkanya. Itu penting saat musim hujan.'],no:['tatik','Yang busuk tetap kamu bayar, Nak. Modalnya dari semua kg.'],kas:25000});
+    pilih([['mitra','Ada wortel yang agak lembek. Masih aman, tapi tampilannya jelek.'],['rina','Saya pesan 5 paket untuk besok, yang bagus ya.']],'Wortel lembek itu diapakan?',
+      {t:'Masak jadi sop matang, jual terpisah',kas:30000,trust:0,say:['darmo','Sop hangat pas hujan. Habis sebelum magrib.']},
+      {t:'Buang, lalu jujur ke pelanggan',kas:-10000,trust:1,say:['rina','Baru kali ini penjual bilang terus terang. Saya tambah 3 paket.']});
+    var ns=ri(6,14);
+    soal({lines:[['','Masih ada paket sisa menjelang malam.'],['mitra','Sisa {'+ns+' paket}, harga asli {Rp 12.000}. Kita obral {diskon 50%}.']],
+      q:'Berapa uang yang masuk kalau semua laku?',ans:ns*6000,hint:'Cari harga setelah diskon, lalu kalikan jumlah paket.',
+      sol:['Harga obral = Rp 6.000',ns+' x Rp 6.000 = '+R(ns*6000)],
+      ok:['mitra','Lebih baik setengah harga daripada dibuang.'],no:['mitra','Diskonnya separuh, coba hitung lagi.'],kas:20000});
+    var md=ri(6,10)*5,days=[md-3,md+1,md-1,md+3,md];
+    soal({lines:[['mitra','Penjualan lima hari: {'+days.join(', ')+'} paket.'],['mitra','Aku mau tahu rata-ratanya buat rencana stok.']],
+      q:'Berapa rata-rata paket per hari?',ans:md,unit:'paket',hint:'Jumlahkan lima angka, lalu bagi 5.',
+      sol:['Jumlah = '+(md*5)+' paket',(md*5)+' : 5 = '+md+' paket'],
+      ok:['mitra','Angka ini jadi patokan belanja.'],no:['mitra','Jumlahkan dulu semuanya, baru dibagi.'],kas:25000});
+    var rr=pk([60,80,100]),tu=pk([20,25,40]);
+    soal({lines:[['','Ramalan cuaca: besok hujan lagi.'],['mitra','Biasanya kita siapkan {'+rr+' paket}. Saat hujan pembeli turun {'+tu+'%}.']],
+      q:'Berapa paket yang sebaiknya disiapkan?',ans:rr*(100-tu)/100,unit:'paket',hint:'Kurangi jumlah biasa dengan persen penurunannya.',
+      sol:[rr+' x '+(100-tu)+'% = '+(rr*(100-tu)/100)+' paket'],
+      ok:['tatik','Belanja secukupnya. Sayur tidak jadi sampah.'],no:['tatik','Kebanyakan atau kekurangan sama-sama rugi.'],kas:30000});
+  }else if(ch===3){
+    var hm=ri(8,14)*1000000,dp=pk([20,25,30]);
+    soal({lines:[['','Pesanan makin jauh. Motor pinjaman sudah mau diambil.'],['bagas','Ada motor bekas bagus, {'+R(hm)+'}.'],['bagas','Uang mukanya {'+dp+'%} saja.']],
+      q:'Berapa uang muka motornya?',ans:hm*dp/100,hint:'Persen dikali harga motor.',
+      sol:[R(hm)+' x '+dp+'% = '+R(hm*dp/100)],
+      ok:['bagas','Betul. Sisanya bisa dicicil.'],no:['bagas','Bukan segitu. Hitung dari harga motornya.'],kas:20000});
+    var P=ri(4,10)*1000000,r=pk([12,18,24]),th=pk([12,24]),bg=P*r*th/1200;
+    soal({lines:[['mitra','Kalau sisanya {'+R(P)+'}, bunganya {'+r+'% per tahun}, flat.'],['mitra','Dicicil {'+th+' bulan}. Bunganya jadi berapa?']],
+      q:'Berapa total bunga sampai lunas?',ans:bg,hint:'Bunga flat = pokok x bunga setahun x lama (dalam tahun).',
+      sol:['Lama = '+(th/12)+' tahun',R(P)+' x '+r+'% x '+(th/12)+' = '+R(bg)],
+      ok:['bagas','Jarang ada yang hitung bunganya dulu. Bagus.'],no:['bagas','Ingat, bunganya per tahun. Cek lamanya.'],kas:25000});
+    var pk2=pk([2400000,3600000,4800000,6000000,7200000]),r2=pk([10,20]),tot2=pk2*(100+r2)/100;
+    soal({lines:[['bagas','Atau pinjam {'+R(pk2)+'} saja, bunga flat {'+r2+'%} setahun, {12 bulan}.']],
+      q:'Berapa cicilan per bulan?',ans:tot2/12,hint:'Pokok ditambah bunga, lalu dibagi 12.',
+      sol:['Bunga = '+R(pk2*r2/100),'Total = '+R(tot2),R(tot2)+' : 12 = '+R(tot2/12)],
+      ok:['mitra','Cicilan segini masih sanggup.'],no:['mitra','Kalau cicilannya salah, bisa nunggak.'],kas:25000});
+    pilih([['bagas','Aku bisa jadi kurir kalian. Upahnya bagi hasil per antaran.'],['mitra','Atau kita antar sendiri, gantian.']],'Siapa yang mengantar?',
+      {t:'Ajak Mas Bagas',kas:-20000,trust:1,say:['bagas','Siap. Antaran pasti tepat waktu.']},
+      {t:'Antar sendiri, gantian',kas:25000,trust:0,say:['mitra','Capek, tapi uangnya utuh.']});
+    var um=pk([3000,4000,5000]),nb=ri(50,110);
+    soal({lines:[['mitra','Cicilan motor {'+R(um*nb)+'} sebulan.'],['mitra','Tiap antaran, setelah bensin, sisa {'+R(um)+'}.']],
+      q:'Minimal berapa antaran sebulan agar cicilan tertutup?',ans:nb,unit:'antaran',hint:'Cicilan dibagi sisa uang per antaran.',
+      sol:[R(um*nb)+' : '+R(um)+' = '+nb+' antaran'],
+      ok:['mitra','Di atas angka itu, motornya mulai menghasilkan.'],no:['mitra','Cari titik impasnya: cicilan dibagi sisa per antaran.'],kas:35000});
+    var hk=pk([20,25]),ph=ri(3,8);
+    soal({lines:[['mitra','Target kita {'+(hk*ph)+' antaran} sebulan, kerja {'+hk+' hari}.']],
+      q:'Berapa antaran per hari?',ans:ph,unit:'antaran',hint:'Target sebulan dibagi hari kerja.',
+      sol:[(hk*ph)+' : '+hk+' = '+ph+' antaran'],
+      ok:['bagas','Ringan itu. Gas!'],no:['bagas','Bagi saja dengan hari kerjanya.'],kas:20000});
+  }else if(ch===4){
+    var rp=pk([10,15,20,25]);
+    soal({lines:[['','Spanduk baru berdiri di gang sebelah: paket sayur murah.'],['darmo','Mereka jual {'+rp+'%} lebih murah dari paketmu yang {Rp 12.000}.']],
+      q:'Berapa harga paket saingan?',ans:12000*(100-rp)/100,hint:'Potong Rp 12.000 sebesar persennya.',
+      sol:['Selisih = Rp 12.000 x '+rp+'% = '+R(120*rp),'Harga saingan = '+R(12000-120*rp)],
+      ok:['darmo','Betul. Sekarang kamu tahu lawanmu.'],no:['darmo','Bukan. Potongannya dihitung dari hargamu.'],kas:20000});
+    var bm=pk([7000,7500,8000]),hb=pk([10000,10500,11000]);
+    var un=hb-bm,jm=ri(20,50);
+    soal({lines:[['mitra','Kalau harga kita turun jadi {'+R(hb)+'}, modalnya tetap {'+R(bm)+'}.'],['mitra','Sehari laku {'+jm+' paket}.']],
+      q:'Berapa untung sehari dengan harga baru?',ans:un*jm,hint:'Untung per paket dikali jumlah paket.',
+      sol:['Untung per paket = '+R(un),jm+' x '+R(un)+' = '+R(un*jm)],
+      ok:['mitra','Masih untung, tapi tipis. Pikirkan matang-matang.'],no:['mitra','Kurangi dulu harga dengan modalnya.'],kas:25000});
+    pilih([['mitra','Turunkan harga, atau tetap tapi tambah nilai?'],['rina','Kalau saya sih, yang penting segar dan ada resepnya.']],'Strategimu apa?',
+      {t:'Ikut perang harga',kas:30000,trust:-1,say:['darmo','Ramai, tapi sayurnya jadi dipilih yang murah-murah.']},
+      {t:'Harga tetap, bonus kartu resep',kas:10000,trust:1,say:['rina','Resepnya saya tempel di kulkas. Saya tetap di sini.']});
+    var tg=pk([120000,180000,240000]),up=pk([3000,4000,5000,6000]);
+    soal({lines:[['mitra','Aku ingin untung {'+R(tg)+'} sehari.'],['mitra','Untung per paket {'+R(up)+'}.']],
+      q:'Berapa paket yang harus laku?',ans:tg/up,unit:'paket',hint:'Target untung dibagi untung per paket.',
+      sol:[R(tg)+' : '+R(up)+' = '+(tg/up)+' paket'],
+      ok:['mitra','Target jelas, tinggal dikejar.'],no:['mitra','Bagi targetnya dengan untung satu paket.'],kas:30000});
+    var dc=pk([10,15,20]),hbd=30000*(100-dc)/100;
+    soal({lines:[['mitra','Aku buat paket hemat: 3 paket jadi {'+R(hbd)+'}.'],['mitra','Satuannya {Rp 10.000}.']],
+      q:'Berapa persen diskon paket hemat itu?',ans:dc,unit:'%',hint:'Selisih dari harga normal, dibagi harga normal, dikali 100.',
+      sol:['Normal = Rp 30.000, hemat '+R(30000-hbd),R(30000-hbd)+' : Rp 30.000 x 100 = '+dc+'%'],
+      ok:['rina','Tiga sekaligus lebih murah. Saya ambil!'],no:['mitra','Harga normalnya tiga kali satuan.'],kas:30000});
+    var hpx=pk([8000,10000,12000]),mg=pk([20,25,30,50]);
+    soal({lines:[['darmo','Jualanmu yang ini modalnya {'+R(hpx)+'}, dijual {'+R(hpx*(100+mg)/100)+'}. Berapa persen untungnya?']],
+      q:'Berapa persen untung dari modal?',ans:mg,unit:'%',hint:'Untung dibagi modal, dikali 100.',
+      sol:['Untung = '+R(hpx*mg/100),R(hpx*mg/100)+' : '+R(hpx)+' x 100 = '+mg+'%'],
+      ok:['darmo','Sudah seperti juragan betulan.'],no:['darmo','Bandingkan untungnya dengan modal, bukan harga jual.'],kas:35000});
   }else{
-    a=ri(10,40)*100;b=a-ri(1,4)*100;d=ri(5,20)*10;e=ri(3,12)*10000;
-    if(d*a===d*b+e)e+=10000;var tA=d*a,tB=d*b+e,best=tA<tB?'A':'B';
-    c.t='Pilih supplier';c.story='Dua supplier menawarkan barang yang sama untuk satu kali order. Supplier A gratis ongkir. Supplier B lebih murah per unit tapi memungut ongkir.';
-    c.rows=[['Jumlah order',d+' unit'],['Supplier A',bzRp(a)+' per unit, gratis ongkir'],['Supplier B',bzRp(b)+' per unit + ongkir '+bzRp(e)]];
-    c.q='Berapa rupiah yang dihemat dengan memilih supplier termurah?';c.ans=Math.abs(tA-tB);
-        c.hint='Hitung total tiap supplier: jumlah x harga (+ ongkir). Hemat = selisih totalnya.';
-    c.sol=['Total A = '+d+' x '+bzRp(a)+' = '+bzRp(tA),'Total B = '+d+' x '+bzRp(b)+' + '+bzRp(e)+' = '+bzRp(tB),'Termurah: supplier '+best+'. Hemat '+bzRp(c.ans)];
-    c.tip='Harga per unit paling murah belum tentu total paling murah. Selalu hitung total akhir.';
+    var tm=ri(15,40);
+    soal({lines:[['','Undangan datang: Bu RT mau hajatan.'],['rt','Saya butuh sayur siap masak untuk {'+(tm*4)+' porsi}.'],['mitra','Satu paket kita cukup untuk {4 porsi}.']],
+      q:'Berapa paket yang harus dibuat?',ans:tm,unit:'paket',hint:'Jumlah porsi dibagi porsi per paket.',
+      sol:[(tm*4)+' : 4 = '+tm+' paket'],
+      ok:['rt','Siap, saya percaya.'],no:['rt','Waduh, jangan sampai tamu saya kurang.'],kas:30000});
+    var np=ri(5,15)*4;
+    soal({lines:[['mitra','Kalau pesanannya jadi {'+np+' paket}, tiap paket butuh wortel {250 gram}.'],['tatik','Mau saya timbang berapa kilo?']],
+      q:'Berapa kg wortel yang dibeli?',ans:np/4,unit:'kg',hint:'Total gram dibagi 1.000.',
+      sol:[np+' x 250 g = '+mtNum(np*250)+' g','= '+(np/4)+' kg'],
+      ok:['tatik','Pas. Besok subuh sudah saya siapkan.'],no:['tatik','Ingat, satu kilo itu seribu gram.'],kas:25000});
+    var tt=np*15000,d3=pk([30,40,50]),um3=tt*d3/100;
+    soal({lines:[['rt','Harga {Rp 15.000} per paket, {'+np+' paket}. Uang mukanya {'+d3+'%}, ya.']],
+      q:'Berapa uang muka yang diterima?',ans:um3,hint:'Hitung total pesanan dulu, lalu ambil persennya.',
+      sol:['Total = '+np+' x Rp 15.000 = '+R(tt),R(tt)+' x '+d3+'% = '+R(um3)],
+      ok:['mitra','Uang muka aman untuk belanja.'],no:['mitra','Hitung totalnya dulu, baru persennya.'],kas:40000});
+    pilih([['rt','Kalau antarnya jam 4 pagi, bisa?'],['mitra','Berarti begadang motong sayur semalaman.']],'Jawabanmu?',
+      {t:'Sanggup, jam 4 pagi',kas:30000,trust:1,say:['rt','Tepat waktu! Tetangga saya minta nomor kalian.']},
+      {t:'Tawarkan jam 6, lebih segar',kas:15000,trust:0,say:['rt','Ya sudah, asal segar.']});
+    var pot=ri(2,6)*5000;
+    soal({lines:[['rt','Sayurnya bagus. Sekarang saya lunasi. Total {'+R(tt)+'}, sudah bayar {'+R(um3)+'}.'],['mitra','Kami kasih potongan {'+R(pot)+'} buat Bu RT.']],
+      q:'Berapa sisa yang harus dibayar?',ans:tt-um3-pot,hint:'Total dikurangi uang muka, lalu dikurangi potongan.',
+      sol:[R(tt)+' - '+R(um3)+' = '+R(tt-um3),R(tt-um3)+' - '+R(pot)+' = '+R(tt-um3-pot)],
+      ok:['rt','Matur nuwun. Semoga laris.'],no:['rt','Kok beda dengan catatan saya?'],kas:40000});
+    var U=ri(20,60)*10000;
+    soal({lines:[['','Malam. Hitungan terakhir bulan ini.'],['mitra','Untung bersih {'+R(U)+'}. Sisihkan {20%} buat modal.'],['mitra','Sisanya kita bagi dua.']],
+      q:'Berapa bagian masing-masing?',ans:U*4/10,hint:'Ambil 20% dulu, sisanya dibagi 2.',
+      sol:['Modal = '+R(U/5),'Sisa = '+R(U*4/5),R(U*4/5)+' : 2 = '+R(U*4/10)],
+      ok:['mitra','Usaha kita jalan. Aku bangga sama kita.'],no:['mitra','Sisihkan modal dulu, baru dibagi.'],kas:50000});
   }
-  return c;
+  return S;
 }
-function bzOpen(daily){
+
+/* gambar latar tiap bab */
+function bzArt(kind){
+  var sky={lapak:['#ffd9a0','#fff1d0'],kos:['#bfe3f0','#eaf7fb'],hujan:['#6d8698','#a9bcc6'],motor:['#9fd3ee','#e3f4fb'],saingan:['#f6b98a','#fde3c4'],hajatan:['#2b3a67','#7c6a9c']}[kind];
+  var h='<svg class="bz-art" viewBox="0 0 360 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="360" height="130" fill="'+sky[0]+'"/><rect y="50" width="360" height="80" fill="'+sky[1]+'"/>';
+  h+=kind==='hajatan'?'<circle cx="300" cy="28" r="14" fill="#fff3c4"/><circle cx="294" cy="24" r="12" fill="'+sky[0]+'"/>':(kind==='hujan'?'<path d="M40 34h70a16 16 0 0 0-12-24 24 24 0 0 0-45 4 12 12 0 0 0-13 20zM220 30h80a18 18 0 0 0-14-26 26 26 0 0 0-49 6 13 13 0 0 0-17 20z" fill="#56707f"/>':'<circle cx="300" cy="34" r="17" fill="#ffc531"/>');
+  h+='<path d="M0 100L70 48l34 26 48-44 62 52 40-30 106 50v28H0z" fill="#5b8f7a"/><path d="M0 108q90-26 180-8t180-6v36H0z" fill="#2f7d4a"/><rect y="114" width="360" height="16" fill="#c9a877"/>';
+  function stall(x,a,b,veg){
+    var s='<g transform="translate('+x+' 56)"><rect x="6" y="18" width="4" height="46" fill="#6b4a2b"/><rect x="86" y="18" width="4" height="46" fill="#6b4a2b"/>';
+    for(var i=0;i<6;i++)s+='<path d="M'+(i*16)+' 4h16v14a8 8 0 0 1-16 0z" fill="'+(i%2?b:a)+'"/>';
+    s+='<rect x="0" y="0" width="96" height="6" rx="3" fill="#12372a"/><rect x="4" y="44" width="88" height="20" rx="3" fill="#8a5a32"/>';
+    if(veg)s+='<circle cx="20" cy="41" r="7" fill="#d9382c"/><circle cx="33" cy="42" r="6" fill="#d9382c"/><path d="M44 45q2-18 10-6 8-14 12 6z" fill="#4caf50"/><path d="M70 44l18-6-4 8z" fill="#f28c28"/><path d="M68 40l20-6-5 8z" fill="#f28c28"/>';
+    return s+'</g>';
+  }
+  if(kind==='lapak'||kind==='hujan')h+=stall(40,'#d9382c','#fbfdf7',1);
+  if(kind==='saingan')h+=stall(26,'#d9382c','#fbfdf7',1)+stall(236,'#2466a8','#ffc531',1);
+  if(kind==='kos')h+='<g transform="translate(46 46)"><path d="M0 26L56 0l56 26z" fill="#d9382c"/><rect x="10" y="26" width="92" height="48" fill="#fbfdf7"/><rect x="22" y="38" width="18" height="16" fill="#2466a8"/><rect x="72" y="38" width="18" height="16" fill="#2466a8"/><rect x="46" y="44" width="20" height="30" fill="#8a5a32"/></g>';
+  if(kind==='motor')h+='<g transform="translate(60 72)" fill="none" stroke="#12372a" stroke-width="6" stroke-linecap="round"><circle cx="16" cy="32" r="13"/><circle cx="78" cy="32" r="13"/><path d="M16 32l18-18h24l20 18M58 14l-6-12h12"/><rect x="2" y="2" width="28" height="16" rx="3" fill="#ffc531" stroke-width="3"/></g>';
+  if(kind==='hajatan'){h+='<g transform="translate(36 40)"><path d="M0 24L60 0l60 24z" fill="#ffc531"/><path d="M0 24h120v8H0z" fill="#d9382c"/><rect x="6" y="32" width="5" height="46" fill="#fbfdf7"/><rect x="109" y="32" width="5" height="46" fill="#fbfdf7"/></g>';for(var j=0;j<12;j++)h+='<circle cx="'+(170+j*16)+'" cy="'+(58+Math.sin(j*1.3)*5)+'" r="3.5" fill="'+['#ffc531','#ff7a6b','#7ee0a0'][j%3]+'"/>';}
+  if(kind==='hujan'){for(var k=0;k<34;k++)h+='<path d="M'+((k*47)%370)+' '+(30+(k*29)%80)+'l-5 12" stroke="#e3f1f8" stroke-width="2" stroke-linecap="round" opacity=".8"/>';}
+  return h+'</svg>';
+}
+function bzFace(w){
+  var c=BZW[w][2],skin='#f2c393',h='<svg class="bz-face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="'+c+'"/>';
+  if(w==='tatik'||w==='rt')h+='<path d="M7 40q0-34 13-34t13 34z" fill="'+(w==='rt'?'#ffc0d9':'#cdeac0')+'"/><circle cx="20" cy="21" r="9" fill="'+skin+'"/>';
+  else{h+='<path d="M8 40q2-10 12-10t12 10z" fill="#fbfdf7"/><circle cx="20" cy="20" r="10" fill="'+skin+'"/>';
+    if(w==='darmo')h+='<path d="M10 14l2-7h16l2 7z" fill="#12202b"/><path d="M15 25q5-4 10 0" stroke="#666" stroke-width="2.5" fill="none"/>';
+    else if(w==='rina')h+='<path d="M9 22q-2-16 11-15t11 15q-3-10-11-10t-11 10z" fill="#3a2418"/><circle cx="30" cy="11" r="5" fill="#3a2418"/>';
+    else if(w==='bagas')h+='<path d="M10 17q0-11 10-11t10 11z" fill="#ffc531"/><rect x="10" y="15" width="24" height="3" rx="1.5" fill="#ffc531"/>';
+    else h+='<path d="M10 18q-1-12 11-12 11 0 9 12-5-7-20 0z" fill="#24160f"/>';}
+  h+='<circle cx="16.5" cy="20" r="1.4" fill="#24160f"/><circle cx="23.5" cy="20" r="1.4" fill="#24160f"/>';
+  if(w!=='darmo')h+='<path d="M16.5 24q3.5 3 7 0" stroke="#24160f" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+  return h+'</svg>';
+}
+function bzNm(w){return w==='mitra'?nm(1-dkMeId()):BZW[w][0];}
+function bzBubble(w,t,cls){
+  var tx=esc(t).replace(/\{(.*?)\}/g,'<b class="bz-num">$1</b>');
+  if(!w)return '<p class="bz-nar '+(cls||'')+'">'+tx+'</p>';
+  return '<div class="bz-msg '+(w==='kamu'?'me ':'')+(cls||'')+'">'+bzFace(w)+'<div><small style="color:'+BZW[w][2]+'">'+esc(bzNm(w))+'</small><p>'+tx+'</p></div></div>';
+}
+
+function bzOpen(daily,ch){
+  if(BZ.on)bzClose();
   var sid=daily?('d'+bzToday()):uid();
-  BZ.on=1;BZ.sid=sid;BZ.daily=daily;BZ.k=0;BZ.sc=0;BZ.res=[];BZ.inp='';BZ.tries=0;BZ.hint=0;BZ.ph='ask';BZ.fb=null;BZ.combo=0;
-  BZ.cases=[];for(var i=0;i<7;i++)BZ.cases.push(bzCase(sid,i));
+  if(daily)ch=bzDayCh();
+  BZ.on=1;BZ.sid=sid;BZ.daily=daily;BZ.ch=ch;BZ.k=0;BZ.sc=0;BZ.res=[];BZ.kas=200000;BZ.trust=3;
+  BZ.steps=bzStory(ch,sid,nm(1-dkMeId()));
+  bzStep();
   var d=document.createElement('div');d.id='bz';d.setAttribute('role','dialog');d.setAttribute('aria-label','Juragan Muda');
   document.body.appendChild(d);bzDraw();
 }
+function bzStep(){BZ.n=1;BZ.inp='';BZ.tries=0;BZ.hint=0;BZ.ph='story';BZ.fb=null;}
 function bzClose(){var e=document.getElementById('bz');if(e&&e.parentNode)e.parentNode.removeChild(e);BZ.on=0;render();}
-function bzRank(s){return s>=120?'Juragan':(s>=85?'Pedagang':(s>=45?'Pengusaha pemula':'Calon pengusaha'));}
+function bzRank(s){return s>=90?'Juragan sejati':(s>=70?'Pedagang lihai':(s>=40?'Pengusaha pemula':'Masih magang'));}
+function bzStarN(){return BZ.sc>=85&&BZ.trust>=3?3:(BZ.sc>=60?2:(BZ.sc>=30?1:0));}
+function bzEnding(){
+  if(BZ.sc>=70&&BZ.trust>=4)return 'Pelanggan datang tanpa dicari. Nama kalian sudah dikenal satu kampung.';
+  if(BZ.sc>=70)return 'Hitunganmu rapi dan kas sehat. Tinggal rawat pelanggannya.';
+  if(BZ.trust>=4)return 'Orang-orang suka pada kalian. Sekarang rapikan hitungannya supaya kas ikut tumbuh.';
+  return 'Hari yang berat, tapi usaha masih buka. Coba lagi besok pagi.';
+}
 function bzFinish(){
   BZ.ph='end';var me=dkMeId();
+  var st=bzStars(),n=bzStarN();if(n>(st[BZ.ch]||0)){st[BZ.ch]=n;try{localStorage.setItem('kitasync.bzstar',JSON.stringify(st));}catch(e){}}
   if(BZ.daily){
     var r=JSON.parse(JSON.stringify(GM().bz||{day:'',s:[null,null],best:[0,0],runs:[0,0]}));
-    var today=bzToday();
+    var today=BZ.sid.slice(1);
     if(r.day!==today){r.day=today;r.s=[null,null];}
-    if(r.s[me]==null){
+    BZ.first=r.s[me]==null;
+    if(BZ.first){
       r.s[me]=BZ.sc;r.runs[me]=(r.runs[me]||0)+1;if(BZ.sc>(r.best[me]||0))r.best[me]=BZ.sc;GM().bz=r;
-      addPts(me,Math.max(2,Math.round(BZ.sc/10)),'Juragan Muda harian',0,'bz'+BZ.sid+'-'+me);save();
+      addPts(me,Math.max(2,Math.round(BZ.sc/7)),'Juragan Muda harian',0,'bz'+BZ.sid+'-'+me);save();
     }
   }
-  if(BZ.sc>=85){confetti(null,null,70);wSnd('win');}else wSnd('open');
+  if(BZ.sc>=70){confetti(null,null,70);wSnd('win');}else wSnd('open');
 }
+function bzStarRow(n){var h='<span class="bz-stars" role="img" aria-label="'+n+' dari 3 bintang">';for(var i=0;i<3;i++)h+='<svg viewBox="0 0 24 24" class="'+(i<n?'on':'')+'"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.3l7-.8z"/></svg>';return h+'</span>';}
+function bzHearts(){var h='<span class="bz-hearts" role="img" aria-label="Kepercayaan '+BZ.trust+' dari 5">';for(var i=0;i<5;i++)h+='<svg viewBox="0 0 24 24" class="'+(i<BZ.trust?'on':'')+'"><path d="M12 21C-6 9 6-2 12 7c6-9 18 2 0 14z"/></svg>';return h+'</span>';}
 function bzDraw(){
   var e=document.getElementById('bz');if(!e)return;
-  var c=BZ.cases[BZ.k],h='';
-  h+='<div class="bz-top"><button class="bz-x" data-action="bz-exit">Keluar</button><div class="bz-st">'+(BZ.ph==='end'?'Rapor':'Kasus '+(BZ.k+1)+' dari 7')+'</div><div class="bz-sc">'+BZ.sc+'<small> poin</small></div></div>';
-  h+='<div class="bz-dots" aria-hidden="true">'+BZ.cases.map(function(x,i){var r=BZ.res[i];return '<i class="'+(r===undefined?(i===BZ.k&&BZ.ph!=='end'?'cur':''):(r?'ok':'no'))+'"></i>';}).join('')+'</div>';
-  h+='<div class="bz-body">';
-  if(BZ.ph==='end')h+=bzEnd();
-  else{
-    h+='<div class="bz-nota"><div class="bz-hd"><b>'+esc(c.t)+'</b></div><p class="bz-story">'+esc(c.story)+'</p><div class="bz-rows">'+c.rows.map(function(r){return '<div><span>'+esc(r[0])+'</span><i></i><b>'+esc(r[1])+'</b></div>';}).join('')+'</div><div class="bz-q">'+esc(c.q)+'</div></div>';
-    if(BZ.ph==='ask'){
-      h+='<div class="bz-in" aria-live="polite"><small>'+(c.unit==='Rp'?'Rp':'')+'</small><b>'+(BZ.inp===''?'<span class="bz-ph">ketik jawaban</span>':esc(BZ.inpShow()))+'</b>'+(c.unit!=='Rp'?'<small>'+c.unit+'</small>':'')+'</div>';
-      if(BZ.tries>0)h+='<div class="bz-wr">Belum tepat. Coba sekali lagi.</div>';
-      if(BZ.hint)h+='<div class="bz-hint">'+esc(c.hint)+'</div>';
-      h+='<div class="bz-pad">'+['1','2','3','4','5','6','7','8','9','000','0','Hapus'].map(function(k){return '<button data-action="'+(k==='Hapus'?'bz-del':'bz-key')+'" data-k="'+k+'">'+k+'</button>';}).join('')+(c.neg?'<button class="neg" data-action="bz-neg">+/-</button>':'')+'</div>';
-      h+='<div class="bz-act"><button class="bz-sec" data-action="bz-hint"'+(BZ.hint?' disabled':'')+'>Petunjuk (-5)</button><button class="bz-go" data-action="bz-check"'+(BZ.inp===''||BZ.inp==='-'?' disabled':'')+'>Periksa</button></div>';
-    }else{
-      var f=BZ.fb;
-      h+='<div class="bz-res '+(f.ok?'ok':'no')+'"><div class="bz-stamp">'+(f.ok?'BENAR':'BELUM')+'</div><b>'+(f.ok?'+'+f.pt+' poin':'Jawaban: '+(c.ans<0?'-':'')+bzRp(Math.abs(c.ans)).replace('Rp ',c.unit==='Rp'?'Rp ':'')+(c.unit==='Rp'?'':' '+c.unit))+'</b><ol>'+c.sol.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol><p class="bz-tip">'+esc(c.tip)+'</p></div>';
-      h+='<div class="bz-act"><button class="bz-go" data-action="bz-next">'+(BZ.k>=6?'Lihat rapor':'Kasus berikutnya')+'</button></div>';
-    }
+  var s=BZ.steps[BZ.k],end=BZ.ph==='end',isAsk=BZ.ph==='ask';
+  var h='<div class="bz-top"><button class="bz-x" data-action="bz-exit">Keluar</button><div class="bz-title"><b>'+esc(BZCH[BZ.ch][0])+'</b><span class="bz-dots" aria-label="Adegan '+(BZ.k+1)+' dari '+BZ.steps.length+'">'+BZ.steps.map(function(x,i){var r=BZ.res[i];return '<i class="'+(r===undefined?(i===BZ.k&&!end?'cur':''):(r===2?'pil':(r?'ok':'no')))+'"></i>';}).join('')+'</span></div></div>';
+  h+='<div class="bz-hud"><span><small>Kas</small><b>'+(BZ.kas<0?'-':'')+bzRp(Math.abs(BZ.kas))+'</b></span>'+bzHearts()+'<span class="bz-sc"><b>'+BZ.sc+'</b><small>poin</small></span></div>';
+  h+='<div class="bz-scene'+(isAsk||end?' small':'')+'">'+bzArt(BZCH[BZ.ch][2])+'</div>';
+  if(end){e.innerHTML=h+'<div class="bz-chat">'+bzEnd()+'</div>';return;}
+  h+='<div class="bz-chat" aria-live="polite">';
+  var lines=s.lines.slice(0,BZ.n);
+  h+=lines.map(function(l,i){return bzBubble(l[0],l[1],BZ.ph==='story'&&i===lines.length-1?'new':'');}).join('');
+  if(BZ.ph==='fb'){
+    var f=BZ.fb;
+    h+=bzBubble(f.say[0],f.say[1],'new react '+(f.ok===false?'no':'ok'));
+    h+='<div class="bz-chg">'+(f.pt?'<span class="up">+'+f.pt+' poin</span>':'')+'<span class="'+(f.kas<0?'down':'up')+'">Kas '+(f.kas<0?'-':'+')+bzRp(Math.abs(f.kas))+'</span>'+(f.trust?'<span class="'+(f.trust<0?'down':'up')+'">Kepercayaan '+(f.trust>0?'naik':'turun')+'</span>':'')+'</div>';
+    if(s.kind==='soal')h+='<details class="bz-sol"'+(f.ok?'':' open')+'><summary>'+(f.ok?'Lihat cara hitungnya':'Cara hitung yang benar')+'</summary><ol>'+s.sol.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol></details>';
+  }
+  h+='</div><div class="bz-dock">';
+  if(BZ.ph==='story'){
+    h+='<button class="bz-go" data-action="bz-more">'+(BZ.n<s.lines.length?'Lanjut':(s.kind==='soal'?'Hitung sekarang':'Tentukan pilihan'))+'</button>';
+  }else if(BZ.ph==='pick'){
+    h+='<div class="bz-q">'+esc(s.q)+'</div>'+s.opt.map(function(o,i){return '<button class="bz-opt" data-action="bz-pick" data-i="'+i+'">'+esc(o.t)+'</button>';}).join('');
+  }else if(isAsk){
+    var u=s.unit;
+    h+='<div class="bz-q">'+esc(s.q)+'</div>';
+    if(BZ.hint)h+='<div class="bz-hint">'+esc(s.hint)+'</div>';
+    if(BZ.tries)h+='<div class="bz-wr">Belum tepat. Satu kesempatan lagi.</div>';
+    h+='<div class="bz-in" aria-live="polite">'+(u==='Rp'?'<small>Rp</small>':'')+'<b>'+(BZ.inp===''?'<span class="bz-ph">ketik jawaban</span>':esc(BZ.inpShow()))+'</b>'+(u!=='Rp'?'<small>'+u+'</small>':'')+'</div>';
+    h+='<div class="bz-pad">'+['1','2','3','del','4','5','6','000','7','8','9','0'].map(function(k){return k==='del'?'<button class="fn" data-action="bz-del" aria-label="Hapus angka">Hapus</button>':'<button data-action="bz-key" data-k="'+k+'">'+k+'</button>';}).join('')+'</div>';
+    h+='<div class="bz-act">'+(s.neg?'<button class="bz-sec" data-action="bz-neg">Minus</button>':'')+'<button class="bz-sec" data-action="bz-hint"'+(BZ.hint?' disabled':'')+'>Petunjuk (-5)</button><button class="bz-go" data-action="bz-check"'+(BZ.inp===''||BZ.inp==='-'?' disabled':'')+'>Jawab</button></div>';
+  }else{
+    h+='<button class="bz-go" data-action="bz-next">'+(BZ.k>=BZ.steps.length-1?'Tutup buku hari ini':'Adegan berikutnya')+'</button>';
   }
   h+='</div>';
   e.innerHTML=h;
+  var ch=e.querySelector('.bz-chat');if(ch)ch.scrollTop=ch.scrollHeight;
 }
 BZ.inpShow=function(){var neg=BZ.inp.charAt(0)==='-',d=BZ.inp.replace('-','');return (neg?'-':'')+(d===''?'':mtNum(d));};
 function bzEnd(){
-  var rk=bzRank(BZ.sc),ok=BZ.res.filter(Boolean).length,me=dkMeId(),r=GM().bz,h='<div class="bz-nota end"><div class="bz-stamp big">'+esc(rk).toUpperCase()+'</div><div class="bz-big">'+BZ.sc+'<small> dari 140</small></div><p>'+ok+' dari 7 kasus benar.</p>';
+  var me=dkMeId(),r=GM().bz,o=1-me,total=BZ.steps.filter(function(x){return x.kind==='soal';}).length,ok=BZ.res.filter(function(x){return x===true;}).length;
+  var h='<div class="bz-card">'+bzStarRow(bzStarN())+'<h3>'+esc(bzRank(BZ.sc))+'</h3><p>'+esc(bzEnding())+'</p><dl><div><dt>Poin</dt><dd>'+BZ.sc+' / 100</dd></div><div><dt>Jawaban benar</dt><dd>'+ok+' / '+total+'</dd></div><div><dt>Kas akhir</dt><dd>'+(BZ.kas<0?'-':'')+bzRp(Math.abs(BZ.kas))+'</dd></div><div><dt>Kepercayaan</dt><dd>'+BZ.trust+' / 5</dd></div></dl>';
   if(BZ.daily){
-    var pt=Math.max(2,Math.round(BZ.sc/10));
-    h+='<p class="bz-pt">'+(r&&r.s&&r.s[me]===BZ.sc&&r.runs[me]?'Poin kamu +'+pt:'Hari ini sudah pernah dimainkan, skor pertama yang dihitung.')+'</p>';
-    if(r&&r.day===bzToday()){var o=1-me;h+='<div class="bz-cmp"><div><small>'+esc(nm(me))+'</small><b>'+(r.s[me]==null?'-':r.s[me])+'</b></div><div><small>'+esc(nm(o))+'</small><b>'+(r.s[o]==null?'belum main':r.s[o])+'</b></div></div>';}
-  }else h+='<p class="bz-pt">Mode latihan tidak menambah poin.</p>';
-  return h+'<div class="bz-act"><button class="bz-go" data-action="bz-again">Latihan soal baru</button><button class="bz-sec" data-action="bz-exit">Selesai</button></div></div>';
+    h+='<p class="bz-pt">'+(BZ.first?'Poin kamu +'+Math.max(2,Math.round(BZ.sc/7)):'Cerita hari ini sudah kamu mainkan, skor pertama yang dihitung.')+'</p>';
+    if(r&&r.day===BZ.sid.slice(1))h+='<div class="bz-cmp"><div><small>'+esc(nm(me))+'</small><b>'+(r.s[me]==null?'-':r.s[me])+'</b></div><div><small>'+esc(nm(o))+'</small><b>'+(r.s[o]==null?'belum main':r.s[o])+'</b></div></div>';
+  }else h+='<p class="bz-pt">Main dari daftar bab tidak menambah poin.</p>';
+  return h+'</div><div class="bz-dock"><button class="bz-go" data-action="bz-again">Ulangi bab ini, angka baru</button><button class="bz-sec" data-action="bz-exit">Selesai</button></div>';
+}
+function bzAnswer(ok,pt){
+  var s=BZ.steps[BZ.k],kas=ok?s.kas:-Math.round(s.kas/2),tr=ok?0:-1;
+  if(BZ.trust+tr<0)tr=0;
+  BZ.sc+=pt;BZ.kas+=kas;BZ.trust+=tr;BZ.res[BZ.k]=ok;BZ.fb={ok:ok,pt:pt,kas:kas,trust:tr,say:ok?s.ok:s.no};BZ.ph='fb';
 }
 Object.assign(actions,{
   'bz-daily':function(){bzOpen(1);},
-  'bz-rand':function(){bzOpen(0);},
-  'bz-key':function(el){var k=el.dataset.k;if(BZ.ph!=='ask'||BZ.inp.replace('-','').length+k.length>10)return;if(BZ.inp.replace('-','')===''&&(k==='0'||k==='000'))return;BZ.inp+=k;bzDraw();},
+  'bz-ch':function(el){bzOpen(0,+el.dataset.i);},
+  'bz-more':function(){
+    if(BZ.ph!=='story')return;var s=BZ.steps[BZ.k];
+    if(BZ.n<s.lines.length)BZ.n++;else BZ.ph=s.kind==='soal'?'ask':'pick';
+    bzDraw();
+  },
+  'bz-pick':function(el){
+    if(BZ.ph!=='pick')return;var o=BZ.steps[BZ.k].opt[+el.dataset.i],tr=Math.max(-BZ.trust,Math.min(5-BZ.trust,o.trust));
+    BZ.kas+=o.kas;BZ.trust+=tr;BZ.res[BZ.k]=2;BZ.fb={ok:null,pt:0,kas:o.kas,trust:tr,say:o.say};BZ.ph='fb';wSnd('coin');buzz(12);bzDraw();
+  },
+  'bz-key':function(el){var k=el.dataset.k;if(BZ.ph!=='ask'||BZ.inp.replace('-','').length+k.length>10)return;var d=BZ.inp.replace('-','');if(d==='0'||(d===''&&k==='000'))return;BZ.inp+=k;bzDraw();},
   'bz-del':function(){if(BZ.ph!=='ask')return;BZ.inp=BZ.inp.slice(0,-1);bzDraw();},
   'bz-neg':function(){if(BZ.ph!=='ask')return;BZ.inp=BZ.inp.charAt(0)==='-'?BZ.inp.slice(1):'-'+BZ.inp;bzDraw();},
   'bz-hint':function(){if(BZ.ph!=='ask'||BZ.hint)return;BZ.hint=1;bzDraw();},
   'bz-check':function(){
     if(BZ.ph!=='ask'||BZ.inp===''||BZ.inp==='-')return;
-    var c=BZ.cases[BZ.k],v=parseInt(BZ.inp,10);
-    if(v===c.ans){var pt=(BZ.tries===0?20:10)-(BZ.hint?5:0);BZ.sc+=pt;BZ.res[BZ.k]=true;BZ.fb={ok:1,pt:pt};BZ.ph='fb';wSnd('coin');buzz(15);}
+    var s=BZ.steps[BZ.k],v=parseInt(BZ.inp,10);
+    if(v===Math.round(s.ans)){bzAnswer(true,(BZ.tries===0?20:10)-(BZ.hint?5:0));wSnd('coin');buzz(15);}
     else if(BZ.tries===0){BZ.tries=1;BZ.inp='';wSnd('miss');buzz([30,40,30]);}
-    else{BZ.res[BZ.k]=false;BZ.fb={ok:0,pt:0};BZ.ph='fb';wSnd('miss');}
+    else{bzAnswer(false,0);wSnd('miss');}
     bzDraw();
   },
   'bz-next':function(){
     if(BZ.ph!=='fb')return;
-    if(BZ.k>=6){bzFinish();}else{BZ.k++;BZ.inp='';BZ.tries=0;BZ.hint=0;BZ.ph='ask';BZ.fb=null;}
+    if(BZ.k>=BZ.steps.length-1)bzFinish();else{BZ.k++;bzStep();}
     bzDraw();
   },
-  'bz-again':function(){bzClose();bzOpen(0);},
+  'bz-again':function(){var c=BZ.ch;bzOpen(0,c);},
   'bz-exit':function(){
     if(BZ.ph==='end'){bzClose();return;}
-    ask({title:'Keluar dari kasus?',body:'Progres hari ini tidak disimpan.',ok:'Keluar',cb:function(){bzClose();}});
+    ask({title:'Tinggalkan cerita?',body:'Bab ini akan mulai dari awal lagi.',ok:'Keluar',cb:function(){bzClose();}});
   }
 });
-function bzStat(){var r=GM().bz,me=dkMeId();return {t:(r&&r.day===bzToday()&&r.s[me]!=null)?'Hari ini '+r.s[me]:'Kasus harian',on:!(r&&r.day===bzToday()&&r.s[me]!=null)};}
+function bzStat(){var r=GM().bz,me=dkMeId(),done=!!(r&&r.day===bzToday()&&r.s[me]!=null);return {t:done?'Hari ini '+r.s[me]:'Cerita harian',on:!done};}
 function vBisnis(){
-  var r=GM().bz,me=dkMeId(),o=1-me,today=bzToday(),has=r&&r.day===today,mine=has?r.s[me]:null,theirs=has?r.s[o]:null,best=r?Math.max(r.best[0]||0,r.best[1]||0):0;
-  var h='<div class="bzl"><div class="bzl-hero"><div class="bzl-stamp" aria-hidden="true">LUNAS</div><div><h2>Juragan Muda</h2><p>Hitung untung, harga jual, titik impas, diskon, dan cicilan dari kasus dagang nyata. 7 kasus tiap ronde.</p></div></div>';
-  h+='<div class="bzl-k"><div><small>Skormu hari ini</small><b>'+(mine==null?'belum':mine)+'</b></div><div><small>Skor '+esc(nm(o))+'</small><b>'+(theirs==null?'belum':theirs)+'</b></div></div>';
-  h+='<div class="bzl-a"><button class="bzl-go" data-action="bz-daily"'+(mine!=null?'':'')+'>Kasus harian<small>'+(mine!=null?'Sudah dimainkan, boleh diulang tanpa poin':'Kasus sama untuk berdua, dapat poin')+'</small></button><button class="bzl-go alt" data-action="bz-rand">Latihan acak<small>Soal baru tiap kali, tanpa poin</small></button></div>';
-  h+='<p class="bzl-n">Skor terbaik: '+best+'. Jawab dengan angka tanpa titik. Salah dua kali, jawaban dan caranya ditampilkan.</p></div>';
+  var r=GM().bz,me=dkMeId(),o=1-me,has=r&&r.day===bzToday(),mine=has?r.s[me]:null,theirs=has?r.s[o]:null,dc=bzDayCh(),st=bzStars();
+  var h='<div class="bzl"><button class="bzl-today" data-action="bz-daily">'+bzArt(BZCH[dc][2])+'<span class="bzl-tx"><small>Cerita hari ini</small><b>'+esc(BZCH[dc][0])+'</b><span>'+(mine!=null?'Sudah dimainkan. Boleh diulang tanpa poin.':'Cerita dan angkanya sama untuk kalian berdua.')+'</span><em>'+(mine!=null?'Ulangi':'Mulai cerita')+'</em></span></button>';
+  h+='<div class="bzl-k"><div><small>Poinmu hari ini</small><b>'+(mine==null?'belum':mine)+'</b></div><div><small>Poin '+esc(nm(o))+'</small><b>'+(theirs==null?'belum':theirs)+'</b></div></div>';
+  h+='<h3 class="bzl-h">Perjalanan usaha kalian</h3><ol class="bzl-map">'+BZCH.map(function(c,i){return '<li><button data-action="bz-ch" data-i="'+i+'"><i>'+(i+1)+'</i><span><b>'+esc(c[0])+'</b><small>'+esc(c[1])+'</small>'+bzStarRow(st[i]||0)+'</span></button></li>';}).join('')+'</ol>';
+  h+='<p class="bzl-n">Bab dari daftar ini untuk latihan: angkanya baru tiap main, tanpa poin.</p></div>';
   return h;
 }
 
