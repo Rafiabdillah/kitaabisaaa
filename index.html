@@ -1405,6 +1405,7 @@ function render(){
   if(ui.shownTab!==ui.tab){ui.shownTab=ui.tab;var vv=$('#view');vv.classList.remove('vin');void vv.offsetWidth;vv.classList.add('vin');}
   ui.pop=null;
   if(ui.tab==='games'&&typeof afterGames==='function')afterGames();
+  if(BK)setTimeout(function(){bkSync(false);},0);
 }
 function progCard(i){
   var p=prog(i);var col=i===0?'var(--p0)':'var(--p1)';
@@ -5418,6 +5419,49 @@ NT.prev=myId!=null?ntSnap():null;
 var ntq=/[#&]n=([a-z]+)(?:\.([a-z]+))?/.exec(location.hash);if(ntq){ntGo(ntq[1],ntq[2]);history.replaceState(null,'',location.pathname+location.search);}
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}
 try{if(localStorage.getItem('kitasync.syncKey')===null)localStorage.setItem('kitasync.syncKey',syncKey());}catch(e){}
+/* ---------- Tombol kembali HP ----------
+   Tiap lapisan (halaman, game, dialog) punya satu entri riwayat. Tombol kembali
+   menutup lapisan teratas. Entri hanya ditambah setelah sentuhan pengguna,
+   karena Chrome melewati entri yang dibuat tanpa sentuhan. */
+var BK={d:(history.state&&history.state.d)||0,nav:[],last:'home||today',skip:0};
+function bkView(){return [ui.tab,ui.tab==='games'?ui.gsub:'',ui.tab==='home'&&ui.hsub==='progress'?'progress':'today'].join('|');}
+function bkTrack(){
+  var k=bkView(),l=BK.last;if(k===l)return;
+  var i=BK.nav.indexOf(k);
+  if(k==='home||today')BK.nav=[];
+  else if(i>=0)BK.nav.length=i;
+  else if(!(k==='games||today'&&l.indexOf('games|')===0))BK.nav.push(l); /* tombol ‹ di game = naik, bukan halaman baru */
+  if(BK.nav.length>20)BK.nav.shift();
+  BK.last=k;
+}
+function bkGame(){return ['bz','dk','mt'].filter(function(x){return document.getElementById(x);})[0];}
+/* game dihitung dua: satu untuk game, satu untuk dialog "Keluar?" di atasnya */
+function bkLayers(){return BK.nav.length+(bkGame()?2:(modal?1:0));}
+function bkGo(n){BK.skip=1;history.go(n);setTimeout(function(){BK.skip=0;},800);}
+function bkSync(push){
+  if(BK.skip)return;bkTrack();
+  var want=bkLayers();
+  if(want<BK.d){var n=BK.d-want;BK.d=want;bkGo(-n);}
+  else if(push)while(BK.d<want){BK.d++;history.pushState({d:BK.d},'');}
+}
+function bkBack(){
+  if(modal){if(!modal.dataset.locked)closeModal();return;}
+  var g=bkGame();if(g){actions[g+'-exit']();return;}
+  if(!BK.nav.length)return;
+  var v=BK.nav.pop().split('|');
+  ui.tab=v[0];if(v[0]==='games')ui.gsub=v[1];if(v[0]==='home')ui.hsub=v[2];
+  BK.last=v.join('|');render();window.scrollTo(0,0);
+}
+window.addEventListener('popstate',function(e){
+  var to=(e.state&&e.state.d)||0;
+  if(BK.skip){BK.skip=0;BK.d=to;bkSync(false);return;}
+  if(to>BK.d){bkGo(BK.d-to);return;} /* tombol maju diabaikan */
+  if(to===BK.d)return;
+  BK.d=to;bkBack();bkSync(false);
+});
+['click','submit'].forEach(function(n){window.addEventListener(n,function(){setTimeout(function(){bkSync(true);},0);});});
+try{history.scrollRestoration='manual';}catch(e){}
+
 render();
 if(myId==null)askMe();else pqResume();
 rtStart();
