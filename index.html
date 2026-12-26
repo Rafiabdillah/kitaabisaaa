@@ -2894,6 +2894,12 @@ Object.assign(actions,{
   'snake-roll':function(){snakeRoll();},
   'snake-quit':function(){ask({title:'Hentikan permainan?',body:'Posisi permainan Ular Tangga saat ini akan dihapus. Tidak ada poin yang berpindah.',ok:'Hentikan',danger:true,cb:function(){GM().snake=null;snakeBusy=false;save();render();}});},
   'uno-start':function(){unoStart();},
+  /* nama dirakit dari kind+'-start' dan kind+'-new', jangan dihapus sebagai aksi tak terpakai */
+  'snake-start':function(){snakeStart();},
+  'snake-new':function(){snakeStart();},
+  'uno-new':function(){unoStart();},
+  'suit-start':function(){duelStart('suit');},
+  'quiz-start':function(){duelStart('quiz');},
   'uno-quit':function(){ask({title:'Hentikan permainan?',body:'Permainan Uno saat ini akan dihapus. Tidak ada poin yang berpindah.',ok:'Hentikan',danger:true,cb:function(){GM().uno=null;save();render();}});},
   'uno-draw':function(){unoDraw();},
   'uno-call':function(){ui.unoCall=!ui.unoCall;render();wSnd('tick');},
