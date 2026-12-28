@@ -2894,7 +2894,7 @@ function snakeRoll(){
   var iv=setInterval(function(){var d=$('#die');if(d)d.innerHTML=dieSVG(1+Math.floor(Math.random()*6));if(++n>=9){clearInterval(iv);if(d){d.innerHTML=dieSVG(r);d.classList.remove('rolling');d.classList.add('landed');}buzz(20);setTimeout(function(){snakeMove(r,note);},300);}},70);
 }
 function snakeMove(r,note){
-  var g=SG(),me=g.turn,cur=g.pos[me],dir=1,steps=[],i=0,B=BD(g);
+  var g=SG();if(!g||g.over){snakeBusy=false;return;}var me=g.turn,cur=g.pos[me],dir=1,steps=[],i=0,B=BD(g);
   g.last=r;sSay(g,sNm(g,me)+' dapat '+r+(note||''));
   if(g.v===2){
     if(r===6){g.sx=(g.sx||0)+1;}else g.sx=0;
@@ -2907,7 +2907,7 @@ function snakeMove(r,note){
   })();
 }
 function snakeLand(r){
-  var g=SG(),me=g.turn,p=g.pos[me],B=BD(g),bonus=false;
+  var g=SG();if(!g||g.over){snakeBusy=false;return;}var me=g.turn,p=g.pos[me],B=BD(g),bonus=false;
   function done(){
     if(g.pos[me]===B.T){sWin(g,me);return;}
     if(r===6||bonus)sSay(g,(r===6?'Dadu 6! ':'')+sNm(g,me)+' main lagi');else g.turn=1-me;
@@ -4239,6 +4239,7 @@ function dkAct(G,pi,dry){
       if(st.it.t==='piring'&&h.t!=='piring'&&dkCanAdd(st.it,h.t))return done('Taruh di piring',function(){st.it.c.push(h.t);p.hold=null;});
     }
   }else if(s.t==='teko'){
+    if(h&&h.t==='teh')return done('Isi teko',function(){G.gl+=4;p.hold=null;dkFx(G,'ok',s.x+15,s.y+15,'Teko terisi');G.ver++;});
     if(!h&&dkLv(G.tot)>=3)return done('Ambil es teh',function(){
       if(G.gl<=0){if(dkStockN(G.stock,'teh')>0){dkTake(G.stock,'teh');G.gl=4;}else{dkFx(G,'no',s.x+15,s.y+15,'Teh habis');return;}}
       G.gl--;p.hold={t:'gelas'};});
@@ -4360,7 +4361,7 @@ function dkNear(p,x,y,r){return Math.hypot(p.x-x,p.y-y)<r;}
 function dkEvStart(G,k){
   var e={k:k,t:12,dur:12,pg:0,x:0,y:0,from:0};
   if(k==='kucing'){e.t=e.dur=9;e.x=345;e.y=520;}
-  else if(k==='koin'){var i=0;do{e.x=30+Math.random()*300;e.y=60+Math.random()*440;i++;}while(i<60&&dkSolid(G,e.x,e.y,10));if(dkSolid(G,e.x,e.y,10)){e.x=180;e.y=300;}}
+  else if(k==='koin'){var spots=[];dkPath(G,G.pl[0],function(x,y){if(y>60&&y<500)spots.push([x,y]);return false;});var sp=spots.length?spots[Math.floor(Math.random()*spots.length)]:[G.pl[0].x,G.pl[0].y];e.x=sp[0];e.y=sp[1];}
   else if(k==='hujan')e.t=e.dur=28;
   else if(k==='listrik'||k==='gas')e.t=e.dur=18;
   else if(k==='inspeksi')e.t=e.dur=16;
@@ -4410,14 +4411,19 @@ function dkEvStep(G,dt){
 /* titik berdiri tepat di depan stasiun, supaya hadapnya tidak kena stasiun sebelah */
 function dkFront(s,x,y){return dkDist(s,x,y)<=24&&((x>s.x+2&&x<s.x+s.w-2)||(y>s.y+2&&y<s.y+s.h-2));}
 function dkHelpOn(){try{return localStorage.getItem('kitasync.dkhelp')!=='0';}catch(e){return true;}}
+var dkGridMemo={map:null,g:null};
+function dkGrid(G,C,W,H){
+  if(dkGridMemo.map!==G.map){var g=new Uint8Array(W*H),i;for(i=0;i<W*H;i++)g[i]=dkSolid(G,(i%W)*C+C/2,Math.floor(i/W)*C+C/2,9)?1:0;dkGridMemo={map:G.map,g:g};}
+  return dkGridMemo.g;
+}
 function dkPath(G,p,goal){
-  var C=15,W=24,H=36,prev=new Int32Array(W*H),q=[],h=0,sx=Math.max(0,Math.min(W-1,Math.floor(p.x/C))),sy=Math.max(0,Math.min(H-1,Math.floor(p.y/C))),st=sy*W+sx,i;
+  var C=10,W=36,H=54,sol=dkGrid(G,C,W,H),prev=new Int32Array(W*H),q=[],h=0,sx=Math.max(0,Math.min(W-1,Math.floor(p.x/C))),sy=Math.max(0,Math.min(H-1,Math.floor(p.y/C))),st=sy*W+sx,i,half=C/2;
   for(i=0;i<W*H;i++)prev[i]=-1;
   prev[st]=st;q.push(st);
   while(h<q.length){
-    var c=q[h++],x=c%W,y=(c-x)/W,px=x*C+7.5,py=y*C+7.5;
-    if(goal(px,py)){var path=[];while(c!==st){path.unshift({x:c%W*C+7.5,y:Math.floor(c/W)*C+7.5});c=prev[c];}return path;}
-    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var nx=x+d[0],ny=y+d[1],n=ny*W+nx;if(nx<0||ny<0||nx>=W||ny>=H||prev[n]>=0||dkSolid(G,nx*C+7.5,ny*C+7.5,9))return;prev[n]=c;q.push(n);});
+    var c=q[h++],x=c%W,y=(c-x)/W,px=x*C+half,py=y*C+half;
+    if(goal(px,py)){var path=[];while(c!==st){path.unshift({x:c%W*C+half,y:Math.floor(c/W)*C+half});c=prev[c];}return path;}
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var nx=x+d[0],ny=y+d[1],n=ny*W+nx;if(nx<0||ny<0||nx>=W||ny>=H||prev[n]>=0||sol[n])return;prev[n]=c;q.push(n);});
   }
   return null;
 }
@@ -4597,6 +4603,7 @@ DK.ING.push(
  {k:'jeruk',n:'Jeruk',e:'🍊',c:3000,life:4,note:'1 jeruk jadi 3 gelas',bab:3}
 );
 var DKIT={mie:['🍜','Mi mentah','#f6e3a1'],mie_g:['🍝','Mi goreng','#e8a33d'],tepung:['🌾','Adonan','#f4efe0'],gorengan:['🍤','Gorengan','#e0a03c'],cabai:['🌶️','Cabai','#e5484d'],sambal:['🥣','Sambal','#c0392b'],soto:['🍲','Soto','#f2c94c'],jeruk:['🍊','Jeruk','#f7941d'],ejeruk:['🍹','Es jeruk','#ffa62b'],kopi:['🫘','Kopi bubuk','#6b4226'],skopi:['☕','Kopi panas','#8a5a3b']};
+DKIT.teh=['🍵','Teh','#7fb069'];
 Object.keys(DKIT).forEach(function(k){var v=DKIT[k];DK.IT[k]={e:v[0],l:v[1],c:v[2]};});
 DK.CHOP.cabai=['sambal',2.4];
 DK.COOK.mie=['mie_g',6,12];DK.COOK.tepung=['gorengan',5,11];DK.COOK.kopi=['skopi',4,12];
@@ -5613,6 +5620,7 @@ function dkGuideSt(G,pi){
     if(h.t==='gosong')return 'sampah';
     if(h.t==='kotor')return 'cuci';
     if(h.t==='beras')return 'magic';
+    if(h.t==='teh')return 'teko';
     if(h.t==='jeruk')return 'blender';
     if(h.t==='cabai')return 'cobek';
     if(h.t==='ayam_p'&&G.s.panci&&G.s.panci.st==='idle'&&ws.some(function(c){return !c.gp&&c.dish.c.indexOf('soto')>=0;}))return 'panci';
@@ -5663,6 +5671,7 @@ function dkCoach(G,pi){
     if(h.t==='gosong')return 'Gosong. Buang di tempat sampah.';
     if(h.t==='kotor')return 'Cuci piring kotor di bak cuci.';
     if(h.t==='beras')return 'Taruh beras di magic com.';
+    if(h.t==='teh')return 'Isikan teh ke teko.';
     if(dkIsDrink(h.t)){var w=ws.filter(function(c){return c.dr===h.t&&!c.gd;})[0];return w?'Antar '+DKDRINK[h.t]+' ke meja '+(w.tb+1)+'.':'Taruh '+DKDRINK[h.t]+' di meja kerja.';}
     if(h.t==='jeruk')return 'Masukkan jeruk ke blender.';
     if(h.t==='cabai')return 'Taruh cabai di cobek, lalu tahan B.';
